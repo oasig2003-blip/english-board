@@ -14,7 +14,7 @@
    PICTURE: the board itself — framed, zones as magnet cards and strips
    COLOUR and TYPE: blush pink board, ink frame, teal for daily routine, violet for card study, amber stars; Jua + Nunito
    LAYOUT: board fills the screen; pink area 3/4, white strip 1/4; stacks to one column on phones */
-:root{color-scheme:light dark;--bg:light-dark(#efe9e3,#16131a);--ink:light-dark(#1f1a24,#f3edf6);--mute:light-dark(#6b6270,#b5aab9);--pink:light-dark(#f7d6df,#3a2430);--white:light-dark(#ffffff,#211d26);--card:light-dark(#ffffff,#2b2530);--frame:light-dark(#22202a,#0b0a0d);--teal:#0f766e;--tealbg:light-dark(#d9f4ef,#11332f);--vio:#7e22ce;--viobg:light-dark(#f1e4fb,#2e1a3d);--amb:#f59e0b;--S:#2563eb;--V:#dc2626;--O:#16a34a;--C:#9333ea;--M:#64748b}
+:root{color-scheme:light;--bg:#efe9e3;--ink:#1f1a24;--mute:#6b6270;--pink:#f7d6df;--white:#ffffff;--card:#ffffff;--frame:#22202a;--teal:#0f766e;--tealbg:#d9f4ef;--vio:#7e22ce;--viobg:#f1e4fb;--amb:#f59e0b;--S:#2563eb;--V:#dc2626;--O:#16a34a;--C:#9333ea;--M:#64748b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Noto Sans KR',sans-serif;overflow-x:clip;user-select:none;-webkit-user-select:none}
@@ -33,14 +33,14 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 .tb{background:var(--card);border-radius:14px;padding:10px 16px;min-height:48px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
 .board{margin:12px max(2vw,12px) 18px;border:14px solid var(--frame);border-radius:10px;background:var(--pink);box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
 .pinkz{display:grid;gap:14px;padding:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"wx wd gr" "pz pz kn"}
-.whitez{background:var(--white);display:grid;gap:14px;padding:16px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.8fr);border-top:4px solid light-dark(#e8dfe2,#2c2631)}
+.whitez{background:var(--white);display:grid;gap:14px;padding:16px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.8fr);border-top:4px solid #e8dfe2}
 .z{background:var(--card);border-radius:16px;padding:12px 14px 14px;position:relative;box-shadow:0 2px 0 rgba(0,0,0,.06),0 10px 18px -14px rgba(0,0,0,.4)}
 .z::before{content:"";position:absolute;top:-8px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#93c5fd,#1d4ed8);box-shadow:0 2px 3px rgba(0,0,0,.35)}
 .z.t{border-top:6px solid var(--teal)}.z.v{border-top:6px solid var(--vio)}.z.g{border-top:6px solid #94a3b8}
 .zh{display:flex;align-items:center;gap:8px;margin:4px 0 10px;flex-wrap:wrap}
 .zh h2{margin:0;font:400 22px/1.1 'Jua';flex:1}
 .zh small{color:var(--mute);font-size:13px}
-.pill{border-radius:999px;padding:8px 14px;min-height:44px;background:light-dark(#f1eef2,#37303c);font-weight:700}
+.pill{border-radius:999px;padding:8px 14px;min-height:44px;background:#f1eef2;font-weight:700}
 .pill.on{background:var(--ink);color:var(--card)}
 .say{background:var(--amb);color:#3b2300;border-radius:999px;min-height:44px;padding:8px 16px;font-weight:700}
 @media(max-width:1100px) and (min-width:821px){.pinkz{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"wx wd" "gr kn" "pz pz"}}
@@ -53,18 +53,18 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
   <button class="tb" id="fs">전체 화면</button>
 </header>
 <style>
-.msbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px max(2vw,12px) 0;background:var(--card);border-radius:16px;padding:10px 16px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.msbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px max(2vw,12px) 0;background:var(--card);border-radius:16px;padding:10px 16px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
 .msbar b{font-size:20px}.msbar span{font-weight:700;font-size:15px}
-.mb{flex:1;min-width:140px;height:14px;border-radius:999px;background:light-dark(#eee8ec,#3a3440);overflow:hidden}.mb i{display:block;height:100%;background:linear-gradient(90deg,#14b8a6,#a855f7);transition:width .4s}
+.mb{flex:1;min-width:140px;height:14px;border-radius:999px;background:#eee8ec;overflow:hidden}.mb i{display:block;height:100%;background:linear-gradient(90deg,#14b8a6,#a855f7);transition:width .4s}
 .dlg{position:fixed;inset:0;background:rgba(20,10,25,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
 .dlg[hidden]{display:none}
-.dbox{background:var(--card);border-radius:22px;padding:22px;width:min(460px,100%);max-height:92vh;overflow:auto;text-align:center}
+.dbox{background:#fff;color:#1f1a24;box-shadow:0 20px 50px rgba(0,0,0,.45);border-radius:22px;padding:22px;width:min(460px,100%);max-height:92vh;overflow:auto;text-align:center}
 .dbox h3{font:400 30px 'Jua';margin:0 0 8px}
 .pin{font:900 64px 'Nunito';letter-spacing:12px;color:var(--vio);margin:8px 0}
 .dbox label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0;text-align:left;font-weight:700}
-.dbox input{font:inherit;font-size:18px;width:140px;padding:8px 10px;border-radius:10px;border:2px solid light-dark(#ddd,#444);background:var(--bg);color:var(--ink)}
+.dbox input{font:inherit;font-size:18px;width:140px;padding:8px 10px;border-radius:10px;border:2px solid #ddd;background:var(--bg);color:var(--ink)}
 .dbtn{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
-.dbtn button{min-height:48px;padding:8px 16px;border-radius:12px;font-weight:700;background:light-dark(#f1eef2,#37303c)}
+.dbtn button{min-height:48px;padding:8px 16px;border-radius:12px;font-weight:700;background:#f1eef2}
 .dbtn .pri{background:var(--vio);color:#fff}
 .err{color:#dc2626;font-size:14px;min-height:20px}
 </style>
@@ -78,11 +78,11 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 #wx{grid-area:wx}.wx-s{background:var(--tealbg);border-radius:14px;padding:10px 14px;margin-bottom:10px}
 .wx-s p{margin:2px 0;font:900 clamp(22px,2.6vw,34px)/1.25 'Nunito'}.wx-s b{color:var(--teal)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
-.chip{background:light-dark(#f5f3f6,#352f3a);border-radius:12px;min-height:52px;padding:6px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.chip{background:#f5f3f6;border-radius:12px;min-height:52px;padding:6px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
 .chip b{font:900 17px 'Nunito'}.chip i{font-style:normal;font-size:12px;color:var(--mute)}
 .chip.on{background:var(--teal);color:#fff}.chip.on i{color:#d1fae5}
 .rep{font-size:14px;color:var(--mute)}
-.steps{display:flex;gap:6px;margin:4px 0 8px;flex-wrap:wrap}.steps span{border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;background:light-dark(#f1eef2,#37303c);color:var(--mute)}
+.steps{display:flex;gap:6px;margin:4px 0 8px;flex-wrap:wrap}.steps span{border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;background:#f1eef2;color:var(--mute)}
 .steps span.now{background:var(--teal);color:#fff}.steps span.ok{background:var(--tealbg);color:var(--teal)}
 #wxq{font-size:19px;margin:4px 0}.chip.dt{min-width:92px}.chip.dt i{line-height:1.25}.chip.sm{min-height:46px;min-width:52px;padding:4px 8px}
 .wxwrong{animation:sh .4s}
@@ -119,11 +119,19 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 #pz{grid-area:pz}
 .mis{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--viobg);border-radius:14px;padding:10px 14px}
 .mis .q{font:400 clamp(20px,2.2vw,28px) 'Jua';flex:1}
-.row{min-height:86px;border:3px dashed light-dark(#d9cfe0,#4a3f52);border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
-.row.pool{border-style:solid;border-color:transparent;background:light-dark(#faf7fb,#26212b)}
+.row{min-height:86px;border:3px dashed #d9cfe0;border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.row.pool{border-style:solid;border-color:transparent;background:#faf7fb}
 .tk{border-radius:12px;border-bottom:6px solid;min-height:62px;padding:6px 16px 2px;display:flex;flex-direction:column;align-items:center;line-height:1.05;box-shadow:0 2px 4px rgba(0,0,0,.12);transition:transform .15s}
 .tk b{font:900 clamp(22px,2.4vw,30px) 'Nunito'}.tk i{font-style:normal;font-size:11px;font-weight:700;margin-top:3px}
 .tk:active{transform:scale(.94)}
+.tk.nt{background:#f5f3f6;border-color:#cbd5e1;color:#1f1a24}.tk.nt i{color:#94a3b8}
+.ck{display:inline-flex;flex-direction:column;align-items:center;border-bottom:3px solid;border-radius:6px;padding:1px 6px 0;margin:2px 0;line-height:1.1}.ck b{font:900 17px 'Nunito'}.ck i{font-style:normal;font-size:10px;font-weight:700}
+.cks{color:#94a3b8;font-weight:800;margin:0 3px}.cks-row{line-height:1.9}
+.tr2{font-size:13px;margin:1px 0}.tg1,.tg2,.tg3{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 5px;margin-right:4px}.tg1{background:#e2e8f0}.tg2{background:#fde68a;color:#78350f}.tg3{background:#dcfce7;color:#166534}
+.gq small,.qko{display:block;font-size:14px;color:#6b6270;font-family:'Noto Sans KR'}
+.qo button small,.gopt button small{display:block;font:700 13px 'Noto Sans KR';color:#6b6270}.qo .good small{color:#dcfce7}
+.qan{background:#f8fafc;border-radius:12px;padding:8px 10px;margin-bottom:8px}
+
 .tk.tw{box-shadow:0 0 0 3px #f59e0b,0 2px 4px rgba(0,0,0,.12)}
 .twl{font:900 16px 'Nunito';background:#fff4d6;color:#b45309;border-radius:999px;padding:2px 10px;vertical-align:middle}.pn{font:700 13px 'Noto Sans KR';color:var(--mute)}
 .ph{color:var(--mute);font-size:15px;padding:0 8px}
@@ -152,11 +160,11 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 .kc{background:var(--viobg);color:var(--vio);border-radius:10px;padding:6px 10px;font:900 15px 'Nunito';min-height:40px}
 .kh{font:400 16px 'Jua';margin:6px 0 4px}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
-.gal figure{margin:0;position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:light-dark(#eee,#333);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.gal figure{margin:0;position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#eee;box-shadow:0 2px 4px rgba(0,0,0,.2)}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
 .gal button{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.6);color:#fff;border-radius:8px;width:32px;height:32px}
 .gal .empty{grid-column:1/-1}
-.add{display:inline-flex;align-items:center;justify-content:center;background:light-dark(#f1f5f9,#2f3540);border-radius:12px;min-height:48px;padding:6px 14px;font-weight:700;cursor:pointer}
+.add{display:inline-flex;align-items:center;justify-content:center;background:#f1f5f9;border-radius:12px;min-height:48px;padding:6px 14px;font-weight:700;cursor:pointer}
 </style>
 <section class="z v" id="kn">
   <div class="zh"><h2>I know it!</h2><small>외운 단어 — 누르면 다시 공부 칸으로</small></div>
@@ -169,7 +177,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 .gt{font:400 18px 'Jua'}
 .gl{font-size:clamp(22px,2vw,28px);color:var(--teal);background:var(--tealbg);border-radius:12px;padding:8px 12px;margin:8px 0;line-height:1.2}
 .gex{display:flex;gap:8px;align-items:center;margin:6px 0}.gex b{display:block;font-size:19px;line-height:1.2}.gex small{color:var(--mute)}
-.gsp{min-width:44px;min-height:44px;border-radius:12px;background:light-dark(#f1eef2,#37303c)}
+.gsp{min-width:44px;min-height:44px;border-radius:12px;background:#f1eef2}
 .gq{margin-top:10px}.gq b{display:block;font-size:22px}
 .gopt button{min-height:56px;font-size:22px}
 .gdone{text-align:center;padding:10px}.gdone b{font-size:24px}.glist{display:flex;flex-direction:column;gap:4px;text-align:left;margin-top:8px;font-size:14px}.glist i{font-style:normal;color:var(--amb);letter-spacing:1px;margin-left:6px}
@@ -185,21 +193,21 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 <style>
 .qq{font:900 clamp(22px,2.4vw,30px)/1.25 'Nunito';background:var(--tealbg);border-radius:14px;padding:12px 14px}
 .qo{display:flex;gap:10px;margin:10px 0;flex-wrap:wrap}
-.qo button{flex:1;min-height:64px;border-radius:14px;font:900 24px 'Nunito';background:light-dark(#f5f3f6,#352f3a);border:3px solid transparent}
+.qo button{flex:1;min-height:64px;border-radius:14px;font:900 24px 'Nunito';background:#f5f3f6;border:3px solid transparent}
 .qo .good{background:#16a34a;color:#fff}.qo .bad{border-color:#dc2626}
-.pad{position:relative;height:220px;border-radius:12px;background:light-dark(#fbfbfd,#1b1820);border:2px solid light-dark(#e4e1e8,#3a3440);touch-action:none}
+.pad{position:relative;height:220px;border-radius:12px;background:#fbfbfd;border:2px solid #e4e1e8;touch-action:none}
 .pad canvas{position:absolute;inset:0;width:100%;height:100%}
-.pad .gw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 clamp(40px,6vw,72px) 'Nunito';color:light-dark(#ece8ef,#2d2833);pointer-events:none}
+.pad .gw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 clamp(40px,6vw,72px) 'Nunito';color:#ece8ef;pointer-events:none}
 .pens{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .pen{width:44px;height:44px;border-radius:50%;border:3px solid transparent}.pen.on{border-color:var(--ink)}
 .sc{display:grid;gap:12px}
-.srow{background:light-dark(#fafafa,#29242e);border-radius:14px;padding:10px}
+.srow{background:#fafafa;border-radius:14px;padding:10px}
 .srow .nm{font:400 22px 'Jua';display:flex;align-items:center;gap:8px}
 .stars{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:6px 0}
-.st{aspect-ratio:1;border-radius:8px;background:light-dark(#eee8ec,#3a3440);display:flex;align-items:center;justify-content:center}
+.st{aspect-ratio:1;border-radius:8px;background:#eee8ec;display:flex;align-items:center;justify-content:center}
 .st svg{width:70%;height:70%}
 @media(min-width:1101px){.wgrid{grid-template-columns:repeat(5,minmax(0,1fr))}.wc .f{font-size:clamp(16px,1.3vw,22px)}.stars{grid-template-columns:repeat(10,1fr)}.sc{gap:8px}}.st.on{background:#fff4d6}
-.sb{display:flex;gap:6px}.sb button{flex:1;min-height:44px;border-radius:10px;background:light-dark(#f1eef2,#37303c);font-weight:700;font-size:20px}
+.sb{display:flex;gap:6px}.sb button{flex:1;min-height:44px;border-radius:10px;background:#f1eef2;font-weight:700;font-size:20px}
 .rw{background:var(--amb);color:#3b2300;border-radius:10px;padding:6px 10px;font-weight:700;margin-top:6px;display:none}
 .rw.on{display:block}
 </style>
@@ -235,7 +243,7 @@ const NAMES={sein:'세인',seyeon:'세연'};
 const LEVELS={'gi1-ch3':{name:'Grammar Inside 1 · Ch.3 대명사·비인칭 it'}};
 const LV=(S.cfg&&LEVELS[S.cfg.lv])?S.cfg.lv:'gi1-ch3';
 let au=null;
-function playWeb(t){try{if(au)au.pause();au=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&ttsspeed=0.8&q='+encodeURIComponent(t));au.play().catch(()=>{})}catch(e){}}
+function playWeb(t){try{if(au)au.pause();au=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&ttsspeed=0.8&q='+encodeURIComponent('... '+t));au.preload='auto';au.play().catch(()=>{})}catch(e){}}
 function speak(t){
   if(window.Android&&Android.speak){try{Android.speak(t)}catch(e){}return}
   let ss=null,en=null;try{ss=window.speechSynthesis;en=ss&&ss.getVoices().find(v=>/^en/i.test(v.lang))}catch(e){}
@@ -308,28 +316,50 @@ seyeon:[
 ['fish','피시','물고기 🐟',[['I like fish.','나는 생선이 좋아.','S:I|V:like|O:fish'],['The fish is small.','그 물고기는 작아.','S:The fish|V:is|C:small']]],
 ['bird','버드','새 🐦',[['I see a bird.','새가 보여.','S:I|V:see|O:a bird'],['The bird can fly.','그 새는 날 수 있어.','S:The bird|V:can fly']]]]};
 const PAT={sein:[
-{id:'c3-1',t:'가까운 것·먼 것 하나',l:'This is ~ / That is ~',ex:[['This is my bag.','이것은 내 가방이야.'],['That is his house.','저것은 그의 집이야.']],q:['____ is my pencil. (이것은)','This','These']},
-{id:'c3-2',t:'여러 개를 가리킬 때',l:'These are ~ / Those are ~',ex:[['These are my shoes.','이것들은 내 신발이야.'],['Those are pandas.','저것들은 판다야.']],q:['____ are my books. (이것들은)','These','This']},
-{id:'c3-3',t:'날씨를 말하는 It (해석 안 함)',l:'It is + 날씨',ex:[['It is sunny.','날씨가 맑아.'],['It is cold today.','오늘은 추워.']],q:['____ is windy today.','It','This']},
-{id:'c3-4',t:'시간 묻고 답하기',l:'What time is it? — It is ~.',ex:[['What time is it now?','지금 몇 시야?'],['It is 7:05.','7시 5분이야.']],q:['What time is ____ now?','it','this']},
-{id:'c3-5',t:'요일·날짜 묻기',l:'What day is it? / What is the date?',ex:[['What day is it today?','오늘 무슨 요일이야?'],['It is May 1st.','5월 1일이야.']],q:['What ____ is it today? — It is Monday.','day','date']},
-{id:'c3-6',t:'~의 (뒤에 명사)',l:'my / your / his / her + 명사',ex:[['I know his name.','나는 그의 이름을 알아.'],['Her bag is red.','그녀의 가방은 빨개.']],q:['I like ____ voice. (그의)','his','him']},
-{id:'c3-7',t:'~의 것 (혼자 씀)',l:'mine / yours / hers / ours / theirs',ex:[['This book is mine.','이 책은 내 거야.'],['The pen is hers.','그 펜은 그녀의 거야.']],q:['The green bag is ____. (너의 것)','yours','your']},
-{id:'c3-8',t:'동사 뒤 (~을/를)',l:'me / him / her / us / them',ex:[['I meet them every day.','나는 매일 그들을 만나.'],['Mom loves us.','엄마는 우리를 사랑해.']],q:['I see ____ every day. (그들을)','them','they']},
-{id:'c3-9',t:'사람 묶어 부르기',l:'A and I → We / A and B → They',ex:[['Julie and I are tall. → We are tall.','줄리와 나는 키가 커.'],['Kate and Joe are smart. → They are smart.','케이트와 조는 똑똑해.']],q:['Tom and I are friends. → ____ are friends.','We','They']},
-{id:'c3-10',t:"사람의 ~ ('s / s')",l:"Jack's / the students'",ex:[["The farmer's hat is big.",'그 농부의 모자는 커.'],["Do you know the students' names?",'그 학생들 이름 알아?']],q:["This is ____ bike. (Jack의)","Jack's","Jacks"]},
-{id:'c3-11',t:'거리를 말하는 It',l:'It is + 거리 (from / to)',ex:[['It is not far from here.','여기서 멀지 않아.'],['It is 2 km to the station.','역까지 2킬로미터야.']],q:['____ is 1 km to her house.','It','That']},
-{id:'c3-12',t:'~이 아니다',l:'am not / is not / are not',ex:[['These vegetables are not fresh.','이 채소들은 신선하지 않아.'],['It is not hers.','그건 그녀 거가 아니야.']],q:['These apples ____ not fresh.','are','is']}],
+{id:'c3-1',t:'가까운 것·먼 것 하나',l:'This is ~ / That is ~',ex:[['This is my bag.','이것은 내 가방이야.','S:This|V:is|C:my bag','이것은 / ~이다 / 나의 가방'],['That is his house.','저것은 그의 집이야.','S:That|V:is|C:his house','저것은 / ~이다 / 그의 집']],q:['____ is my pencil.','This','These','이것은 내 연필이야.']},
+{id:'c3-2',t:'여러 개를 가리킬 때',l:'These are ~ / Those are ~',ex:[['These are my shoes.','이것들은 내 신발이야.','S:These|V:are|C:my shoes','이것들은 / ~이다 / 나의 신발'],['Those are pandas.','저것들은 판다야.','S:Those|V:are|C:pandas','저것들은 / ~이다 / 판다들']],q:['____ are my books.','These','This','이것들은 내 책이야.']},
+{id:'c3-3',t:'날씨를 말하는 It (해석 안 함)',l:'It is + 날씨',ex:[['It is sunny.','날씨가 맑아.','S:It|V:is|C:sunny','(날씨가) / ~이다 / 맑은'],['It is cold today.','오늘은 추워.','S:It|V:is|C:cold|M:today','(날씨가) / ~이다 / 추운 / 오늘']],q:['____ is windy today.','It','This','오늘은 바람이 불어.']},
+{id:'c3-4',t:'시간 묻고 답하기',l:'What time is it? — It is ~.',ex:[['What time is it now?','지금 몇 시야?','C:What time|V:is|S:it|M:now','몇 시 / ~이니 / (시간이) / 지금'],['It is 7:05.','7시 5분이야.','S:It|V:is|C:7:05','(시간이) / ~이다 / 7시 5분']],q:['What time is ____ now?','it','this','지금 몇 시야?']},
+{id:'c3-5',t:'요일·날짜 묻기',l:'What day is it? / What is the date?',ex:[['What day is it today?','오늘 무슨 요일이야?','C:What day|V:is|S:it|M:today','무슨 요일 / ~이니 / (요일이) / 오늘'],['It is May 1st.','5월 1일이야.','S:It|V:is|C:May 1st','(날짜가) / ~이다 / 5월 1일']],q:['What ____ is it today? — It is Monday.','day','date','오늘 무슨 요일이야? — 월요일이야.']},
+{id:'c3-6',t:'~의 (뒤에 명사)',l:'my / your / his / her + 명사',ex:[['I know his name.','나는 그의 이름을 알아.','S:I|V:know|O:his name','나는 / 안다 / 그의 이름을'],['Her bag is red.','그녀의 가방은 빨개.','S:Her bag|V:is|C:red','그녀의 가방은 / ~이다 / 빨간']],q:['I like ____ voice.','his','him','나는 그의 목소리가 좋아.']},
+{id:'c3-7',t:'~의 것 (혼자 씀)',l:'mine / yours / hers / ours / theirs',ex:[['This book is mine.','이 책은 내 거야.','S:This book|V:is|C:mine','이 책은 / ~이다 / 나의 것'],['The pen is hers.','그 펜은 그녀의 거야.','S:The pen|V:is|C:hers','그 펜은 / ~이다 / 그녀의 것']],q:['The green bag is ____.','yours','your','그 초록 가방은 네 거야.']},
+{id:'c3-8',t:'동사 뒤 (~을/를)',l:'me / him / her / us / them',ex:[['I meet them every day.','나는 매일 그들을 만나.','S:I|V:meet|O:them|M:every day','나는 / 만난다 / 그들을 / 매일'],['Mom loves us.','엄마는 우리를 사랑해.','S:Mom|V:loves|O:us','엄마는 / 사랑한다 / 우리를']],q:['I see ____ every day.','them','they','나는 매일 그들을 봐.']},
+{id:'c3-9',t:'사람 묶어 부르기',l:'A and I → We / A and B → They',ex:[['Julie and I are tall.','Julie와 나는 키가 커.','S:Julie and I|V:are|C:tall','Julie와 나는 / ~이다 / 키가 큰'],['We are tall.','우리는 키가 커.','S:We|V:are|C:tall','우리는 / ~이다 / 키가 큰']],q:['Tom and I are friends. → ____ are friends.','We','They','Tom과 나는 친구야. → 우리는 친구야.']},
+{id:'c3-10',t:"사람의 ~ ('s / s')",l:"Jack's / the students'",ex:[["The farmer's hat is big.",'그 농부의 모자는 커.',"S:The farmer's hat|V:is|C:big",'그 농부의 모자는 / ~이다 / 큰'],["Do you know the students' names?",'그 학생들 이름 알아?',"H:Do|S:you|V:know|O:the students' names",'(묻는 말) / 너는 / 아니 / 그 학생들의 이름을']],q:["This is ____ bike.","Jack's","Jacks",'이건 Jack의 자전거야.']},
+{id:'c3-11',t:'거리를 말하는 It',l:'It is + 거리 (from / to)',ex:[['It is not far from here.','여기서 멀지 않아.','S:It|V:is not|C:far|M:from here','(거리가) / ~이 아니다 / 먼 / 여기서'],['It is 2 km to the station.','역까지 2킬로미터야.','S:It|V:is|C:2 km|M:to the station','(거리가) / ~이다 / 2킬로미터 / 역까지']],q:['____ is 1 km to her house.','It','That','그녀의 집까지 1킬로미터야.']},
+{id:'c3-12',t:'~이 아니다',l:'am not / is not / are not',ex:[['These vegetables are not fresh.','이 채소들은 신선하지 않아.','S:These vegetables|V:are not|C:fresh','이 채소들은 / ~이 아니다 / 신선한'],['It is not hers.','그건 그녀 거가 아니야.','S:It|V:is not|C:hers','그것은 / ~이 아니다 / 그녀의 것']],q:['These apples ____ not fresh.','are','is','이 사과들은 신선하지 않아.']}],
 seyeon:[
-{id:'y-1',t:'좋아하는 것 말하기',l:'I like ~',ex:[['I like apples.','나는 사과가 좋아.'],['I like dogs.','나는 강아지가 좋아.']],q:['I ____ cats.','like','am']},
-{id:'y-2',t:'나는 ~해',l:'I am ~',ex:[['I am happy.','나는 행복해.'],['I am eight.','나는 여덟 살이야.']],q:['I ____ happy.','am','is']},
-{id:'y-3',t:'가진 것 말하기',l:'I have ~',ex:[['I have a cat.','나는 고양이가 있어.'],['I have two books.','나는 책이 두 권 있어.']],q:['I ____ a dog.','have','am']},
-{id:'y-4',t:'소개하기',l:'This is my ~',ex:[['This is my book.','이건 내 책이야.'],['This is my mom.','이분은 우리 엄마야.']],q:['This ____ my bag.','is','are']},
-{id:'y-5',t:'날씨 말하기',l:'It is + 날씨',ex:[['It is sunny.','날씨가 맑아.'],['It is rainy.','비가 와.']],q:['____ is snowy.','It','I']},
-{id:'y-6',t:'그녀는·그는 ~해',l:'She is ~ / He is ~',ex:[['She is tall.','그녀는 키가 커.'],['He is my friend.','그는 내 친구야.']],q:['____ is my sister.','She','He']},
-{id:'y-7',t:'허락 구하기',l:'Can I ~?',ex:[['Can I play?','놀아도 돼요?'],['Can I have milk?','우유 마셔도 돼요?']],q:['____ I go?','Can','Am']},
-{id:'y-8',t:'보이는 것 말하기',l:'I see ~',ex:[['I see a bird.','새가 보여.'],['I see my dog.','내 강아지가 보여.']],q:['I ____ a fish.','see','am']}]};
-const QZ=[['____ are my friends.','They','Them'],['This bag is ____.','mine','my'],['____ are my shoes.','These','This'],['____ is cold today.','It','This'],['____ is my teacher.','He','It'],['I see ____ every day.','them','they'],['The pen is ____.','hers','her'],['____ are his books.','Those','That'],['Sein and I are tall. ____ are tall.','We','They'],['I know ____ name.','his','him'],['What time is ____ now?','it','this'],['What ____ is it today?','day','date'],['____ name is Cookie.','Its',"It's"],['These apples ____ fresh.','are','is'],['Is this ____?','yours','your'],['Those bikes are ____.','theirs','their'],['Mom loves ____.','us','we'],['____ is 2 km to the park.','It','That'],['This house is ____.','ours','our'],['____ is my sister.','She','Her']];
+{id:'y-1',t:'좋아하는 것 말하기',l:'I like ~',ex:[['I like apples.','나는 사과가 좋아.','S:I|V:like|O:apples','나는 / 좋아한다 / 사과를'],['I like dogs.','나는 강아지가 좋아.','S:I|V:like|O:dogs','나는 / 좋아한다 / 강아지를']],q:['I ____ cats.','like','am','나는 고양이가 좋아.']},
+{id:'y-2',t:'나는 ~해',l:'I am ~',ex:[['I am happy.','나는 행복해.','S:I|V:am|C:happy','나는 / ~이다 / 행복한'],['I am eight.','나는 여덟 살이야.','S:I|V:am|C:eight','나는 / ~이다 / 여덟 살']],q:['I ____ happy.','am','is','나는 행복해.']},
+{id:'y-3',t:'가진 것 말하기',l:'I have ~',ex:[['I have a cat.','나는 고양이가 있어.','S:I|V:have|O:a cat','나는 / 가지고 있다 / 고양이를'],['I have two books.','나는 책이 두 권 있어.','S:I|V:have|O:two books','나는 / 가지고 있다 / 책 두 권을']],q:['I ____ a dog.','have','am','나는 강아지가 있어.']},
+{id:'y-4',t:'소개하기',l:'This is my ~',ex:[['This is my book.','이건 내 책이야.','S:This|V:is|C:my book','이것은 / ~이다 / 나의 책'],['This is my mom.','이분은 우리 엄마야.','S:This|V:is|C:my mom','이분은 / ~이다 / 우리 엄마']],q:['This ____ my bag.','is','are','이건 내 가방이야.']},
+{id:'y-5',t:'날씨 말하기',l:'It is + 날씨',ex:[['It is sunny.','날씨가 맑아.','S:It|V:is|C:sunny','(날씨가) / ~이다 / 맑은'],['It is rainy.','비가 와.','S:It|V:is|C:rainy','(날씨가) / ~이다 / 비 오는']],q:['____ is snowy.','It','I','눈이 와.']},
+{id:'y-6',t:'그녀는·그는 ~해',l:'She is ~ / He is ~',ex:[['She is tall.','그녀는 키가 커.','S:She|V:is|C:tall','그녀는 / ~이다 / 키가 큰'],['He is my friend.','그는 내 친구야.','S:He|V:is|C:my friend','그는 / ~이다 / 나의 친구']],q:['____ is my sister.','She','He','그 애는 내 언니야.']},
+{id:'y-7',t:'허락 구하기',l:'Can I ~?',ex:[['Can I play?','놀아도 돼요?','H:Can|S:I|V:play','~해도 돼요? / 내가 / 놀다'],['Can I have milk?','우유 마셔도 돼요?','H:Can|S:I|V:have|O:milk','~해도 돼요? / 내가 / 먹다 / 우유를']],q:['____ I go?','Can','Am','가도 돼요?']},
+{id:'y-8',t:'보이는 것 말하기',l:'I see ~',ex:[['I see a bird.','새가 보여.','S:I|V:see|O:a bird','나는 / 본다 / 새를'],['I see my dog.','내 강아지가 보여.','S:I|V:see|O:my dog','나는 / 본다 / 내 강아지를']],q:['I ____ a fish.','see','am','물고기가 보여.']}]};
+const PR={This:'디스',this:'디스',These:'디즈',these:'디즈',That:'댓',that:'댓',Those:'도즈',It:'잇',it:'잇',I:'아이',We:'위',we:'위',They:'데이',they:'데이',Them:'뎀',them:'뎀',us:'어스',He:'히',he:'히',She:'쉬',Her:'허',her:'허',hers:'허즈',his:'히즈',him:'힘',my:'마이',mine:'마인',your:'유어',yours:'유어즈',our:'아워',ours:'아워즈',their:'데어',theirs:'데어즈',Its:'잇츠',"It's":'잇츠',"Jack's":'잭스',Jacks:'잭스',day:'데이',date:'데이트',are:'아',is:'이즈',am:'앰',Am:'앰',like:'라이크',have:'해브',Can:'캔',see:'씨'};
+const chunkHTML=mk=>mk.split('|').map(t=>{const r=t.slice(0,1),w=t.slice(2),R=ROLE[r];return `<span class="ck" style="background:${R[1]};border-color:${R[2]};color:${R[2]}"><b>${esc(w)}</b><i>${R[0]}</i></span>`}).join('<span class="cks">/</span>');
+const QZ=[
+['____ are my friends.','They','Them','그들은 내 친구들이야.','S:They|V:are|C:my friends','그들은 / ~이다 / 나의 친구들','friends 프렌즈 친구들'],
+['This bag is ____.','mine','my','이 가방은 내 거야.','S:This bag|V:is|C:mine','이 가방은 / ~이다 / 나의 것','bag 백 가방 · mine 마인 나의 것'],
+['____ are my shoes.','These','This','이것들은 내 신발이야.','S:These|V:are|C:my shoes','이것들은 / ~이다 / 나의 신발','shoes 슈즈 신발'],
+['____ is cold today.','It','This','오늘은 추워.','S:It|V:is|C:cold|M:today','(날씨가) / ~이다 / 추운 / 오늘','cold 콜드 추운 · today 투데이 오늘'],
+['____ is my teacher.','He','It','그는 우리 선생님이야.','S:He|V:is|C:my teacher','그는 / ~이다 / 나의 선생님','teacher 티처 선생님'],
+['I see ____ every day.','them','they','나는 매일 그들을 봐.','S:I|V:see|O:them|M:every day','나는 / 본다 / 그들을 / 매일','see 씨 보다 · every day 에브리 데이 매일'],
+['The pen is ____.','hers','her','그 펜은 그녀의 거야.','S:The pen|V:is|C:hers','그 펜은 / ~이다 / 그녀의 것','pen 펜 펜 · hers 허즈 그녀의 것'],
+['____ are his books.','Those','That','저것들은 그의 책이야.','S:Those|V:are|C:his books','저것들은 / ~이다 / 그의 책들','books 북스 책들'],
+['Sein and I are tall. ____ are tall.','We','They','세인이와 나는 키가 커. 우리는 키가 커.','S:We|V:are|C:tall','우리는 / ~이다 / 키가 큰','tall 톨 키가 큰'],
+['I know ____ name.','his','him','나는 그의 이름을 알아.','S:I|V:know|O:his name','나는 / 안다 / 그의 이름을','know 노우 알다 · name 네임 이름'],
+['What time is ____ now?','it','this','지금 몇 시야?','C:What time|V:is|S:it|M:now','몇 시 / ~이니 / (시간이) / 지금','time 타임 시간 · now 나우 지금'],
+['What ____ is it today?','day','date','오늘 무슨 요일이야?','C:What day|V:is|S:it|M:today','무슨 요일 / ~이니 / (요일이) / 오늘','day 데이 요일 · date 데이트 날짜'],
+['____ name is Cookie.','Its',"It's",'그것의 이름은 쿠키야.','S:Its name|V:is|C:Cookie','그것의 이름은 / ~이다 / 쿠키',"its 잇츠 그것의 · it's 잇츠 그것은 ~이다"],
+['These apples ____ fresh.','are','is','이 사과들은 신선해.','S:These apples|V:are|C:fresh','이 사과들은 / ~이다 / 신선한','apples 애플즈 사과들 · fresh 프레시 신선한'],
+['Is this ____?','yours','your','이거 네 거야?','V:Is|S:this|C:yours','~이니 / 이것은 / 너의 것','yours 유어즈 너의 것'],
+['Those bikes are ____.','theirs','their','저 자전거들은 그들의 거야.','S:Those bikes|V:are|C:theirs','저 자전거들은 / ~이다 / 그들의 것','bikes 바이크스 자전거들 · theirs 데어즈 그들의 것'],
+['Mom loves ____.','us','we','엄마는 우리를 사랑해.','S:Mom|V:loves|O:us','엄마는 / 사랑한다 / 우리를','love 러브 사랑하다 · us 어스 우리를'],
+['____ is 2 km to the park.','It','That','공원까지 2킬로미터야.','S:It|V:is|C:2 km|M:to the park','(거리가) / ~이다 / 2킬로미터 / 공원까지','park 파크 공원'],
+['This house is ____.','ours','our','이 집은 우리 거야.','S:This house|V:is|C:ours','이 집은 / ~이다 / 우리의 것','house 하우스 집 · ours 아워즈 우리의 것'],
+['____ is my sister.','She','Her','그 애는 내 여동생이야.','S:She|V:is|C:my sister','그녀는 / ~이다 / 나의 여자 형제','sister 시스터 여자 형제']];
 {const L=LEVELS['gi1-ch3'];L.words=L.words||WB.sein;L.pat=L.pat||PAT.sein;L.qz=L.qz||QZ.slice();}
 WB.sein=LEVELS[LV].words;PAT.sein=LEVELS[LV].pat;QZ.splice(0,QZ.length,...LEVELS[LV].qz);
 const WORDS=WB;
@@ -355,32 +385,44 @@ $('#wd').addEventListener('click',ev=>{
 });
 $('#kn').addEventListener('click',ev=>{const b=ev.target.closest('[data-un]');if(!b)return;const k=b.dataset.k;S.known[k]=S.known[k].filter(x=>x!==b.dataset.un);save();drawWords()});
 
-const ROLE={S:['주어','#dbeafe','var(--S)'],V:['동사','#fee2e2','var(--V)'],O:['목적어','#dcfce7','var(--O)'],C:['보충말','#f3e8ff','var(--C)'],M:['꾸밈말','#f1f5f9','var(--M)']};
+const ROLE={S:['주어','#dbeafe','var(--S)'],V:['동사','#fee2e2','var(--V)'],O:['목적어','#dcfce7','var(--O)'],C:['보충말','#f3e8ff','var(--C)'],M:['꾸밈말','#f1f5f9','var(--M)'],H:['도우미','#ffedd5','#ea580c']};
 $('#leg').innerHTML=Object.entries(ROLE).map(([k,[n,bg,c]])=>`<span style="background:${bg};color:${c}">${n}</span>`).join('')+'<span style="background:#fff4d6;color:#b45309">★ 이번 주 단어</span>';
 function weekMis(k){return weekWords(k).flatMap(([w,,,ss])=>ss.map(s=>[s[0],s[1],s[2],w]))}
-let pk='sein',pool=[],ans=[],done=false;
+let pk='sein',pool=[],ans=[],stage='build',rq=[],revealed=new Set();
+const ROLEQ={S:'주어 (누가·무엇이)',V:'동사 (~이다·~하다)',O:'목적어 (~을/를)',C:'보충말 (무엇·어떤)',H:'도우미 (질문 신호)'};
 const cur=()=>{const L=weekMis(pk);return L[S.pm[pk]%L.length]};
 const toks=()=>cur()[2].split('|').map((t,i)=>{const r=t.slice(0,1),w=t.slice(2);return{r,w,i}});
-function newPz(){const t=toks();do{pool=t.slice().sort(()=>Math.random()-.5)}while(t.length>1&&pool.every((x,i)=>x.i===i));ans=[];done=false;$('#pres').textContent='';drawPz()}
-const tk=(x,where)=>{const[n,bg,c]=ROLE[x.r],tw=x.w.toLowerCase().includes(cur()[3].toLowerCase())||(cur()[3]==='give'&&/gave/i.test(x.w));return `<button class="tk${tw?' tw':''}" style="background:${bg};border-color:${c};color:${c}" data-${where}="${x.i}"><b>${tw?'★ ':''}${esc(x.w)}</b><i>${n}</i></button>`};
+function newPz(){const t=toks();do{pool=t.slice().sort(()=>Math.random()-.5)}while(t.length>1&&pool.every((x,i)=>x.i===i));ans=[];stage='build';rq=[];revealed=new Set();$('#pres').textContent='';drawPz()}
+const tk=(x,where)=>{const tw=x.w.toLowerCase().includes(cur()[3].toLowerCase())||(cur()[3]==='give'&&/gave/i.test(x.w));
+  if(where==='a'&&(stage==='done'||revealed.has(x.i))){const[n,bg,c]=ROLE[x.r];return `<button class="tk${tw?' tw':''}" style="background:${bg};border-color:${c};color:${c}" data-a="${x.i}"><b>${tw?'★ ':''}${esc(x.w)}</b><i>${n}</i></button>`}
+  return `<button class="tk nt${tw?' tw':''}" data-${where}="${x.i}"><b>${tw?'★ ':''}${esc(x.w)}</b><i>?</i></button>`};
 function drawPz(){
   const L=weekMis(pk),c=cur();
   $('#pq').innerHTML=`“${esc(c[1])}” <span class="twl">★ ${esc(c[3])}</span> <small class="pn">${S.pm[pk]%L.length+1}/${L.length}</small>`;
-  $('#ans').innerHTML=ans.length?ans.map(x=>tk(x,'a')).join('')+`<b class="en" style="font-size:30px">${esc(c[0].slice(-1))}</b>`:'<span class="ph">여기에 문장이 만들어져요</span>';
-  $('#pool').innerHTML=pool.map(x=>tk(x,'p')).join('')||'<span class="ph">카드를 다 썼어요</span>';
+  $('#ans').innerHTML=ans.length?ans.map(x=>tk(x,'a')).join('')+`<b class="en" style="font-size:30px">${esc(c[0].slice(-1))}</b>`:'<span class="ph">① 우리말 뜻에 맞게 카드를 순서대로 눌러요</span>';
+  $('#pool').innerHTML=pool.map(x=>tk(x,'p')).join('')||(stage==='build'?'':'<span class="ph">② 문장 안에서 역할을 찾아요</span>');
   $$('.pkid').forEach(b=>b.classList.toggle('on',b.dataset.kid===pk));
+}
+function shakeAns(){const a=$('#ans');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
+function askRole(){
+  if(!rq.length){stage='done';drawPz();mark('pz');speak(cur()[0]);$('#pres').innerHTML=`정답! ${esc(cur()[0])} <span class="give">${['sein','seyeon'].map(k=>`<button data-give="${k}">${NAMES[k]}에게 ⭐</button>`).join('')}</span>`;return}
+  $('#pres').innerHTML=`순서 정답! 이제 <b>${ROLEQ[rq[0]]}</b> 카드를 눌러 보세요`;
 }
 function check(){
   if(pool.length)return;
-  if(ans.every((x,i)=>x.i===i)){done=true;mark('pz');speak(cur()[0]);$('#pres').innerHTML=`정답! ${esc(cur()[0])} <span class="give">${['sein','seyeon'].map(k=>`<button data-give="${k}">${NAMES[k]}에게 ⭐</button>`).join('')}</span>`}
-  else{$('#ans').classList.remove('shake');void $('#ans').offsetWidth;$('#ans').classList.add('shake');$('#pres').textContent='순서가 달라요. 카드를 눌러 다시 빼 보세요!'}
+  if(ans.every((x,i)=>x.i===i)){stage='role';rq=['S','V','O','C'].filter(r=>ans.some(x=>x.r===r));drawPz();askRole()}
+  else{shakeAns();$('#pres').textContent='순서가 달라요. 카드를 눌러 다시 빼 보세요!'}
 }
 $('#pz').addEventListener('click',ev=>{
   const kb=ev.target.closest('.pkid');if(kb){pk=kb.dataset.kid;newPz();return}
   const g=ev.target.closest('[data-give]');if(g){addStar(g.dataset.give,1);S.pm[pk]++;save();newPz();return}
-  if(done)return;
+  const a=ev.target.closest('[data-a]');
+  if(stage==='role'){if(!a)return;const x=ans.find(t=>t.i===+a.dataset.a);
+    if(x.r===rq[0]){ans.forEach(t=>{if(t.r===rq[0])revealed.add(t.i)});rq.shift();drawPz();askRole()}
+    else{shakeAns();$('#pres').innerHTML=`그 카드는 아니에요. <b>${ROLEQ[rq[0]]}</b>를 다시 찾아봐요`}return}
+  if(stage!=='build')return;
   const p=ev.target.closest('[data-p]');if(p){const i=+p.dataset.p;const x=pool.find(t=>t.i===i);pool=pool.filter(t=>t!==x);ans.push(x);drawPz();check();return}
-  const a=ev.target.closest('[data-a]');if(a){const i=+a.dataset.a;const x=ans.find(t=>t.i===i);ans=ans.filter(t=>t!==x);pool.push(x);$('#pres').textContent='';drawPz()}
+  if(a){const i=+a.dataset.a;const x=ans.find(t=>t.i===i);ans=ans.filter(t=>t!==x);pool.push(x);$('#pres').textContent='';drawPz()}
 });
 $('#psay').addEventListener('click',()=>speak(cur()[0]));
 $('#pnext').addEventListener('click',()=>{S.pm[pk]++;save();newPz()});
@@ -404,9 +446,9 @@ function drawGr(){
   const p=due[0],c=st.cards[p.id],opts=(dayNum+p.id.length)%2?[p.q[2],p.q[1]]:[p.q[1],p.q[2]];
   $('#gbody').innerHTML=`<div class="gtop"><span class="gb ${c.box?'rv':'nw'}">${c.box?`복습 · 레벨 ${c.box}`:'오늘의 새 패턴'}</span><span class="gt">${esc(p.t)}</span></div>
   <div class="gl en">${esc(p.l)}</div>
-  ${p.ex.map(([e,k])=>`<div class="gex"><button class="gsp" data-gs="${esc(e)}" aria-label="듣기">🔊</button><div><b class="en">${esc(e)}</b><small>${esc(k)}</small></div></div>`).join('')}
-  <div class="gq"><span class="k">빈칸에 알맞은 말은?</span><b class="en">${esc(p.q[0])}</b></div>
-  <div class="qo gopt">${opts.map(o=>`<button data-go="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="res" id="gres"></div>`;
+  ${p.ex.map(([e,k,mk,lit])=>`<div class="gex"><button class="gsp" data-gs="${esc(e)}" aria-label="듣기">🔊</button><div><div class="cks-row">${chunkHTML(mk)}</div><div class="tr2"><span class="tg1">직역</span>${esc(lit)}</div><div class="tr2"><span class="tg2">해석</span>${esc(k)}</div></div></div>`).join('')}
+  <div class="gq"><span class="k">빈칸에 알맞은 말은?</span><b class="en">${esc(p.q[0])}</b><small>${esc(p.q[3])}</small></div>
+  <div class="qo gopt">${opts.map(o=>`<button data-go="${esc(o)}">${esc(o)}<small>${esc(PR[o]||'')}</small></button>`).join('')}</div><div class="res" id="gres"></div>`;
 }
 $('#gr').addEventListener('click',ev=>{
   const kb=ev.target.closest('.gkid');if(kb){gk=kb.dataset.kid;drawGr();return}
@@ -420,16 +462,17 @@ $('#gr').addEventListener('click',ev=>{
 });
 let qDone=false;
 function drawQ(){
-  const [q,a,b]=QZ[S.qi%QZ.length];qDone=false;
+  const [q,a,b,ko]=QZ[S.qi%QZ.length];qDone=false;
   $('#qn').textContent=`${S.qi%QZ.length+1} / ${QZ.length}`;
-  $('#qq').textContent=q;
+  $('#qq').innerHTML=`${esc(q)}<small class="qko">${esc(ko)}</small>`;
   const opts=(S.qi%2?[b,a]:[a,b]);
-  $('#qo').innerHTML=opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('');
+  $('#qo').innerHTML=opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}<small>${esc(PR[o]||'')}</small></button>`).join('');
   $('#qres').innerHTML='';
 }
 $('#qo').addEventListener('click',ev=>{
-  const b=ev.target.closest('[data-o]');if(!b||qDone)return;const [q,a]=QZ[S.qi%QZ.length];
-  if(b.dataset.o===a){qDone=true;mark('qz');b.classList.add('good');speak(q.replace('____',a));$('#qres').innerHTML=`맞았어요! <span class="give">${['sein','seyeon'].map(k=>`<button data-qg="${k}">${NAMES[k]}에게 ⭐</button>`).join('')}</span>`}
+  const b=ev.target.closest('[data-o]');if(!b||qDone)return;const [q,a,,ko,mk,lit,voc]=QZ[S.qi%QZ.length];
+  if(b.dataset.o===a){qDone=true;mark('qz');b.classList.add('good');speak(q.replace('____',a));
+    $('#qres').innerHTML=`<div class="qan"><div class="cks-row">${chunkHTML(mk)}</div><div class="tr2"><span class="tg1">직역</span>${esc(lit)}</div><div class="tr2"><span class="tg2">해석</span>${esc(ko)}</div><div class="tr2"><span class="tg3">단어</span>${esc(voc)}</div></div>맞았어요! <span class="give">${['sein','seyeon'].map(k=>`<button data-qg="${k}">${NAMES[k]}에게 ⭐</button>`).join('')}</span>`}
   else{b.classList.add('bad');$('#qres').textContent='다시 생각해 봐요!'}
 });
 $('#qres').addEventListener('click',ev=>{const g=ev.target.closest('[data-qg]');if(!g)return;addStar(g.dataset.qg,1);S.qi++;save();drawQ()});
