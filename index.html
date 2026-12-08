@@ -460,7 +460,7 @@ function drawPz(){
 }
 function shakeAns(){const a=$('#ans');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
 function askRole(){
-  if(!rq.length){if(!pOver&&!S.pdd[pk].includes(cur()[0]))S.pdd[pk].push(cur()[0]);stage='done';drawPz();mark('pz');lg('pzOk');rmWn('pz',x=>x.t[0]===cur()[0]);speak(cur()[0]);$('#pres').innerHTML=`${!pOver&&pzDoneToday(pk)?'<b class="fin2">🎉 5개 모두 정답! 오늘 문장 퍼즐 학습 끝!</b> ':''}정답! ${esc(cur()[0])} <span class="give"><button data-give="${pk}">${NAMES[pk]}에게 ⭐</button></span>`;return}
+  if(!rq.length){if(!pOver&&!S.pdd[pk].includes(cur()[0])){S.pdd[pk].push(cur()[0]);addStar(pk,1)}stage='done';drawPz();mark('pz');lg('pzOk');rmWn('pz',x=>x.t[0]===cur()[0]);speak(cur()[0]);$('#pres').innerHTML=`${!pOver&&pzDoneToday(pk)?'<b class="fin2">🎉 5개 모두 정답! 오늘 문장 퍼즐 학습 끝!</b> ':''}정답! ${esc(cur()[0])} <span class="give"><button data-give="${pk}">⭐ 받았어요 · 다음 ▶</button></span>`;return}
   $('#pres').innerHTML=`순서 정답! 이제 <b>${ROLEQ[rq[0]]}</b> 카드를 눌러 보세요`;
 }
 function check(){
@@ -470,7 +470,7 @@ function check(){
 }
 $('#pz').addEventListener('click',ev=>{
   const kb=ev.target.closest('.pkid');if(kb){pk=kb.dataset.kid;pOver=null;newPz();return}
-  const g=ev.target.closest('[data-give]');if(g){addStar(g.dataset.give,1);if(pOver)pOver=null;else S.pm[pk]++;save();newPz();return}
+  const g=ev.target.closest('[data-give]');if(g){if(pOver)pOver=null;else S.pm[pk]++;save();newPz();return}
   const a=ev.target.closest('[data-a]');
   if(stage==='role'){if(!a)return;const x=ans.find(t=>t.i===+a.dataset.a);
     if(x.r===rq[0]){ans.forEach(t=>{if(t.r===rq[0])revealed.add(t.i)});rq.shift();drawPz();askRole()}
@@ -564,24 +564,24 @@ function drawQ(){
 }
 $('#qo').addEventListener('click',ev=>{
   const b=ev.target.closest('[data-o]');if(!b||qDone)return;const i=qCur,[q,a,,ko,mk,lit,voc]=getQ(i);
-  if(b.dataset.o===a){qDone=true;if(!qMode&&!S.qdd[qk].includes(i))S.qdd[qk].push(i);mark('qz');lg('qzOk');b.classList.add('good');speak(q.replace('____',a));
-    $('#qres').innerHTML=`<div class="qan"><div class="cks-row">${chunkHTML(mk)}</div><div class="tr2"><span class="tg1">직역</span>${esc(lit)}</div><div class="tr2"><span class="tg2">해석</span>${esc(ko)}</div><div class="tr2"><span class="tg3">단어</span>${esc(voc)}</div></div>${!qMode&&qDoneToday()?'<b class="fin2">🎉 5문제 모두 완료! 오늘 퀴즈 학습 끝!</b><br>':''}맞았어요! <span class="give"><button data-qg="${qk}">${NAMES[qk]}에게 ⭐</button></span>`}
+  if(b.dataset.o===a){qDone=true;if(!qMode&&!S.qdd[qk].includes(i)){S.qdd[qk].push(i);addStar(qk,1)}mark('qz');lg('qzOk');b.classList.add('good');speak(q.replace('____',a));
+    $('#qres').innerHTML=`<div class="qan"><div class="cks-row">${chunkHTML(mk)}</div><div class="tr2"><span class="tg1">직역</span>${esc(lit)}</div><div class="tr2"><span class="tg2">해석</span>${esc(ko)}</div><div class="tr2"><span class="tg3">단어</span>${esc(voc)}</div></div>${!qMode&&qDoneToday()?'<b class="fin2">🎉 5문제 모두 완료! 오늘 퀴즈 학습 끝!</b><br>':''}맞았어요! <span class="give"><button data-qg="${qk}">⭐ 받았어요 · 다음 ▶</button></span>`}
   else{if(!b.classList.contains('bad')){lg('qzNg');addWn('qz',i)}b.classList.add('bad');$('#qres').textContent='다시 생각해 봐요! (오답 노트에 저장했어요)'}
 });
-$('#qres').addEventListener('click',ev=>{const g=ev.target.closest('[data-qg]');if(!g)return;addStar(g.dataset.qg,1);const id=qCur;
+$('#qres').addEventListener('click',ev=>{const g=ev.target.closest('[data-qg]');if(!g)return;const id=qCur;
   if(qMode)rmWn('qz',x=>x===id);else S.qi++;save();drawQ()});
 $('#qnext').addEventListener('click',()=>{const W=myWn();if(qMode&&W.length>1){const p=S.wn.qz.indexOf(W[0]);S.wn.qz.splice(p,1);S.wn.qz.push(W[0])}else if(!qMode)S.qi++;save();drawQ()});
 document.addEventListener('click',ev=>{const b=ev.target.closest('.qkid');if(!b)return;qk=b.dataset.kid;qMode=false;S.qi=0;drawQ()});
 $('#qsay').addEventListener('click',()=>{const i=qCur,z=getQ(i);if(z)speak(z[0].replace('____',z[1]))});
 
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#f59e0b" stroke="#b45309" stroke-width="1"/></svg>';
-function drawSc(){$('#sc').innerHTML=KIDIDS.map(k=>{const n=starsOf(k);return `<div class="srow"><div class="nm">${NAMES[k]} <span style="font:900 18px Nunito;color:var(--mute)">${n}/10</span></div><div class="stars">${Array.from({length:10},(_,i)=>{const f=Math.max(0,Math.min(1,n-i));return `<div class="st"><div class="fl" style="width:${f*100}%"></div>${STAR.replace('fill="#f59e0b"','fill="none"').replace('stroke-width="1"','stroke-width="1.6"')}</div>`}).join('')}</div><div class="small">이번 주 ${S.wp[k]} / ${Math.round(PPS()*10)}점 · 1주일 미션을 다 하면 별 10개</div><div class="sb"><button data-m="${k}" aria-label="별 빼기">−</button><button data-pl="${k}" aria-label="별 더하기">+</button></div><div class="rw${n>=10?' on':''}">별 10개! 보상 카드 1장 고르기 🎁 <button class="pill" data-rs="${k}" style="min-height:36px;margin-left:6px">다시 시작</button></div></div>`}).join('')}
+function drawSc(){$('#sc').innerHTML=KIDIDS.map(k=>{const n=starsOf(k);return `<div class="srow"><div class="nm">${NAMES[k]} <span style="font:900 18px Nunito;color:var(--mute)">${n}/10</span></div><div class="stars">${Array.from({length:10},(_,i)=>{const f=Math.max(0,Math.min(1,n-i));return `<div class="st"><div class="fl" style="width:${f*100}%"></div>${STAR.replace('fill="#f59e0b"','fill="none"').replace('stroke-width="1"','stroke-width="1.6"')}</div>`}).join('')}</div><div class="small">이번 주 ${S.wp[k]} / ${Math.round(PPS()*10)}점 · 매일 퍼즐·퀴즈·손글씨를 다 하면 7일 뒤 별 10개</div><div class="rw${n>=10?' on':''}">별 10개! 보상 카드 1장 고르기 🎁 <button class="pill" data-rs="${k}" style="min-height:36px;margin-left:6px">다시 시작</button></div></div>`}).join('')}
 const wkKey=wkS.toDateString();
 if(!S.wp||S.wp.wk!==wkKey)S.wp={wk:wkKey};ensureK(S.wp,()=>0);
-const PPS=()=>Math.max(1,7*((typeof CFG!=='undefined'?CFG.pz+CFG.qz:10))/10);
+const PPS=()=>Math.max(1,7*((typeof CFG!=='undefined'?CFG.pz+CFG.qz+CFG.hw:11))/10);
 const starsOf=k=>Math.min(10,Math.round(S.wp[k]/PPS()*10)/10);
 function addStar(k,d){S.wp[k]=Math.max(0,S.wp[k]+d);save();drawSc()}
-$('#sc').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;if(t.dataset.pl)addStar(t.dataset.pl,Math.round(PPS()));if(t.dataset.m)addStar(t.dataset.m,-Math.round(PPS()));if(t.dataset.rs){S.wp[t.dataset.rs]=0;save();drawSc()}});
+$('#sc').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;if(t.dataset.rs){S.wp[t.dataset.rs]=0;save();drawSc()}});
 
 const cv=$('#cv'),ctx=cv.getContext('2d');let pen='#1f1a24',drawing=false;
 const PENS=['#1f1a24','#2563eb','#dc2626','#16a34a','#9333ea'];
@@ -596,7 +596,7 @@ cv.addEventListener('pointermove',e=>{if(!drawing)return;const[x,y]=pt(e);ctx.li
 const end=()=>drawing=false;cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
 $('#pclr').addEventListener('click',()=>{const r=cv.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);inkLen=0;setGuide()});
 let gWord=null,hk=KIDIDS[0];
-if(!S.hwk)S.hwk={};ensureK(S.hwk,()=>0);
+if(!S.hdd||S.hdd.d!==dayKey)S.hdd={d:dayKey};ensureK(S.hdd,()=>0);if(!S.hwk)S.hwk={};ensureK(S.hwk,()=>0);
 function setGuide(){$$('.hkid').forEach(b=>b.classList.toggle('on',b.dataset.kid===hk));if(typeof dMode!=='undefined'&&dMode){$('#gw').textContent='';return}const L=weekWords(hk);gWord=L[(S.hwk[hk]||0)%L.length];$('#gw').innerHTML=`<div class="gwe">${esc(gWord[0])}</div><div class="gwk">[${esc(gWord[1])}] ${esc(gWord[2])}</div>`;return;const pool=weekWords('sein').concat(weekWords('seyeon'));$('#gw').textContent=pool[(now.getDate()+S.qi)%pool.length][0]}
 
 $('#fs').addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}});
@@ -760,7 +760,7 @@ function saveHW(label){
   }catch(e){}
   lg('hw');mark('hw');$('#hres').textContent=`저장했어요! 오늘 손글씨 ${(S.hw[dayKey]||[]).length}개 ✍️`;return true;
 }
-$('#hsave').addEventListener('click',()=>{if(dMode)return;if(saveHW(gWord?`${NAMES[hk]}: ${gWord[0]}`:'')){clearPad();S.hwk[hk]=(S.hwk[hk]||0)+1;save();setGuide()}});
+$('#hsave').addEventListener('click',()=>{if(dMode)return;if(saveHW(gWord?`${NAMES[hk]}: ${gWord[0]}`:'')){clearPad();if(S.hdd[hk]<CFG.hw){S.hdd[hk]++;addStar(hk,1)}S.hwk[hk]=(S.hwk[hk]||0)+1;save();setGuide()}});
 document.addEventListener('click',ev=>{const b=ev.target.closest('.hkid');if(!b)return;hk=b.dataset.kid;clearPad();if(dMode){pickDict();drawDict();speak(dWord[0])}else setGuide()});
 $('#hsay').addEventListener('click',()=>{if(dMode&&dWord)speak(dWord[0]);else if(gWord)speak(gWord[0])});
 $('#hnext').addEventListener('click',()=>{if(dMode)return;clearPad();S.hwk[hk]=(S.hwk[hk]||0)+1;save();setGuide()});
