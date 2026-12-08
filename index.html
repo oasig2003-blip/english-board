@@ -112,7 +112,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 </style>
 <section class="z v" id="wd">
   <div class="zh"><h2>Today's Words</h2><small>카드를 누르면 뒤집혀요</small>
-    <button class="pill kid on" data-kid="sein">세인</button><button class="pill kid" data-kid="seyeon">세연</button></div>
+    <span class="ktabs" data-c="kid"></span></div>
   <div class="wweek" id="wweek"></div><div class="wgrid" id="wgrid"></div>
 </section>
 
@@ -125,6 +125,9 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 .tk{border-radius:12px;border-bottom:6px solid;min-height:62px;padding:6px 16px 2px;display:flex;flex-direction:column;align-items:center;line-height:1.05;box-shadow:0 2px 4px rgba(0,0,0,.12);transition:transform .15s}
 .tk b{font:900 clamp(22px,2.4vw,30px) 'Nunito'}.tk i{font-style:normal;font-size:13px;font-weight:700;margin-top:3px}
 .tk:active{transform:scale(.94)}
+.kedit{text-align:left;background:#f8f5fa;border-radius:12px;padding:10px;margin:6px 0}.kedit small{color:#6b6270;font-size:12px}
+.krow{display:flex;gap:6px;margin:6px 0;align-items:center}.krow .kn{width:100px!important}.krow .ka{width:70px!important}.krow .kl2{flex:1;font:inherit;font-size:13px;padding:8px;border-radius:10px;border:2px solid #ddd;min-width:0}.krm{width:36px;height:36px;border-radius:10px;background:#fee2e2;color:#b91c1c}
+
 .st{position:relative;overflow:hidden;background:#eee8ec}.st .fl{position:absolute;left:0;top:0;bottom:0;background:#fde68a}.st svg{position:relative}
 .fin{font:400 26px 'Jua',sans-serif;color:#16a34a;padding:10px}.fin2{color:#16a34a}
 
@@ -161,7 +164,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 </style>
 <section class="z v" id="pz">
   <div class="zh"><h2>Sentence Puzzle</h2><small>카드를 순서대로 눌러 문장을 만들어요</small>
-    <button class="pill pkid on" data-kid="sein">세인 미션</button><button class="pill pkid" data-kid="seyeon">세연 미션</button></div>
+    <span class="ktabs" data-c="pkid"></span></div>
   <div class="mis"><span class="q" id="pq"></span><button class="say" id="psay">들어 보기</button><button class="say" id="psay3">🔁 3번 듣기</button><button class="pill" id="prec">🎙 따라 읽기</button><button class="pill" id="pnext">다음 미션 ›</button></div>
   <div class="recbar" id="recbar" hidden></div>
   <div class="row" id="ans"></div>
@@ -187,8 +190,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 </style>
 <section class="z v" id="kn">
   <div class="zh"><h2>I know it!</h2><small>외운 단어 — 누르면 다시 공부 칸으로</small></div>
-  <div class="kh">세인</div><div class="kl" id="kn-sein"></div>
-  <div class="kh">세연</div><div class="kl" id="kn-seyeon"></div>
+  <div id="knk"></div>
   <div class="kh wnt">📒 오답 노트</div><div id="wn"></div>
 </section>
 <style>
@@ -204,7 +206,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 </style>
 <section class="z t" id="gr">
   <div class="zh"><h2>Daily Grammar</h2><small id="gcnt"></small>
-    <button class="pill gkid on" data-kid="sein">세인</button><button class="pill gkid" data-kid="seyeon">세연</button></div>
+    <span class="ktabs" data-c="gkid"></span></div>
   <div id="gbody"></div>
 </section>
 </div>
@@ -232,13 +234,13 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 .rw.on{display:block}
 </style>
 <section class="z t">
-  <div class="zh"><h2>Today's Quiz</h2><button class="pill qkid on" data-kid="sein">세인</button><button class="pill qkid" data-kid="seyeon">세연</button><button class="say" id="qsay">🔊 문장 듣기</button><small id="qn"></small><button class="pill" id="qnext">다음 문제 ›</button></div>
+  <div class="zh"><h2>Today's Quiz</h2><span class="ktabs" data-c="qkid"></span><button class="say" id="qsay">🔊 문장 듣기</button><small id="qn"></small><button class="pill" id="qnext">다음 문제 ›</button></div>
   <div class="qq" id="qq"></div>
   <div class="qo" id="qo"></div>
   <div class="res" id="qres"></div>
 </section>
 <section class="z t">
-  <div class="zh"><h2>손글씨 연습</h2><button class="pill hkid on" data-kid="sein">세인</button><button class="pill hkid" data-kid="seyeon">세연</button><small>손가락으로 따라 써요</small><button class="say" id="hsay">🔊</button><button class="pill" id="hnext">다음 단어</button><button class="say" id="hsave">✔ 다 썼어요</button><button class="pill" id="dmode">받아쓰기</button><button class="pill" id="pclr">지우기</button></div>
+  <div class="zh"><h2>손글씨 연습</h2><span class="ktabs" data-c="hkid"></span><small>손가락으로 따라 써요</small><button class="say" id="hsay">🔊</button><button class="pill" id="hnext">다음 단어</button><button class="say" id="hsave">✔ 다 썼어요</button><button class="pill" id="dmode">받아쓰기</button><button class="pill" id="pclr">지우기</button></div>
   <div class="pad" id="pad"><div class="gw" id="gw"></div><canvas id="cv"></canvas></div>
   <div class="pens" id="pens"></div>
   <div class="dbar" id="dbar"></div>
@@ -260,7 +262,11 @@ let S={stars:{sein:0,seyeon:0},known:{sein:[],seyeon:[]},wx:null,season:null,gal
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(S,v)}catch(e){}
 const save=()=>{try{const v=JSON.stringify(S);localStorage.setItem(KEY,v);return localStorage.getItem(KEY)===v}catch(e){return false}};
 let storageOK=false;try{localStorage.setItem('kb_test','1');storageOK=localStorage.getItem('kb_test')==='1';localStorage.removeItem('kb_test')}catch(e){storageOK=false}
-const NAMES={sein:'세인',seyeon:'세연'};
+if(!S.kids)S.kids=[{id:'sein',name:'세인',age:10,lv:'auto'},{id:'seyeon',name:'세연',age:8,lv:'auto'}];
+const KIDS=S.kids,KIDIDS=KIDS.map(k=>k.id);
+const NAMES=Object.fromEntries(KIDS.map(k=>[k.id,k.name]));
+const ensureK=(o,init)=>{for(const id of KIDIDS)if(o[id]===undefined)o[id]=init();return o};
+ensureK(S.known,()=>[]);ensureK(S.pm,()=>0);
 /* 세인 레벨 팩: 새 범위를 받으면 여기에 { name, words, mis, qz } 를 하나씩 추가 */
 const LEVELS={'gi1-ch3':{name:'Grammar Inside 1 · Ch.3 대명사·비인칭 it'}};
 const REV1={"words": [["flow", "플로우", "흐르다", [["The river flows through the country.", "강이 그 나라를 지나 흘러.", "S:The river|V:flows|M:through the country"]]], ["through", "쓰루", "~을 통해", [["Water flows through the pipe.", "물이 관을 통해 흘러.", "S:Water|V:flows|M:through the pipe"]]], ["country", "컨트리", "국가, 나라", [["Egypt is a big country.", "이집트는 큰 나라야.", "S:Egypt|V:is|C:a big country"]]], ["mice", "마이스", "쥐들 (mouse의 복수)", [["I can see two mice.", "쥐 두 마리가 보여.", "S:I|V:can see|O:two mice"]]], ["end", "엔드", "끝나다", [["The movie ends at nine.", "영화는 9시에 끝나.", "S:The movie|V:ends|M:at nine"]]], ["ancient", "에인션트", "고대의", [["It is an ancient city.", "그곳은 고대 도시야.", "S:It|V:is|C:an ancient city"]]], ["Egyptian", "이집션", "이집트 사람", [["The Egyptians lived by the river.", "이집트 사람들은 강가에 살았어.", "S:The Egyptians|V:lived|M:by the river"]]], ["teeth", "티쓰", "이들 (tooth의 복수)", [["Brush your teeth after meals.", "식사 후에 이를 닦아.", "V:Brush|O:your teeth|M:after meals"]]], ["travel", "트래블", "여행; 이동", [["Travel is fun.", "여행은 재미있어.", "S:Travel|V:is|C:fun"]]], ["farming", "파밍", "농업, 농사", [["Farming needs water.", "농사에는 물이 필요해.", "S:Farming|V:needs|O:water"]]], ["wildlife", "와일드라이프", "야생 생물", [["Wildlife needs clean water.", "야생 생물에게는 깨끗한 물이 필요해.", "S:Wildlife|V:needs|O:clean water"]]], ["feet", "피트", "발들 (foot의 복수)", [["Your feet are clean.", "너의 발은 깨끗해.", "S:Your feet|V:are|C:clean"]]], ["crocodile", "크로커다일", "악어", [["Crocodiles live in the river.", "악어는 강에 살아.", "S:Crocodiles|V:live|M:in the river"]]], ["important", "임포턴트", "중요한", [["Water is important to us.", "물은 우리에게 중요해.", "S:Water|V:is|C:important|M:to us"]]], ["math", "매스", "수학", [["I like math.", "나는 수학이 좋아.", "S:I|V:like|O:math"]]], ["geese", "기스", "거위들 (goose의 복수)", [["I raise chickens and geese.", "나는 닭과 거위를 길러.", "S:I|V:raise|O:chickens and geese"]]], ["homework", "홈워크", "숙제", [["I have a lot of homework.", "나는 숙제가 많아.", "S:I|V:have|O:a lot of homework"]]], ["due", "듀", "~하기로 되어 있는[예정된]", [["The homework is due today.", "숙제는 오늘까지야.", "S:The homework|V:is|C:due|M:today"]]], ["hand in", "핸드 인", "제출하다", [["Hand in your homework.", "숙제를 제출해.", "V:Hand in|O:your homework"]]], ["write", "라이트", "쓰다", [["I write a letter.", "나는 편지를 써.", "S:I|V:write|O:a letter"]]], ["thieves", "띠브즈", "도둑들 (thief의 복수)", [["They are thieves.", "그들은 도둑이야.", "S:They|V:are|C:thieves"]]], ["say", "세이", "말하다; 표현하다", [["Say sorry to your sister.", "동생에게 미안하다고 말해.", "V:Say|O:sorry|M:to your sister"]]], ["reason", "리즌", "이유", [["What is the reason?", "이유가 뭐야?", "C:What|V:is|S:the reason"]]], ["sick", "씩", "아픈", [["I am sick today.", "나는 오늘 아파.", "S:I|V:am|C:sick|M:today"]]], ["high", "하이", "높은", [["He has a high fever.", "그는 열이 높아.", "S:He|V:has|O:a high fever"]]], ["sheep", "쉽", "양 (복수도 sheep)", [["There are two sheep on the grass.", "풀밭 위에 양 두 마리가 있어.", "M:There|V:are|S:two sheep|M:on the grass"]]], ["fever", "피버", "열", [["I have a fever.", "나는 열이 나.", "S:I|V:have|O:a fever"]]], ["happen", "해픈", "일어나다", [["What happened?", "무슨 일이 일어났어?", "S:What|V:happened"]]], ["hope", "호프", "바라다", [["We hope for snow.", "우리는 눈이 오길 바라.", "S:We|V:hope|M:for snow"]]], ["accept", "억셉트", "받아들이다", [["Please accept my apology.", "제 사과를 받아 주세요.", "M:Please|V:accept|O:my apology"]]], ["deer", "디어", "사슴 (복수도 deer)", [["Many deer are on the grass.", "많은 사슴이 풀밭에 있어.", "S:Many deer|V:are|M:on the grass"]]], ["apology", "어팔러지", "사과", [["I want an apology.", "나는 사과를 받고 싶어.", "S:I|V:want|O:an apology"]]], ["understand", "언더스탠드", "이해하다", [["I understand you.", "나는 너를 이해해.", "S:I|V:understand|O:you"]]], ["sincerely", "신시얼리", "진심으로", [["I am sincerely sorry.", "진심으로 미안해.", "S:I|V:am|M:sincerely|C:sorry"]]], ["fail", "페일", "실패하다", [["He failed the test.", "그는 시험에 떨어졌어.", "S:He|V:failed|O:the test"]]], ["cities", "시티즈", "도시들 (city의 복수)", [["I visited three cities.", "나는 도시 세 곳을 방문했어.", "S:I|V:visited|O:three cities"]]], ["forget", "퍼겟", "잊다", [["Don't forget your bag.", "가방 잊지 마.", "V:Don't forget|O:your bag"]]], ["promise", "프라미스", "약속하다", [["I promise.", "약속할게.", "S:I|V:promise"]]], ["rose", "로즈", "장미(꽃)", [["These roses are red.", "이 장미들은 빨개.", "S:These roses|V:are|C:red"]]], ["cheerful", "치어풀", "발랄한; 생기를 주는", [["She is very cheerful.", "그녀는 아주 발랄해.", "S:She|V:is|C:very cheerful"]]], ["cherries", "체리즈", "체리들 (cherry의 복수)", [["These cherries are sweet.", "이 체리들은 달아.", "S:These cherries|V:are|C:sweet"]]], ["tradition", "트래디션", "전통", [["It is an old tradition.", "그건 오래된 전통이야.", "S:It|V:is|C:an old tradition"]]], ["show", "쇼", "보여 주다", [["Show me your book.", "네 책을 보여 줘.", "V:Show|O:me|O:your book"]]], ["kindness", "카인드니스", "친절함", [["Thank you for your kindness.", "친절하게 대해 줘서 고마워.", "V:Thank|O:you|M:for your kindness"]]], ["holiday", "할러데이", "휴일, 공휴일", [["Today is a holiday.", "오늘은 휴일이야.", "S:Today|V:is|C:a holiday"]]], ["expensive", "익스펜시브", "비싼", [["Roses are expensive.", "장미는 비싸.", "S:Roses|V:are|C:expensive"]]], ["loaf", "로프", "(빵) 한 덩이", [["He buys a loaf of bread.", "그는 빵 한 덩이를 사.", "S:He|V:buys|O:a loaf of bread"]]], ["wonderful", "원더풀", "멋진", [["It is a wonderful day.", "정말 멋진 날이야.", "S:It|V:is|C:a wonderful day"]]], ["spread", "스프레드", "펼치다; 퍼뜨리다", [["Spread the map on the table.", "탁자 위에 지도를 펼쳐.", "V:Spread|O:the map|M:on the table"]]], ["joy", "조이", "기쁨", [["Flowers give us joy.", "꽃은 우리에게 기쁨을 줘.", "S:Flowers|V:give|O:us|O:joy"]]], ["soft", "소프트", "부드러운", [["The bread is soft.", "그 빵은 부드러워.", "S:The bread|V:is|C:soft"]]], ["slice", "슬라이스", "(얇은) 조각, 장", [["Give me three slices of cheese.", "치즈 세 장을 주세요.", "V:Give|O:me|O:three slices of cheese"]]], ["angry", "앵그리", "화난", [["Mom is angry.", "엄마가 화났어.", "S:Mom|V:is|C:angry"]]], ["normal", "노멀", "보통의", [["It is a normal day.", "평범한 날이야.", "S:It|V:is|C:a normal day"]]], ["colorful", "컬러풀", "형형색색의", [["The flowers are colorful.", "그 꽃들은 알록달록해.", "S:The flowers|V:are|C:colorful"]]], ["the day after", "더 데이 애프터", "그 다음 날", [["I met him the day after.", "나는 그 다음 날 그를 만났어.", "S:I|V:met|O:him|M:the day after"]]], ["bowl", "보울", "그릇", [["He eats a bowl of salad.", "그는 샐러드 한 그릇을 먹어.", "S:He|V:eats|O:a bowl of salad"]]], ["strange", "스트레인지", "이상한", [["That is a strange story.", "그건 이상한 이야기야.", "S:That|V:is|C:a strange story"]]], ["exact", "이그잭트", "정확한", [["What is the exact time?", "정확한 시간이 몇 시야?", "C:What|V:is|S:the exact time"]]], ["origin", "오리진", "기원, 유래", [["What is the origin of the name?", "그 이름의 유래는 뭐야?", "C:What|V:is|S:the origin of the name"]]], ["maybe", "메이비", "어쩌면, 아마", [["Maybe it will rain.", "아마 비가 올 거야.", "M:Maybe|S:it|V:will rain"]]], ["glass", "글래스", "잔, 유리컵", [["I want a glass of juice.", "나는 주스 한 잔을 원해.", "S:I|V:want|O:a glass of juice"]]], ["come from", "컴 프럼", "~의 출신이다, ~에서 생겨나다", [["I come from Korea.", "나는 한국에서 왔어.", "S:I|V:come from|O:Korea"]]], ["church", "처치", "교회", [["There are two churches in my town.", "우리 동네에는 교회가 두 개 있어.", "M:There|V:are|S:two churches|M:in my town"]]], ["collect", "컬렉트", "모으다", [["I collect stamps.", "나는 우표를 모아.", "S:I|V:collect|O:stamps"]]], ["poor", "푸어", "가난한", [["The poor man needs help.", "그 가난한 남자는 도움이 필요해.", "S:The poor man|V:needs|O:help"]]], ["receive", "리시브", "받다", [["I received a present.", "나는 선물을 받았어.", "S:I|V:received|O:a present"]]], ["event", "이벤트", "사건; 경기", [["It is a big event.", "그건 큰 행사야.", "S:It|V:is|C:a big event"]]], ["all day", "올 데이", "하루 종일", [["It snowed all day.", "하루 종일 눈이 왔어.", "S:It|V:snowed|M:all day"]]], ["sale", "세일", "판매; 할인 판매", [["The shoes are on sale.", "그 신발은 할인 중이야.", "S:The shoes|V:are|M:on sale"]]], ["item", "아이템", "항목; 물품", [["This item is cheap.", "이 물건은 싸.", "S:This item|V:is|C:cheap"]]], ["low", "로우", "낮은; 저렴한", [["The price is low.", "가격이 낮아.", "S:The price|V:is|C:low"]]], ["price", "프라이스", "가격", [["What is the price?", "가격이 얼마야?", "C:What|V:is|S:the price"]]], ["worker", "워커", "노동자", [["The workers are busy.", "그 노동자들은 바빠.", "S:The workers|V:are|C:busy"]]]], "pat": [{"id": "r1-1", "t": "복수형 기본: +s", "l": "book → books / pencil → pencils", "ex": [["I have two books.", "나는 책이 두 권 있어.", "S:I|V:have|O:two books", "나는 / 가지고 있다 / 책 두 권을"], ["I saw many flowers.", "나는 꽃을 많이 봤어.", "S:I|V:saw|O:many flowers", "나는 / 보았다 / 많은 꽃들을"]], "q": ["I have two ____.", "pencils", "pencil", "나는 연필 두 자루가 있어."]}, {"id": "r1-2", "t": "s·sh·ch·x·o로 끝나면 +es", "l": "bus → buses / box → boxes / church → churches / potato → potatoes", "ex": [["Three buses are coming.", "버스 세 대가 오고 있어.", "S:Three buses|V:are coming", "버스 세 대가 / 오고 있다"], ["I have two boxes.", "나는 상자가 두 개 있어.", "S:I|V:have|O:two boxes", "나는 / 가지고 있다 / 상자 두 개를"]], "q": ["There are five ____ in my town.", "churches", "churchs", "우리 동네에는 교회가 다섯 개 있어."]}, {"id": "r1-3", "t": "자음 + y → y를 i로 바꾸고 +es", "l": "city → cities / baby → babies / cherry → cherries (toy → toys)", "ex": [["I visited three cities.", "나는 도시 세 곳을 방문했어.", "S:I|V:visited|O:three cities", "나는 / 방문했다 / 도시 세 곳을"], ["They have two puppies.", "그들은 강아지가 두 마리 있어.", "S:They|V:have|O:two puppies", "그들은 / 가지고 있다 / 강아지 두 마리를"]], "q": ["These ____ are sweet.", "cherries", "cherrys", "이 체리들은 달아."]}, {"id": "r1-4", "t": "f·fe로 끝나면 → ves", "l": "leaf → leaves / knife → knives / thief → thieves (roof → roofs)", "ex": [["The tree has many leaves.", "그 나무는 잎이 많아.", "S:The tree|V:has|O:many leaves", "그 나무는 / 가지고 있다 / 많은 잎을"], ["They are thieves.", "그들은 도둑이야.", "S:They|V:are|C:thieves", "그들은 / ~이다 / 도둑들"]], "q": ["I need two ____.", "knives", "knifes", "나는 칼 두 개가 필요해."]}, {"id": "r1-5", "t": "모양이 바뀌는 복수", "l": "man → men / child → children / mouse → mice / tooth → teeth / foot → feet / goose → geese", "ex": [["I can see two mice.", "쥐 두 마리가 보여.", "S:I|V:can see|O:two mice", "나는 / 볼 수 있다 / 쥐 두 마리를"], ["Brush your teeth after meals.", "식사 후에 이를 닦아.", "V:Brush|O:your teeth|M:after meals", "닦아라 / 너의 이를 / 식사 후에"]], "q": ["Your ____ are clean.", "feet", "foots", "너의 발은 깨끗해."]}, {"id": "r1-6", "t": "단수와 복수가 같은 말", "l": "sheep → sheep / deer → deer / fish → fish", "ex": [["There are two sheep on the grass.", "풀밭 위에 양 두 마리가 있어.", "M:There|V:are|S:two sheep|M:on the grass", "(거기에) / 있다 / 양 두 마리가 / 풀밭 위에"], ["Many deer are on the grass.", "많은 사슴이 풀밭에 있어.", "S:Many deer|V:are|M:on the grass", "많은 사슴이 / 있다 / 풀밭 위에"]], "q": ["There are three ____ on the farm.", "sheep", "sheeps", "농장에 양이 세 마리 있어."]}, {"id": "r1-7", "t": "셀 수 없는 말 (a ✗, -s ✗)", "l": "water · money · air · love · snow · time · rice · bread · cheese · salt", "ex": [["There is no air in space.", "우주에는 공기가 없어.", "M:There|V:is|S:no air|M:in space", "(거기에) / 있다 / 공기가 없음 / 우주에"], ["Time is money.", "시간은 돈이야.", "S:Time|V:is|C:money", "시간은 / ~이다 / 돈"]], "q": ["Put some ____ in the soup.", "salt", "salts", "수프에 소금을 좀 넣어."]}, {"id": "r1-8", "t": "세는 단위 ① 잔·컵", "l": "a glass of juice / a cup of coffee → two glasses / three cups", "ex": [["I want a glass of juice.", "나는 주스 한 잔을 원해.", "S:I|V:want|O:a glass of juice", "나는 / 원한다 / 주스 한 잔을"], ["Andy drinks three cups of coffee.", "앤디는 커피를 세 잔 마셔.", "S:Andy|V:drinks|O:three cups of coffee", "앤디는 / 마신다 / 커피 세 잔을"]], "q": ["Give me two ____ of water.", "glasses", "glass", "물 두 잔 주세요."]}, {"id": "r1-9", "t": "세는 단위 ② 조각·장·덩이", "l": "a piece of cake / a slice of cheese / a loaf of bread", "ex": [["He buys a loaf of bread every week.", "그는 매주 빵 한 덩이를 사.", "S:He|V:buys|O:a loaf of bread|M:every week", "그는 / 산다 / 빵 한 덩이를 / 매주"], ["Give me three slices of cheese.", "치즈 세 장을 주세요.", "V:Give|O:me|O:three slices of cheese", "주세요 / 나에게 / 치즈 세 장을"]], "q": ["I have two ____ of cake.", "pieces", "piece", "나는 케이크 두 조각이 있어."]}, {"id": "r1-10", "t": "세는 단위 ③ 그릇·캔", "l": "a bowl of salad / a can of soda", "ex": [["She eats two bowls of salad.", "그녀는 샐러드 두 그릇을 먹어.", "S:She|V:eats|O:two bowls of salad", "그녀는 / 먹는다 / 샐러드 두 그릇을"], ["I need a can of soda.", "나는 탄산음료 한 캔이 필요해.", "S:I|V:need|O:a can of soda", "나는 / 필요하다 / 탄산음료 한 캔이"]], "q": ["He eats a ____ of cereal.", "bowl", "bowls", "그는 시리얼 한 그릇을 먹어."]}, {"id": "r1-11", "t": "a / an은 소리로 정해요", "l": "a + 자음 소리 (a UFO) / an + 모음 소리 (an hour, an apple)", "ex": [["It is an exciting movie.", "그건 신나는 영화야.", "S:It|V:is|C:an exciting movie", "그것은 / ~이다 / 신나는 영화"], ["I want an apple.", "나는 사과 하나를 원해.", "S:I|V:want|O:an apple", "나는 / 원한다 / 사과 하나를"]], "q": ["I waited for ____ hour.", "an", "a", "나는 한 시간 동안 기다렸어."]}, {"id": "r1-12", "t": "a / an을 쓰면 안 되는 말", "l": "셀 수 없는 말·이름 앞에는 a ✗ (a peace ✗, a Tony ✗)", "ex": [["We want peace.", "우리는 평화를 원해.", "S:We|V:want|O:peace", "우리는 / 원한다 / 평화를"], ["This is a library.", "이곳은 도서관이에요.", "S:This|V:is|C:a library", "이곳은 / ~이다 / 도서관"]], "q": ["There is ____ snow on the mountain.", "a lot of", "a", "산에 눈이 많이 있어."]}], "qz": [["There are two ____ on the road.", "deer", "deers", "길 위에 사슴 두 마리가 있어.", "M:There|V:are|S:two deer|M:on the road", "(거기에) / 있다 / 사슴 두 마리가 / 길 위에", "deer 디어 사슴 (복수도 deer)"], ["I can see two ____ in this picture.", "mice", "mouses", "이 그림에서 쥐 두 마리가 보여.", "S:I|V:can see|O:two mice|M:in this picture", "나는 / 볼 수 있다 / 쥐 두 마리를 / 이 그림에서", "mouse 마우스 쥐 → mice 마이스"], ["Brush your ____ after meals.", "teeth", "tooths", "식사 후에 이를 닦아.", "V:Brush|O:your teeth|M:after meals", "닦아라 / 너의 이를 / 식사 후에", "tooth 투쓰 이 → teeth 티쓰"], ["Your ____ are clean.", "feet", "foots", "너의 발은 깨끗해.", "S:Your feet|V:are|C:clean", "너의 발은 / ~이다 / 깨끗한", "foot 풋 발 → feet 피트"], ["I raise chickens and ____.", "geese", "gooses", "나는 닭과 거위를 길러.", "S:I|V:raise|O:chickens and geese", "나는 / 기른다 / 닭과 거위를", "goose 구스 → geese 기스 · raise 레이즈 기르다"], ["They are ____.", "thieves", "thiefs", "그들은 도둑이야.", "S:They|V:are|C:thieves", "그들은 / ~이다 / 도둑들", "thief 띠프 → thieves 띠브즈"], ["On Christmas Day, ____ give cards.", "children", "childrens", "크리스마스에 아이들은 카드를 줘.", "M:On Christmas Day|S:children|V:give|O:cards", "크리스마스에 / 아이들은 / 준다 / 카드를", "child 차일드 → children 칠드런 (s를 더 붙이지 않아요)"], ["There are many ____ in Korea.", "cities", "citys", "한국에는 도시가 많아.", "M:There|V:are|S:many cities|M:in Korea", "(거기에) / 있다 / 많은 도시가 / 한국에", "city 시티 → cities 시티즈"], ["They have two ____.", "puppies", "puppys", "그들은 강아지가 두 마리 있어.", "S:They|V:have|O:two puppies", "그들은 / 가지고 있다 / 강아지 두 마리를", "puppy 퍼피 → puppies 퍼피즈"], ["These ____ are very sweet.", "strawberries", "strawberrys", "이 딸기들은 아주 달아.", "S:These strawberries|V:are|C:very sweet", "이 딸기들은 / ~이다 / 아주 달콤한", "strawberry 스트로베리 딸기"], ["My mom bought three ____.", "tomatoes", "tomatos", "엄마가 토마토 세 개를 샀어.", "S:My mom|V:bought|O:three tomatoes", "엄마는 / 샀다 / 토마토 세 개를", "tomato 터메이토 → tomatoes (o + es)"], ["There are two ____ on the farm.", "sheep", "sheeps", "농장에 양이 두 마리 있어.", "M:There|V:are|S:two sheep|M:on the farm", "(거기에) / 있다 / 양 두 마리가 / 농장에", "sheep 쉽 양 (복수도 sheep)"], ["Time ____ money.", "is", "are", "시간은 돈이야.", "S:Time|V:is|C:money", "시간은 / ~이다 / 돈", "time 타임 시간 (셀 수 없어요)"], ["I eat ____ every day.", "rice", "rices", "나는 매일 밥을 먹어.", "S:I|V:eat|O:rice|M:every day", "나는 / 먹는다 / 밥을 / 매일", "rice 라이스 쌀, 밥 (셀 수 없어요)"], ["There is ____ on the street.", "snow", "a snow", "길에 눈이 있어.", "M:There|V:is|S:snow|M:on the street", "(거기에) / 있다 / 눈이 / 길에", "snow 스노우 눈 (셀 수 없어요)"], ["Dave eats three ____ every day.", "eggs", "cheeses", "데이브는 매일 달걀 세 개를 먹어.", "S:Dave|V:eats|O:three eggs|M:every day", "데이브는 / 먹는다 / 달걀 세 개를 / 매일", "cheese 치즈 (셀 수 없어서 cheeses ✗)"], ["There is ____ money on the desk.", "some", "a", "책상 위에 돈이 좀 있어.", "M:There|V:is|S:some money|M:on the desk", "(거기에) / 있다 / 약간의 돈이 / 책상 위에", "money 머니 돈 (셀 수 없어요)"], ["This is ____ library.", "a", "an", "이곳은 도서관이에요.", "S:This|V:is|C:a library", "이곳은 / ~이다 / 도서관", "library 라이브러리 도서관"], ["It is ____ exciting movie.", "an", "a", "그건 신나는 영화야.", "S:It|V:is|C:an exciting movie", "그것은 / ~이다 / 신나는 영화", "exciting 익사이팅 신나는"], ["I waited for ____ hour.", "an", "a", "나는 한 시간 동안 기다렸어.", "S:I|V:waited|M:for an hour", "나는 / 기다렸다 / 한 시간 동안", "hour 아워 (h 소리가 안 나서 an)"], ["I want a ____ of juice.", "glass", "glasses", "나는 주스 한 잔을 원해.", "S:I|V:want|O:a glass of juice", "나는 / 원한다 / 주스 한 잔을", "glass 글래스 잔"], ["I want two ____ of water.", "glasses", "glass", "나는 물 두 잔을 원해.", "S:I|V:want|O:two glasses of water", "나는 / 원한다 / 물 두 잔을", "glasses 글래시즈 잔들"], ["The student needs a ____ of paper.", "piece", "pieces", "그 학생은 종이 한 장이 필요해.", "S:The student|V:needs|O:a piece of paper", "그 학생은 / 필요하다 / 종이 한 장이", "piece 피스 조각, 장 · paper 페이퍼 종이"], ["Give me three ____ of cheese.", "slices", "slice", "치즈 세 장을 주세요.", "V:Give|O:me|O:three slices of cheese", "주세요 / 나에게 / 치즈 세 장을", "slice 슬라이스 (얇은) 조각"], ["He buys a ____ of bread every week.", "loaf", "loaves", "그는 매주 빵 한 덩이를 사.", "S:He|V:buys|O:a loaf of bread|M:every week", "그는 / 산다 / 빵 한 덩이를 / 매주", "loaf 로프 덩이"], ["She eats two ____ of salad.", "bowls", "bowl", "그녀는 샐러드 두 그릇을 먹어.", "S:She|V:eats|O:two bowls of salad", "그녀는 / 먹는다 / 샐러드 두 그릇을", "bowl 보울 그릇"], ["I need a ____ of soda.", "can", "cans", "나는 탄산음료 한 캔이 필요해.", "S:I|V:need|O:a can of soda", "나는 / 필요하다 / 탄산음료 한 캔이", "can 캔 · soda 소다 탄산음료"], ["Andy drinks three ____ of coffee.", "cups", "cup", "앤디는 커피를 세 잔 마셔.", "S:Andy|V:drinks|O:three cups of coffee", "앤디는 / 마신다 / 커피 세 잔을", "cup 컵 잔"], ["I have a brother and two ____.", "sisters", "sister", "나는 남자 형제 한 명과 여자 형제 두 명이 있어.", "S:I|V:have|O:a brother and two sisters", "나는 / 가지고 있다 / 남자 형제 한 명과 여자 형제 두 명을", "sister 시스터 여자 형제"], ["There are two ____ in our school.", "pianos", "pianoes", "우리 학교에는 피아노가 두 대 있어.", "M:There|V:are|S:two pianos|M:in our school", "(거기에) / 있다 / 피아노 두 대가 / 우리 학교에", "piano 피애노 (o로 끝나도 s만 붙여요)"]], "seed": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 17, 23, 24], "pr": {"pencils": "펜슬즈", "pencil": "펜슬", "churches": "처치즈", "churchs": "처치스", "cherries": "체리즈", "cherrys": "체리스", "knives": "나이브즈", "knifes": "나이프스", "feet": "피트", "foots": "풋츠", "sheep": "쉽", "sheeps": "쉽스", "salt": "솔트", "salts": "솔츠", "glasses": "글래시즈", "glass": "글래스", "pieces": "피시즈", "piece": "피스", "bowl": "보울", "bowls": "보울즈", "an": "언", "a": "어", "a lot of": "어 랏 오브", "deer": "디어", "deers": "디어즈", "mice": "마이스", "mouses": "마우시즈", "teeth": "티쓰", "tooths": "투쓰스", "geese": "기스", "gooses": "구시즈", "thieves": "띠브즈", "thiefs": "띠프스", "children": "칠드런", "childrens": "칠드런즈", "cities": "시티즈", "citys": "시티스", "puppies": "퍼피즈", "puppys": "퍼피스", "strawberries": "스트로베리즈", "strawberrys": "스트로베리스", "tomatoes": "터메이토즈", "tomatos": "터메이토스", "rice": "라이스", "rices": "라이시즈", "snow": "스노우", "a snow": "어 스노우", "eggs": "에그즈", "cheeses": "치지즈", "some": "썸", "slices": "슬라이시즈", "slice": "슬라이스", "loaf": "로프", "loaves": "로브즈", "can": "캔", "cans": "캔즈", "cups": "컵스", "cup": "컵", "sisters": "시스터즈", "sister": "시스터", "pianos": "피애노즈", "pianoes": "피애노즈"}, "qa": {"r1-1": ["S:I|V:have|O:two pencils", "나는 / 가지고 있다 / 연필 두 자루를"], "r1-2": ["M:There|V:are|S:five churches|M:in my town", "(거기에) / 있다 / 교회 다섯 개가 / 우리 동네에"], "r1-3": ["S:These cherries|V:are|C:sweet", "이 체리들은 / ~이다 / 달콤한"], "r1-4": ["S:I|V:need|O:two knives", "나는 / 필요하다 / 칼 두 개가"], "r1-5": ["S:Your feet|V:are|C:clean", "너의 발은 / ~이다 / 깨끗한"], "r1-6": ["M:There|V:are|S:three sheep|M:on the farm", "(거기에) / 있다 / 양 세 마리가 / 농장에"], "r1-7": ["V:Put|O:some salt|M:in the soup", "넣어라 / 약간의 소금을 / 수프에"], "r1-8": ["V:Give|O:me|O:two glasses of water", "주세요 / 나에게 / 물 두 잔을"], "r1-9": ["S:I|V:have|O:two pieces of cake", "나는 / 가지고 있다 / 케이크 두 조각을"], "r1-10": ["S:He|V:eats|O:a bowl of cereal", "그는 / 먹는다 / 시리얼 한 그릇을"], "r1-11": ["S:I|V:waited|M:for an hour", "나는 / 기다렸다 / 한 시간 동안"], "r1-12": ["M:There|V:is|S:a lot of snow|M:on the mountain", "(거기에) / 있다 / 많은 눈이 / 산 위에"]}};
@@ -302,7 +308,7 @@ const STEPS=['날짜','요일','계절','날씨'];
 function wxLines(){const x=S.wx,l=[];if(x.date)l.push(`It is ${MON[x.mon]} ${ord(x.date)}.`);if(x.day!==null)l.push(`It is ${DAYS[x.day]}.`);if(x.season)l.push(`It is ${x.season}.`);if(x.w)l.push(`It is ${x.w}.`);return l}
 function drawWx(){
   const x=S.wx;
-  $('#rep').textContent=`오늘의 날씨 리포터: ${now.getDate()%2?'세인':'세연'}`;
+  $('#rep').textContent=`오늘의 날씨 리포터: ${KIDS[now.getDate()%KIDS.length].name}`;
   $('#wxst').innerHTML=STEPS.map((t,i)=>`<span class="${i<x.step?'ok':i===x.step?'now':''}">${i+1}. ${t}${i<x.step?' ✓':''}</span>`).join('');
   const l=wxLines();
   $('#wxs').innerHTML=l.length?l.map(t=>`<p>${esc(t).replace(/It is/,'<b>It is</b>')}</p>`).join(''):'<p style="font-size:18px;color:var(--mute)" class="k">아래에서 하나씩 골라 문장을 만들어요</p>';
@@ -395,22 +401,25 @@ const QZ=[
 ['This house is ____.','ours','our','이 집은 우리 거야.','S:This house|V:is|C:ours','이 집은 / ~이다 / 우리의 것','house 하우스 집 · ours 아워즈 우리의 것'],
 ['____ is my sister.','She','Her','그 애는 내 여동생이야.','S:She|V:is|C:my sister','그녀는 / ~이다 / 나의 여자 형제','sister 시스터 여자 형제']];
 {const L=LEVELS['gi1-ch3'];L.words=L.words||WB.sein;L.pat=L.pat||PAT.sein;L.qz=L.qz||QZ.slice();}
-WB.sein=LEVELS[LV].words;PAT.sein=LEVELS[LV].pat;QZ.splice(0,QZ.length,...LEVELS[LV].qz);
+LEVELS.basic={name:'기초 (8세 이하 자동)',words:WB.seyeon,pat:PAT.seyeon};
+QZ.splice(0,QZ.length,...LEVELS[LV].qz);
+const lvOf=k=>{const kid=KIDS.find(x=>x.id===k)||{};if(kid.lv&&kid.lv!=='auto'&&LEVELS[kid.lv])return kid.lv;return (+kid.age||10)<=8?'basic':LV};
+const LD=k=>LEVELS[lvOf(k)];
 const WORDS=WB;
 const dayNum=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5;
 const weekIdx=Math.floor((dayNum-Date.UTC(2026,11,7)/864e5)/7);
 const wkS=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)),wkE=new Date(wkS.getFullYear(),wkS.getMonth(),wkS.getDate()+6);
 const wkLabel=`${wkS.getMonth()+1}/${wkS.getDate()}~${wkE.getMonth()+1}/${wkE.getDate()}`;
-const WPW={sein:8,seyeon:5};
+const wpd=k=>lvOf(k)==='basic'?5:8;
 const dayIdx=dayNum-Date.UTC(2026,11,8)/864e5;
-function weekWords(k){const L=WB[k],z=WPW[k],n=Math.max(1,Math.ceil(L.length/z)),i=((dayIdx%n)+n)%n;return L.slice(i*z,i*z+z)}
+function weekWords(k){const L=LD(k).words,z=wpd(k),n=Math.max(1,Math.ceil(L.length/z)),i=((dayIdx%n)+n)%n;return L.slice(i*z,i*z+z)}
 
-let wk='sein';const flip=new Set();
+let wk=KIDIDS[0];const flip=new Set();
 function drawWords(){
-  $('#wweek').textContent=`오늘 ${now.getMonth()+1}/${now.getDate()} · ${WPW[wk]}개 · 문장 퍼즐에 나와요 (매일 바뀌어요)`;
+  $('#wweek').textContent=`오늘 ${now.getMonth()+1}/${now.getDate()} · ${weekWords(wk).length}개 · 문장 퍼즐에 나와요 (매일 바뀌어요)`;
   $('#wgrid').innerHTML=weekWords(wk).map(([w,p,m])=>{const b=flip.has(w),kn=S.known[wk].includes(w);return `<div class="wc${b?' back':''}${kn?' kn':''}" data-f="${esc(w)}" role="button" tabindex="0"><span class="f${!b&&w.length>7?' sm':''}">${esc(b?m:w)}</span>${b?'':`<span class="p">[${esc(p)}]</span>`}<button class="sp" data-sp="${esc(w)}" aria-label="발음 듣기">🔊</button>${kn?'<span class="okd">✓ 외움</span>':`<button class="ok" data-ok="${esc(w)}">외웠어요</button>`}</div>`}).join('');
   $$('.kid').forEach(b=>b.classList.toggle('on',b.dataset.kid===wk));
-  for(const k of ['sein','seyeon'])$('#kn-'+k).innerHTML=S.known[k].length?S.known[k].map(w=>`<button class="kc" data-un="${esc(w)}" data-k="${k}">${esc(w)}</button>`).join(''):'<span class="empty" style="padding:4px">아직 없어요</span>';
+  for(const k of KIDIDS)$('#kn-'+k).innerHTML=S.known[k].length?S.known[k].map(w=>`<button class="kc" data-un="${esc(w)}" data-k="${k}">${esc(w)}</button>`).join(''):'<span class="empty" style="padding:4px">아직 없어요</span>';
 }
 $('#wd').addEventListener('click',ev=>{
   const kb=ev.target.closest('.kid');if(kb){wk=kb.dataset.kid;drawWords();return}
@@ -423,12 +432,12 @@ $('#kn').addEventListener('click',ev=>{const b=ev.target.closest('[data-un]');if
 const ROLE={S:['주어','#dbeafe','var(--S)'],V:['동사','#fee2e2','var(--V)'],O:['목적어','#dcfce7','var(--O)'],C:['보충말','#f3e8ff','var(--C)'],M:['꾸밈말','#f1f5f9','var(--M)'],H:['도우미','#ffedd5','#ea580c']};
 $('#leg').innerHTML=Object.entries(ROLE).map(([k,[n,bg,c]])=>`<span style="background:${bg};color:${c}">${n}</span>`).join('')+'<span style="background:#fff4d6;color:#b45309">★ 오늘의 단어</span>';
 function weekMis(k){return weekWords(k).flatMap(([w,,,ss])=>ss.map(s=>[s[0],s[1],s[2],w]))}
-let pk='sein',pool=[],ans=[],stage='build',rq=[],revealed=new Set();
+let pk=KIDIDS[0],pool=[],ans=[],stage='build',rq=[],revealed=new Set();
 const ROLEQ={S:'주어 (누가·무엇이)',V:'동사 (~이다·~하다)',O:'목적어 (~을/를)',C:'보충말 (무엇·어떤)',H:'도우미 (질문 신호)',M:'꾸밈말 (언제·어디서·얼마나)'};
 let pOver=null;
 const PZN=5;
 const dailyMis=k=>weekMis(k).slice(0,PZN);
-if(!S.pdd||S.pdd.d!==dayKey)S.pdd={d:dayKey,sein:[],seyeon:[]};
+if(!S.pdd||S.pdd.d!==dayKey)S.pdd={d:dayKey};ensureK(S.pdd,()=>[]);
 const pzDoneToday=k=>S.pdd[k].length>=dailyMis(k).length;
 const cur=()=>{if(pOver)return pOver;const L=dailyMis(pk);let i=S.pm[pk]%L.length;for(let n=0;n<L.length;n++){const c=L[(i+n)%L.length];if(!S.pdd[pk].includes(c[0]))return c}return L[i]};
 const toks=()=>cur()[2].split('|').map((t,i)=>{const r=t.slice(0,1),w=t.slice(2);return{r,w,i}});
@@ -447,7 +456,7 @@ function drawPz(){
 }
 function shakeAns(){const a=$('#ans');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
 function askRole(){
-  if(!rq.length){if(!pOver&&!S.pdd[pk].includes(cur()[0]))S.pdd[pk].push(cur()[0]);stage='done';drawPz();mark('pz');lg('pzOk');rmWn('pz',x=>x.t[0]===cur()[0]);speak(cur()[0]);$('#pres').innerHTML=`${!pOver&&pzDoneToday(pk)?'<b class="fin2">🎉 5개 모두 정답! 오늘 문장 퍼즐 학습 끝!</b> ':''}정답! ${esc(cur()[0])} <span class="give">${['sein','seyeon'].map(k=>`<button data-give="${k}">${NAMES[k]}에게 ⭐</button>`).join('')}</span>`;return}
+  if(!rq.length){if(!pOver&&!S.pdd[pk].includes(cur()[0]))S.pdd[pk].push(cur()[0]);stage='done';drawPz();mark('pz');lg('pzOk');rmWn('pz',x=>x.t[0]===cur()[0]);speak(cur()[0]);$('#pres').innerHTML=`${!pOver&&pzDoneToday(pk)?'<b class="fin2">🎉 5개 모두 정답! 오늘 문장 퍼즐 학습 끝!</b> ':''}정답! ${esc(cur()[0])} <span class="give"><button data-give="${pk}">${NAMES[pk]}에게 ⭐</button></span>`;return}
   $('#pres').innerHTML=`순서 정답! 이제 <b>${ROLEQ[rq[0]]}</b> 카드를 눌러 보세요`;
 }
 function check(){
@@ -472,18 +481,18 @@ $('#pnext').addEventListener('click',()=>{if(pOver)pOver=null;else S.pm[pk]++;sa
 $('#preset').addEventListener('click',newPz);
 
 const INT=[1,2,4,7,14,30];
-let gk='sein',gLock=false;
+let gk=KIDIDS[0],gLock=false;
 if(!S.sr)S.sr={};
-const srKey=k=>k==='sein'?'sein:'+LV:k;
-function srState(k){const key=srKey(k),st=S.sr[key]||(S.sr[key]={cards:{},next:0,day:null});if(st.day!==dayKey){st.day=dayKey;const P=PAT[k];for(let n=0;n<2&&st.next<P.length;n++){st.cards[P[st.next].id]={box:0,due:dayNum,t:0};st.next++}save()}return st}
-function srDue(k){const st=srState(k);return PAT[k].filter(p=>st.cards[p.id]&&st.cards[p.id].due<=dayNum).sort((a,b)=>(st.cards[a.id].t||0)-(st.cards[b.id].t||0))}
+const srKey=k=>k==='sein'&&lvOf(k)===LV?'sein:'+LV:k+':'+lvOf(k);
+function srState(k){const key=srKey(k),st=S.sr[key]||(S.sr[key]={cards:{},next:0,day:null});if(st.day!==dayKey){st.day=dayKey;const P=LD(k).pat;for(let n=0;n<2&&st.next<P.length;n++){st.cards[P[st.next].id]={box:0,due:dayNum,t:0};st.next++}save()}return st}
+function srDue(k){const st=srState(k);return LD(k).pat.filter(p=>st.cards[p.id]&&st.cards[p.id].due<=dayNum).sort((a,b)=>(st.cards[a.id].t||0)-(st.cards[b.id].t||0))}
 function drawGr(){
   const st=srState(gk),due=srDue(gk),learned=Object.keys(st.cards).length;
   $$('.gkid').forEach(b=>b.classList.toggle('on',b.dataset.kid===gk));
   $('#gcnt').textContent=due.length?`오늘 ${due.length}장 남음`:'오늘 끝!';
   gLock=false;
   if(!due.length){
-    $('#gbody').innerHTML=`<div class="gdone"><b class="k">오늘 문법 공부 끝! 🎉</b><p>배운 패턴 ${learned}개 · 내일 새 패턴과 복습이 기다려요</p><div class="glist">${PAT[gk].filter(p=>st.cards[p.id]).map(p=>`<span title="${esc(p.t)}">${esc(p.l)} <i>${'●'.repeat(Math.min(st.cards[p.id].box,5))}${'○'.repeat(5-Math.min(st.cards[p.id].box,5))}</i></span>`).join('')}</div></div>`;
+    $('#gbody').innerHTML=`<div class="gdone"><b class="k">오늘 문법 공부 끝! 🎉</b><p>배운 패턴 ${learned}개 · 내일 새 패턴과 복습이 기다려요</p><div class="glist">${LD(gk).pat.filter(p=>st.cards[p.id]).map(p=>`<span title="${esc(p.t)}">${esc(p.l)} <i>${'●'.repeat(Math.min(st.cards[p.id].box,5))}${'○'.repeat(5-Math.min(st.cards[p.id].box,5))}</i></span>`).join('')}</div></div>`;
     if(!S.ms.pt&&learned)mark('pt');return;
   }
   const p=due[0],c=st.cards[p.id],opts=(dayNum+p.id.length)%2?[p.q[2],p.q[1]]:[p.q[1],p.q[2]];
@@ -525,18 +534,19 @@ const QZY=[
 ['I like ____.','snow','snows','나는 눈이 좋아.','S:I|V:like|O:snow','나는 / 좋아한다 / 눈을','snow 스노우 눈'],
 ['This is my ____.','mom','moms','이분은 우리 엄마야.','S:This|V:is|C:my mom','이분은 / ~이다 / 우리 엄마','mom 맘 엄마']];
 Object.assign(PR,{happy:'해피',apples:'애플즈',apple:'애플',sunny:'써니',sun:'썬',red:'레드',rad:'래드',bird:'버드',birds:'버즈',big:'빅',bigs:'빅스',milk:'밀크',milks:'밀크스',dogs:'도그즈',dog:'도그',rainy:'레이니',rain:'레인',snow:'스노우',snows:'스노우즈',mom:'맘',moms:'맘즈'});
-let qDone=false,qMode=false,qk='sein',qCur=null;
+let qDone=false,qMode=false,qk=KIDIDS[0],qCur=null;
 const QN=5;
-const QSET=k=>k==='sein'?QZ:QZY;
-const qid=(k,i)=>k==='sein'?i:'y'+i;
-const getQ=id=>typeof id==='number'?QZ[id]:QZY[+String(id).slice(1)];
-const ofK=(id,k)=>k==='sein'?typeof id==='number':(typeof id==='string'&&id[0]==='y');
+LEVELS.basic.qz=QZY;
+const QSET=k=>LD(k).qz||[];
+const qid=(k,i)=>k+'|'+i;
+const getQ=id=>{const [k,i]=String(id).split('|');if(!KIDIDS.includes(k))return null;return QSET(k)[+i]||null};
+const ofK=(id,k)=>String(id).startsWith(k+'|');
 const dailyQ=k=>{const L=QSET(k),b=(((dayIdx*QN)%L.length)+L.length)%L.length;return Array.from({length:QN},(_,j)=>qid(k,(b+j)%L.length))};
-if(!S.qdd||S.qdd.d!==dayKey||!S.qdd.sein)S.qdd={d:dayKey,sein:[],seyeon:[]};
+if(!S.qdd||S.qdd.d!==dayKey||!S.qdd.v2)S.qdd={d:dayKey,v2:1};ensureK(S.qdd,()=>[]);
 const qDoneToday=()=>dailyQ(qk).every(i=>S.qdd[qk].includes(i));
 const myWn=()=>S.wn.qz.filter(id=>ofK(id,qk)&&getQ(id));
 const qIdx=()=>{const W=myWn();if(qMode&&W.length)return W[0];const L=dailyQ(qk).filter(i=>!S.qdd[qk].includes(i));return L.length?L[S.qi%L.length]:dailyQ(qk)[0]};
-const qNum=i=>typeof i==='number'?i:+String(i).slice(1);
+const qNum=i=>+String(i).split('|')[1]||0;
 function drawQ(){
   $$('.qkid').forEach(b=>b.classList.toggle('on',b.dataset.kid===qk));
   if(qMode&&!myWn().length)qMode=false;
@@ -561,9 +571,9 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('.qkid');if(!b)
 $('#qsay').addEventListener('click',()=>{const i=qCur,z=getQ(i);if(z)speak(z[0].replace('____',z[1]))});
 
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#f59e0b" stroke="#b45309" stroke-width="1"/></svg>';
-function drawSc(){$('#sc').innerHTML=['sein','seyeon'].map(k=>{const n=starsOf(k);return `<div class="srow"><div class="nm">${NAMES[k]} <span style="font:900 18px Nunito;color:var(--mute)">${n}/10</span></div><div class="stars">${Array.from({length:10},(_,i)=>{const f=Math.max(0,Math.min(1,n-i));return `<div class="st"><div class="fl" style="width:${f*100}%"></div>${STAR.replace('fill="#f59e0b"','fill="none"').replace('stroke-width="1"','stroke-width="1.6"')}</div>`}).join('')}</div><div class="small">이번 주 ${S.wp[k]} / ${Math.round(PPS()*10)}점 · 1주일 미션을 다 하면 별 10개</div><div class="sb"><button data-m="${k}" aria-label="별 빼기">−</button><button data-pl="${k}" aria-label="별 더하기">+</button></div><div class="rw${n>=10?' on':''}">별 10개! 보상 카드 1장 고르기 🎁 <button class="pill" data-rs="${k}" style="min-height:36px;margin-left:6px">다시 시작</button></div></div>`}).join('')}
+function drawSc(){$('#sc').innerHTML=KIDIDS.map(k=>{const n=starsOf(k);return `<div class="srow"><div class="nm">${NAMES[k]} <span style="font:900 18px Nunito;color:var(--mute)">${n}/10</span></div><div class="stars">${Array.from({length:10},(_,i)=>{const f=Math.max(0,Math.min(1,n-i));return `<div class="st"><div class="fl" style="width:${f*100}%"></div>${STAR.replace('fill="#f59e0b"','fill="none"').replace('stroke-width="1"','stroke-width="1.6"')}</div>`}).join('')}</div><div class="small">이번 주 ${S.wp[k]} / ${Math.round(PPS()*10)}점 · 1주일 미션을 다 하면 별 10개</div><div class="sb"><button data-m="${k}" aria-label="별 빼기">−</button><button data-pl="${k}" aria-label="별 더하기">+</button></div><div class="rw${n>=10?' on':''}">별 10개! 보상 카드 1장 고르기 🎁 <button class="pill" data-rs="${k}" style="min-height:36px;margin-left:6px">다시 시작</button></div></div>`}).join('')}
 const wkKey=wkS.toDateString();
-if(!S.wp||S.wp.wk!==wkKey)S.wp={wk:wkKey,sein:0,seyeon:0};
+if(!S.wp||S.wp.wk!==wkKey)S.wp={wk:wkKey};ensureK(S.wp,()=>0);
 const PPS=()=>Math.max(1,7*((typeof CFG!=='undefined'?CFG.pz+CFG.qz:10))/10);
 const starsOf=k=>Math.min(10,Math.round(S.wp[k]/PPS()*10)/10);
 function addStar(k,d){S.wp[k]=Math.max(0,S.wp[k]+d);save();drawSc()}
@@ -581,8 +591,8 @@ let inkLen=0;
 cv.addEventListener('pointermove',e=>{if(!drawing)return;const[x,y]=pt(e);ctx.lineTo(x,y);ctx.stroke();inkLen++});
 const end=()=>drawing=false;cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
 $('#pclr').addEventListener('click',()=>{const r=cv.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);inkLen=0;setGuide()});
-let gWord=null,hk='sein';
-if(!S.hwk)S.hwk={sein:0,seyeon:0};
+let gWord=null,hk=KIDIDS[0];
+if(!S.hwk)S.hwk={};ensureK(S.hwk,()=>0);
 function setGuide(){$$('.hkid').forEach(b=>b.classList.toggle('on',b.dataset.kid===hk));if(typeof dMode!=='undefined'&&dMode){$('#gw').textContent='';return}const L=weekWords(hk);gWord=L[(S.hwk[hk]||0)%L.length];$('#gw').innerHTML=`<div class="gwe">${esc(gWord[0])}</div><div class="gwk">[${esc(gWord[1])}] ${esc(gWord[2])}</div>`;return;const pool=weekWords('sein').concat(weekWords('seyeon'));$('#gw').textContent=pool[(now.getDate()+S.qi)%pool.length][0]}
 
 $('#fs').addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}});
@@ -596,7 +606,7 @@ const closeD=()=>{dlg.hidden=true;dbox.innerHTML=''};
 function mark(k){if(k==='hw'){S.ms.hw=(S.ms.hw||0)+1;save();drawMs();return}if(k==='wx'||k==='pt')S.ms[k]=true;else S.ms[k]++;save();drawMs()}
 function drawMs(){
   const m=S.ms,tot=2+CFG.pz+CFG.qz+CFG.hw,got=(m.wx?1:0)+(m.pt?1:0)+Math.min(m.pz,CFG.pz)+Math.min(m.qz,CFG.qz)+Math.min(m.hw||0,CFG.hw);
-  $('#msbar').innerHTML=`<b class="k">오늘의 미션</b>${storageOK?'':'<span style="color:#dc2626">⚠ 이 브라우저에서는 기록이 저장되지 않아요</span>'}<span>날씨 ${m.wx?'✅':'⬜'}</span><span>문법 ${m.pt?'✅':'⬜'}</span><span>문장 퍼즐 ${Math.min(m.pz,CFG.pz)}/${CFG.pz}</span><span>퀴즈 ${Math.min(m.qz,CFG.qz)}/${CFG.qz}</span>${CFG.hw?`<span>손글씨 ${Math.min(m.hw||0,CFG.hw)}/${CFG.hw}</span>`:''}<span style="color:var(--mute);font-weight:400">세인 레벨: ${esc(LEVELS[LV].name)}</span><div class="mb"><i style="width:${got/tot*100}%"></i></div>`+(m.done?`<button class="say" id="reopen">${isApp?'앱 쓰러 가기':'TV 비밀번호 보기'}</button>`:'');
+  $('#msbar').innerHTML=`<b class="k">오늘의 미션</b>${storageOK?'':'<span style="color:#dc2626">⚠ 이 브라우저에서는 기록이 저장되지 않아요</span>'}<span>날씨 ${m.wx?'✅':'⬜'}</span><span>문법 ${m.pt?'✅':'⬜'}</span><span>문장 퍼즐 ${Math.min(m.pz,CFG.pz)}/${CFG.pz}</span><span>퀴즈 ${Math.min(m.qz,CFG.qz)}/${CFG.qz}</span>${CFG.hw?`<span>손글씨 ${Math.min(m.hw||0,CFG.hw)}/${CFG.hw}</span>`:''}<span style="color:var(--mute);font-weight:400">학원 레벨: ${esc(LEVELS[LV].name)}</span><div class="mb"><i style="width:${got/tot*100}%"></i></div>`+(m.done?`<button class="say" id="reopen">${isApp?'앱 쓰러 가기':'TV 비밀번호 보기'}</button>`:'');
   if(!m.done&&got>=tot){m.done=true;LG().done=true;save();drawMs();showDone()}
 }
 function showDone(){
@@ -611,9 +621,11 @@ function askPin(){
   dbox.innerHTML=`<h3>부모님 확인</h3><p>부모님 비밀번호를 넣어 주세요${CFG.ppin==='0000'?' (처음: 0000 — 들어가서 꼭 바꿔 주세요)':''}</p><input id="pp" type="password" inputmode="numeric" autocomplete="off" style="width:180px;text-align:center;font-size:28px"><div class="err" id="pe"></div><div class="dbtn"><button class="pri" id="ppOk">확인</button><button id="dClose">취소</button></div>`;
   $('#pp').focus();
 }
+function kidRow(k){return `<div class="krow" data-id="${esc(k.id||'')}"><input class="kn" value="${esc(k.name||'')}" placeholder="이름"><input class="ka" type="number" min="5" max="15" value="${esc(k.age||'')}" placeholder="나이"><select class="kl2"><option value="auto">레벨 자동</option>${Object.entries(LEVELS).map(([id,v])=>`<option value="${id}"${k.lv===id?' selected':''}>${esc(v.name)}</option>`).join('')}</select><button type="button" class="krm" aria-label="삭제">✕</button></div>`}
 function showCfg(){
   dbox.innerHTML=`<h3>부모님 설정</h3>
-  <label>세인 레벨<select id="c-lv" style="font:inherit;font-size:15px;max-width:220px;padding:8px;border-radius:10px">${Object.entries(LEVELS).map(([k,v])=>`<option value="${k}"${k===LV?' selected':''}>${esc(v.name)}</option>`).join('')}</select></label>
+  <div class="kedit"><b>공부하는 친구들</b> <small>(이름·나이를 넣으면 레벨이 자동으로 맞춰져요: 8세 이하 = 기초, 9세 이상 = 학원 레벨)</small><div id="krows">${KIDS.map(kidRow).join('')}</div><button type="button" id="kadd" class="pill sm">+ 친구 추가</button></div>
+  <label>학원 현재 레벨 (9세 이상)<select id="c-lv" style="font:inherit;font-size:15px;max-width:220px;padding:8px;border-radius:10px">${Object.entries(LEVELS).map(([k,v])=>`<option value="${k}"${k===LV?' selected':''}>${esc(v.name)}</option>`).join('')}</select></label>
   <label>부모님 비밀번호<input id="c-pp" inputmode="numeric" value="${esc(CFG.ppin)}"></label>
   <label>TV(스탠바이미) 잠금 비밀번호<input id="c-tv" inputmode="numeric" value="${esc(CFG.tvpin)}" placeholder="4자리"></label>
   <label>미션 후 사용 시간 (분, 패드 앱)<input id="c-mn" type="number" min="5" max="600" value="${CFG.mins}"></label>
@@ -628,8 +640,10 @@ dbox.addEventListener('click',ev=>{
   if(id==='dClose')closeD();
   if(id==='goApps'){closeD();try{Android.unlock(CFG.mins)}catch(e){}}
   if(id==='ppOk'){if($('#pp').value===CFG.ppin)showCfg();else $('#pe').textContent='비밀번호가 달라요'}
-  if(id==='cSave'){const pp=$('#c-pp').value.trim(),tv=$('#c-tv').value.trim();if(!/^\d{4,8}$/.test(pp)){$('#ce').textContent='부모님 비밀번호는 숫자 4~8자리';return}if(tv&&!/^\d{4}$/.test(tv)){$('#ce').textContent='TV 비밀번호는 숫자 4자리';return}
-    Object.assign(CFG,{ppin:pp,tvpin:tv,mins:Math.max(5,+$('#c-mn').value||60),pz:Math.max(0,+$('#c-pz').value|0),qz:Math.max(0,+$('#c-qz').value|0),hw:Math.max(0,+$('#c-hw').value|0)});S.ms.done=false;if(!save()){$('#ce').textContent='⚠ 이 브라우저가 저장을 막고 있어요. 새로고침하면 설정이 처음으로 돌아가요.';return}const nl=$('#c-lv').value;if(nl!==LV){CFG.lv=nl;S.qi=0;S.pm.sein=0;save();location.reload();return}save();drawMs();closeD()}
+  if(id==='kadd'){if($$('.krow').length>=6)return;$('#krows').insertAdjacentHTML('beforeend',kidRow({id:'',name:'',age:'',lv:'auto'}));return}
+  if(ev.target.classList.contains('krm')){if($$('.krow').length>1)ev.target.closest('.krow').remove();return}
+  if(id==='cSave'){const rows=$$('.krow').map(r=>({id:r.dataset.id||('k'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),name:r.querySelector('.kn').value.trim(),age:+r.querySelector('.ka').value||10,lv:r.querySelector('.kl2').value}));if(rows.some(r=>!r.name)){$('#ce').textContent='친구 이름을 모두 넣어 주세요';return}const kidsChanged=JSON.stringify(rows)!==JSON.stringify(KIDS);const pp=$('#c-pp').value.trim(),tv=$('#c-tv').value.trim();if(!/^\d{4,8}$/.test(pp)){$('#ce').textContent='부모님 비밀번호는 숫자 4~8자리';return}if(tv&&!/^\d{4}$/.test(tv)){$('#ce').textContent='TV 비밀번호는 숫자 4자리';return}
+    Object.assign(CFG,{ppin:pp,tvpin:tv,mins:Math.max(5,+$('#c-mn').value||60),pz:Math.max(0,+$('#c-pz').value|0),qz:Math.max(0,+$('#c-qz').value|0),hw:Math.max(0,+$('#c-hw').value|0)});S.ms.done=false;if(!save()){$('#ce').textContent='⚠ 이 브라우저가 저장을 막고 있어요. 새로고침하면 설정이 처음으로 돌아가요.';return}const nl=$('#c-lv').value;if(kidsChanged){S.kids=rows;CFG.lv=nl;save();location.reload();return}if(nl!==LV){CFG.lv=nl;S.qi=0;S.pm.sein=0;save();location.reload();return}save();drawMs();closeD()}
   if(id==='cReset'){S.ms={d:dayKey,wx:false,pt:false,pz:0,qz:0,done:false};save();drawMs();closeD()}
   if(id==='cOpen'){closeD();try{Android.unlock(CFG.mins)}catch(e){}}
   if(id==='cHome'){try{Android.openHomeSettings()}catch(e){}}
@@ -643,20 +657,21 @@ function LG(){return S.log[dayKey]||(S.log[dayKey]={pzOk:0,pzNg:0,qzOk:0,qzNg:0,
 function lg(k){LG()[k]=(LG()[k]||0)+1;save()}
 /* ===== 오답 노트 ===== */
 if(!S.wn)S.wn={qz:[],pz:[],dt:[]};
-if(LEVELS[LV].seed){S.seeded=S.seeded||{};if(!S.seeded[LV]){S.seeded[LV]=1;S.wn.qz=LEVELS[LV].seed.slice();save()}}
+S.wn.qz=S.wn.qz.map(id=>typeof id==='number'?'sein|'+id:(/^y\d+$/.test(id)?'seyeon|'+id.slice(1):id));
+S.seeded=S.seeded||{};for(const k of KIDIDS){const lv=lvOf(k),L=LEVELS[lv];const key=lv+'@'+k;if(k===KIDIDS[0]&&L.seed&&!S.seeded[key]&&!(k==='sein'&&S.seeded[lv])){S.seeded[key]=1;L.seed.forEach(i=>{const id=k+'|'+i;if(!S.wn.qz.includes(id))S.wn.qz.push(id)})}}save();
 function addWn(t,item){const L=S.wn[t],key=JSON.stringify(item);if(!L.some(x=>JSON.stringify(x)===key)){L.push(item);if(L.length>40)L.shift()}save();drawWn()}
 function rmWn(t,pred){S.wn[t]=S.wn[t].filter(x=>!pred(x));save();drawWn()}
 function drawWn(){
   const q=S.wn.qz.filter(i=>getQ(i)),p=S.wn.pz,d=S.wn.dt,el=$('#wn');if(!el)return;
   el.innerHTML=(q.length+p.length+d.length)?
-   (q.length?`<div class="wnh">퀴즈 ${q.length}개 <button class="pill sm" data-wnq="1">오답 먼저 풀기</button></div><ul>${q.map(i=>`<li>${typeof i==='number'?'세인':'세연'} · ${esc(getQ(i)[0].replace('____','( ? )'))}</li>`).join('')}</ul>`:'')+
-   (p.length?`<div class="wnh">문장 퍼즐 ${p.length}개 <button class="pill sm" data-wnp="1">다시 만들기</button></div><ul>${p.map(x=>`<li>${NAMES[x.k]} · ${esc(x.t[1])}</li>`).join('')}</ul>`:'')+
+   (q.length?`<div class="wnh">퀴즈 ${q.length}개 <button class="pill sm" data-wnq="1">오답 먼저 풀기</button></div><ul>${q.map(i=>`<li>${esc(NAMES[String(i).split('|')[0]]||'')} · ${esc(getQ(i)[0].replace('____','( ? )'))}</li>`).join('')}</ul>`:'')+
+   (p.length?`<div class="wnh">문장 퍼즐 ${p.length}개 <button class="pill sm" data-wnp="1">다시 만들기</button></div><ul>${p.map(x=>`<li>${esc(NAMES[x.k]||'')} · ${esc(x.t[1])}</li>`).join('')}</ul>`:'')+
    (d.length?`<div class="wnh">받아쓰기 ${d.length}개 <button class="pill sm" data-wnd="1">다시 쓰기</button></div><div class="kl">${d.map(w=>`<span class="kc">${esc(w[0])}</span>`).join('')}</div>`:'')
    :'<span class="empty" style="padding:4px">틀린 문제가 없어요 👍</span>';
 }
 $('#kn').addEventListener('click',ev=>{
-  if(ev.target.closest('[data-wnq]')){const f=S.wn.qz.find(i=>getQ(i));if(f!==undefined)qk=typeof f==='number'?'sein':'seyeon';qMode=true;drawQ();$('#qq').scrollIntoView({behavior:'smooth',block:'center'})}
-  if(ev.target.closest('[data-wnp]')&&S.wn.pz.length){const it=S.wn.pz[0];pk=it.k;pOver=it.t;newPz();$('#pz').scrollIntoView({behavior:'smooth',block:'start'})}
+  if(ev.target.closest('[data-wnq]')){const f=S.wn.qz.find(i=>getQ(i));if(f!==undefined)qk=String(f).split('|')[0];qMode=true;drawQ();$('#qq').scrollIntoView({behavior:'smooth',block:'center'})}
+  if(ev.target.closest('[data-wnp]')&&S.wn.pz.length){const it=S.wn.pz[0];if(KIDIDS.includes(it.k))pk=it.k;pOver=it.t;newPz();$('#pz').scrollIntoView({behavior:'smooth',block:'start'})}
   if(ev.target.closest('[data-wnd]')&&S.wn.dt.length){dMode=true;dWord=S.wn.dt[0];dShown=false;clearPad();drawDict();speak(dWord[0])}
 });
 /* ===== 따라 읽기 녹음 ===== */
@@ -719,8 +734,8 @@ function report(){
 받아쓰기: 정답 ${T.dtOk} · 오답 ${T.dtNg} (${pct(T.dtOk,T.dtNg)})
 손글씨: ${Object.values(S.hw).reduce((a,b)=>a+b.length,0)}개
 따라 말하기(3번): ${days.reduce((a,d)=>a+((S.log[d.toDateString()]||{}).say||0),0)}문장
-이번 주 별: 세인 ${starsOf('sein')}/10 · 세연 ${starsOf('seyeon')}/10
-외운 단어: 세인 ${S.known.sein.length}개 · 세연 ${S.known.seyeon.length}개
+이번 주 별: ${KIDS.map(k=>`${k.name} ${starsOf(k.id)}/10`).join(' · ')}
+외운 단어: ${KIDS.map(k=>`${k.name} ${(S.known[k.id]||[]).length}개`).join(' · ')}
 오답 노트: 퀴즈 ${S.wn.qz.length} · 퍼즐 ${S.wn.pz.length} · 받아쓰기 ${S.wn.dt.length}`;
   dlg.hidden=false;
   dbox.innerHTML=`<h3>주간 리포트</h3><table class="rpt"><tr><th>날짜</th><th>미션</th><th>퍼즐<br>O / X</th><th>퀴즈<br>O / X</th><th>문법<br>O / X</th><th>받아쓰기<br>O / X</th><th>손글씨</th></tr>${rows}</table>${hwGallery()}
@@ -748,9 +763,11 @@ $('#hnext').addEventListener('click',()=>{if(dMode)return;clearPad();S.hwk[hk]=(
 
 const dayTimer=setInterval(()=>{if(new Date().toDateString()!==dayKey)location.reload()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&new Date().toDateString()!==dayKey)location.reload()});
+$$('.ktabs').forEach(t=>{t.innerHTML=KIDS.map((k,i)=>`<button class="pill ${t.dataset.c}${i?'':' on'}" data-kid="${esc(k.id)}">${esc(k.name)}</button>`).join('')});
+$('#knk').innerHTML=KIDS.map(k=>`<div class="kh">${esc(k.name)}</div><div class="kl" id="kn-${esc(k.id)}"></div>`).join('');
 window.__kb={toks:()=>toks(),qa:()=>getQ(qIdx())[1]};
 drawMs();drawWx();drawWords();newPz();
-setTimeout(()=>{try{if(!(window.speechSynthesis&&speechSynthesis.getVoices().some(v=>/^en/i.test(v.lang))))prefetch(['sein','seyeon'].flatMap(k=>weekWords(k).flatMap(x=>[x[0],x[3][0][0]])))}catch(e){}},1500);drawGr();drawQ();drawWn();drawSc();setGuide();
+setTimeout(()=>{try{if(!(window.speechSynthesis&&speechSynthesis.getVoices().some(v=>/^en/i.test(v.lang))))prefetch(KIDIDS.flatMap(k=>weekWords(k).flatMap(x=>[x[0],x[3][0][0]])))}catch(e){}},1500);drawGr();drawQ();drawWn();drawSc();setGuide();
 }
 </script>
 </body>
