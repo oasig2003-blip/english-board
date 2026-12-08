@@ -50,6 +50,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 <header class="top">
   <h1 id="ttl">English Board</h1>
   <span class="d" id="today"></span>
+  <button class="tb" id="wtest">주간 단어 시험</button>
   <button class="tb" id="report">주간 리포트</button>
   <button class="tb" id="parent">부모님</button>
   <button class="tb" id="fs">전체 화면</button>
@@ -741,6 +742,7 @@ function report(){
 손글씨: ${Object.values(S.hw).reduce((a,b)=>a+b.length,0)}개
 따라 말하기(3번): ${days.reduce((a,d)=>a+((S.log[d.toDateString()]||{}).say||0),0)}문장
 이번 주 별: ${KIDS.map(k=>`${k.name} ${starsOf(k.id)}/10`).join(' · ')}
+주간 단어 시험: ${KIDS.map(k=>{const t=S.wt&&S.wt.wk===wkKey&&S.wt[k.id];return `${k.name} ${t?t.s+'/'+t.n+(t.wrong.length?' (틀린 단어: '+t.wrong.join(', ')+')':''):'안 봄'}`}).join(' · ')}
 외운 단어: ${KIDS.map(k=>`${k.name} ${(S.known[k.id]||[]).length}개`).join(' · ')}
 오답 노트: 퀴즈 ${S.wn.qz.length} · 퍼즐 ${S.wn.pz.length} · 받아쓰기 ${S.wn.dt.length}`;
   dlg.hidden=false;
@@ -751,6 +753,43 @@ function report(){
 $('#report').addEventListener('click',report);
 dbox.addEventListener('click',ev=>{if(ev.target.id==='rcopy'){const t=$('#rtxt');try{navigator.clipboard.writeText(t.value).then(()=>{$('#rerr').textContent='복사했어요! 카톡에 붙여 넣으세요.'},()=>{t.select();$('#rerr').textContent='위 글을 길게 눌러 복사해 주세요.'})}catch(e){t.select();$('#rerr').textContent='위 글을 길게 눌러 복사해 주세요.'}}});
 
+
+
+/* ===== 주간 단어 시험 (부모님과 함께) ===== */
+document.head.insertAdjacentHTML('beforeend','<style>.wtq{font:900 40px Nunito,sans-serif;text-align:center;margin:10px 0}.wto{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.wto button{min-height:64px;font-size:20px;font-weight:700;border-radius:14px;border:2px solid #ddd;background:#fff;color:#222}.wto button.good{background:#dcfce7;border-color:#16a34a}.wto button.bad{background:#fee2e2;border-color:#dc2626}.wtk{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}</style>');
+const cleanM=m=>String(m).replace(/[^\p{L}\p{N}\s,·()\[\]~/-]/gu,'').trim();
+function wordsOfWeek(k){const L=LD(k).words,z=wpd(k),n=Math.max(1,Math.ceil(L.length/z)),off=(now.getDay()+6)%7,seen=new Set(),out=[];
+  for(let d=off;d>=0;d--){const di=dayIdx-d,i=((di%n)+n)%n;for(const w of L.slice(i*z,i*z+z))if(!seen.has(w[0])){seen.add(w[0]);out.push(w)}}return out}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let WT=null;
+function wtStart(){dlg.hidden=false;dbox.innerHTML=`<h3>📝 주간 단어 시험</h3><p>이번 주(월요일~오늘)에 나온 단어로 보는 시험이에요.<br><b>부모님이 옆에서 함께</b> 봐 주세요.</p>
+  <p>부모님 비밀번호</p><input id="wtpin" type="password" inputmode="numeric" autocomplete="off" style="width:160px;text-align:center;font-size:26px">
+  <p>누가 볼까요?</p><div class="wtk">${KIDS.map(k=>{const t=S.wt&&S.wt.wk===wkKey&&S.wt[k.id];return `<button class="pill" data-wtk="${k.id}">${esc(k.name)}${t?` (지난 점수 ${t.s}/${t.n})`:''}</button>`}).join(' ')}</div>
+  <div class="err" id="wterr"></div><div class="dbtn"><button id="dClose">닫기</button></div>`}
+function wtBegin(k,only){const W=wordsOfWeek(k),all=LD(k).words;let pool=only?W.filter(w=>only.includes(w[0])):shuf(W).slice(0,20);
+  const qs=pool.map((w,i)=>{const t=only?i%3:Math.random()*3|0;const others=shuf(all.filter(x=>x[0]!==w[0]&&cleanM(x[2])!==cleanM(w[2]))).slice(0,3);
+    if(t===1)return {w,t,q:cleanM(w[2]),opts:shuf([w,...others]).map(x=>x[0]),a:w[0]};
+    return {w,t,q:t===0?w[0]:'',opts:shuf([w,...others]).map(x=>cleanM(x[2])),a:cleanM(w[2])}});
+  WT={k,qs,i:0,ok:0,wrong:[]};wtDraw()}
+function wtDraw(){const T=WT,q=T.qs[T.i];if(!q)return wtEnd();
+  const head=q.t===1?`<div class="wtq">${esc(q.q)}</div><p>영어 단어를 골라요</p>`:q.t===0?`<div class="wtq">${esc(q.q)} <button class="pill" data-wtsay>🔊</button></div><p>뜻을 골라요</p>`:`<div class="wtq"><button class="pri" data-wtsay style="font-size:26px">🔊 듣기</button></div><p>듣고 뜻을 골라요</p>`;
+  dbox.innerHTML=`<h3>📝 ${esc(NAMES[T.k])} 단어 시험 · ${T.i+1}/${T.qs.length}</h3>${head}<div class="wto">${q.opts.map(o=>`<button data-wto="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="err" id="wtres"></div><div class="dbtn"><button id="dClose">그만하기</button></div>`;
+  if(q.t!==1)speak(q.w[0])}
+function wtEnd(){const T=WT,n=T.qs.length;if(!S.wt||S.wt.wk!==wkKey)S.wt={wk:wkKey};
+  if(!T.retry)S.wt[T.k]={s:T.ok,n,wrong:T.wrong,t:Date.now()};save();
+  const pct=n?Math.round(T.ok*100/n):0;
+  dbox.innerHTML=`<h3>📝 ${esc(NAMES[T.k])} 시험 끝!</h3><div class="wtq">${T.ok} / ${n}</div><p>${pct>=90?'🏆 최고예요!':pct>=70?'👍 잘했어요!':'💪 틀린 단어를 다시 해 봐요'}</p>
+  ${T.wrong.length?`<p>틀린 단어: <b>${T.wrong.map(esc).join(', ')}</b></p><div class="dbtn"><button class="pri" data-wtre>틀린 단어만 다시</button></div>`:''}
+  <p class="small">결과는 주간 리포트에도 들어가요.</p><div class="dbtn"><button id="dClose">닫기</button></div>`}
+$('#wtest').addEventListener('click',wtStart);
+dbox.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;
+  if(t.dataset.wtk){if(($('#wtpin').value||'')!==CFG.ppin){$('#wterr').textContent='부모님 비밀번호가 달라요';return}if(!wordsOfWeek(t.dataset.wtk).length){$('#wterr').textContent='이번 주 단어가 아직 없어요';return}wtBegin(t.dataset.wtk)}
+  else if(t.dataset.wtsay!==undefined&&WT)speak(WT.qs[WT.i].w[0]);
+  else if(t.dataset.wtre!==undefined&&WT){const w=WT.wrong.slice();wtBegin(WT.k,w);WT.retry=1}
+  else if(t.dataset.wto!==undefined&&WT){const q=WT.qs[WT.i];if(WT.lock)return;WT.lock=1;const ok=t.dataset.wto===q.a;
+    t.classList.add(ok?'good':'bad');if(ok)WT.ok++;else{WT.wrong.push(q.w[0]);$$('#dbox [data-wto]').forEach(b=>{if(b.dataset.wto===q.a)b.classList.add('good')})}
+    $('#wtres').textContent=ok?'⭕ 정답!':`❌ 정답: ${q.w[0]} = ${cleanM(q.w[2])}`;speak(q.w[0]);
+    setTimeout(()=>{WT.lock=0;WT.i++;wtDraw()},ok?900:2000)}});
 
 /* ===== 손글씨 기록 (부모님 확인용) ===== */
 if(!S.hw)S.hw={};
