@@ -607,7 +607,7 @@ const mkLeft=k=>{const el=wkDay;return Math.max(0,Math.round((el+1)*DPP()-S.wp[k
 function mkHTML(k){const n=mkLeft(k);if(!n||starsOf(k)>=10&&!wnLeft(k))return '';if(!todayDone(k)&&wkDay*DPP()<=S.wp[k])return '';return todayDone(k)?`<button class="pri" data-mk="${k}" style="margin:6px 0">📚 밀린 숙제 ${Math.ceil(n/2)}문제 하고 별 되찾기</button>`:`<div class="small" style="color:#b45309">📚 밀린 숙제 ${Math.ceil(n/2)}문제 — 오늘 학습을 다 끝내면 할 수 있어요</div>`}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-mk]');if(!b)return;const k=b.dataset.mk,n=mkLeft(k);if(!n||!wordsOfWeek(k).length)return;dlg.hidden=false;wtBegin(k,null,false,Math.ceil(n/2))});
 const starsOf=k=>{const n=Math.min(10,Math.round(S.wp[k]/PPS()*10)/10);return wnLeft(k)?Math.min(9,n):n};
-function addStar(k,d){S.wp[k]=Math.max(0,S.wp[k]+d);save();drawSc()}
+function addStar(k,d){S.wp[k]=Math.max(0,S.wp[k]+d);if(!S.tp||S.tp.d!==dayKey)S.tp={d:dayKey};S.tp[k]=(S.tp[k]||0)+d;save();drawSc()}
 $('#sc').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;if(t.dataset.rs){S.wp[t.dataset.rs]=0;save();drawSc()}});
 
 const cv=$('#cv'),ctx=cv.getContext('2d');let pen='#1f1a24',drawing=false;
@@ -675,7 +675,7 @@ dbox.addEventListener('click',ev=>{
   if(ev.target.classList.contains('krm')){if($$('.krow').length>1)ev.target.closest('.krow').remove();return}
   if(id==='cSave'){const rows=$$('.krow').map(r=>({id:r.dataset.id||('k'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),name:r.querySelector('.kn').value.trim(),age:+r.querySelector('.ka').value||10,lv:r.querySelector('.kl2').value}));if(rows.some(r=>!r.name)){$('#ce').textContent='친구 이름을 모두 넣어 주세요';return}const kidsChanged=JSON.stringify(rows)!==JSON.stringify(KIDS);const pp=$('#c-pp').value.trim(),tv=$('#c-tv').value.trim();if(!/^\d{4,8}$/.test(pp)){$('#ce').textContent='부모님 비밀번호는 숫자 4~8자리';return}if(tv&&!/^\d{4}$/.test(tv)){$('#ce').textContent='TV 비밀번호는 숫자 4자리';return}
     Object.assign(CFG,{ppin:pp,tvpin:tv,mins:Math.max(5,+$('#c-mn').value||60),pz:Math.max(0,+$('#c-pz').value|0),qz:Math.max(0,+$('#c-qz').value|0),hw:Math.max(0,+$('#c-hw').value|0)});S.ms.done=false;if(!save()){$('#ce').textContent='⚠ 이 브라우저가 저장을 막고 있어요. 새로고침하면 설정이 처음으로 돌아가요.';return}const nl=$('#c-lv').value;if(kidsChanged){S.kids=rows;CFG.lv=nl;save();location.reload();return}if(nl!==LV){CFG.lv=nl;S.qi=0;S.pm.sein=0;save();location.reload();return}save();drawMs();closeD()}
-  if(id==='cReset'){S.ms={d:dayKey,wx:false,pt:false,pz:0,qz:0,done:false};save();drawMs();closeD()}
+  if(id==='cReset'){S.ms={d:dayKey,wx:false,pt:false,pz:0,qz:0,vc:0,hw:0,done:false};const tp=(S.tp&&S.tp.d===dayKey)?S.tp:{};for(const k of KIDIDS){S.wp[k]=(tp[k]===undefined&&wkDay===0)?0:Math.max(0,S.wp[k]-(tp[k]||0));S.pdd[k]=[];S.qdd[k]=[];S.vdd[k]=[];S.hdd[k]=0}S.tp={d:dayKey};save();location.reload()}
   if(id==='cOpen'){closeD();try{Android.unlock(CFG.mins)}catch(e){}}
   if(id==='cHome'){try{Android.openHomeSettings()}catch(e){}}
   if(id==='cOver'){try{Android.openOverlaySettings()}catch(e){}}
