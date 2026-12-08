@@ -592,11 +592,16 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('.qkid');if(!b)
 $('#qsay').addEventListener('click',()=>{const i=qCur,z=getQ(i);if(z)speak(z[0].replace('____',z[1]))});
 
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#f59e0b" stroke="#b45309" stroke-width="1"/></svg>';
-function drawSc(){$('#sc').innerHTML=KIDIDS.map(k=>{const n=starsOf(k);return `<div class="srow"><div class="nm">${esc(NAMES[k])} <span style="font:900 18px Nunito;color:var(--mute)">${n}/10</span></div><div class="stars">${Array.from({length:10},(_,i)=>{const f=Math.max(0,Math.min(1,n-i));return `<div class="st"><div class="fl" style="width:${f*100}%"></div>${STAR.replace('fill="#f59e0b"','fill="none"').replace('stroke-width="1"','stroke-width="1.6"')}</div>`}).join('')}</div><div class="small">이번 주 ${S.wp[k]} / ${Math.round(PPS()*10)}점 · 매일 퍼즐·퀴즈·어휘·손글씨를 다 하면 7일 뒤 별 10개${wnLeft(k)?` · <b style="color:#dc2626">오답 ${wnLeft(k)}개 남음 — 다 풀어야 10번째 별!</b>`:''}</div><div class="rw${n>=10?' on':''}">별 10개! 보상 카드 1장 고르기 🎁 <button class="pill" data-rs="${k}" style="min-height:36px;margin-left:6px">다시 시작</button></div></div>`}).join('')}
+function drawSc(){$('#sc').innerHTML=KIDIDS.map(k=>{const n=starsOf(k);return `<div class="srow"><div class="nm">${esc(NAMES[k])} <span style="font:900 18px Nunito;color:var(--mute)">${n}/10</span></div><div class="stars">${Array.from({length:10},(_,i)=>{const f=Math.max(0,Math.min(1,n-i));return `<div class="st"><div class="fl" style="width:${f*100}%"></div>${STAR.replace('fill="#f59e0b"','fill="none"').replace('stroke-width="1"','stroke-width="1.6"')}</div>`}).join('')}</div><div class="small">이번 주 ${S.wp[k]} / ${Math.round(PPS()*10)}점 · 매일 퍼즐·퀴즈·어휘·손글씨를 다 하면 7일 뒤 별 10개${wnLeft(k)?` · <b style="color:#dc2626">오답 ${wnLeft(k)}개 남음 — 다 풀어야 10번째 별!</b>`:''}</div>${mkHTML(k)}<div class="rw${n>=10?' on':''}">별 10개! 보상 카드 1장 고르기 🎁 <button class="pill" data-rs="${k}" style="min-height:36px;margin-left:6px">다시 시작</button></div></div>`}).join('')}
 const wkKey=wkS.toDateString();
 if(!S.wp||S.wp.wk!==wkKey)S.wp={wk:wkKey};ensureK(S.wp,()=>0);
 const PPS=()=>Math.max(1,7*((typeof CFG!=='undefined'?CFG.pz+CFG.qz+CFG.hw+CFG.vc:16))/10);
 const wnLeft=k=>S.wn?S.wn.qz.filter(id=>ofK(id,k)&&getQ(id)).length+S.wn.pz.filter(x=>x.k===k).length+(S.wn.dt||[]).filter(x=>x&&x.k===k).length:0;
+const DPP=()=>(CFG.pz+CFG.qz+CFG.vc+CFG.hw);
+const todayDone=k=>{try{return S.pdd[k].length>=dailyMis(k).length&&dailyQ(k).every(i=>S.qdd[k].includes(i))&&S.vdd[k].length>=vcWords(k).length&&(S.hdd[k]||0)>=CFG.hw}catch(e){return false}};
+const mkLeft=k=>{const el=(now.getDay()+6)%7;return Math.max(0,Math.round((el+1)*DPP()-S.wp[k]))};
+function mkHTML(k){const n=mkLeft(k);if(!n||starsOf(k)>=10&&!wnLeft(k))return '';return todayDone(k)?`<button class="pri" data-mk="${k}" style="margin:6px 0">📚 밀린 숙제 ${Math.ceil(n/2)}문제 하고 별 되찾기</button>`:`<div class="small" style="color:#b45309">📚 밀린 숙제 ${Math.ceil(n/2)}문제 — 오늘 학습을 다 끝내면 할 수 있어요</div>`}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-mk]');if(!b)return;const k=b.dataset.mk,n=mkLeft(k);if(!n||!wordsOfWeek(k).length)return;dlg.hidden=false;wtBegin(k,null,false,Math.ceil(n/2))});
 const starsOf=k=>{const n=Math.min(10,Math.round(S.wp[k]/PPS()*10)/10);return wnLeft(k)?Math.min(9,n):n};
 function addStar(k,d){S.wp[k]=Math.max(0,S.wp[k]+d);save();drawSc()}
 $('#sc').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;if(t.dataset.rs){S.wp[t.dataset.rs]=0;save();drawSc()}});
@@ -781,16 +786,16 @@ function wtStart(){dlg.hidden=false;dbox.innerHTML=`<h3>📝 주간 단어 시�
   <p>부모님 비밀번호</p><input id="wtpin" type="password" inputmode="numeric" autocomplete="off" style="width:160px;text-align:center;font-size:26px">
   <p>누가 볼까요?</p><div class="wtk">${KIDS.map(k=>{const t=S.wt&&S.wt.wk===wkKey&&S.wt[k.id];return `<button class="pill" data-wtk="${k.id}">${esc(k.name)}${t?` (지난 점수 ${t.s}/${t.n})`:''}</button>`}).join(' ')}</div>
   <div class="err" id="wterr"></div><div class="dbtn"><button id="dClose">닫기</button></div>`}
-function wtBegin(k,only,daily){const W=daily?vcWords(k):wordsOfWeek(k),all=LD(k).words;let pool=daily?W.filter(w=>!S.vdd[k].includes(w[0])):only?W.filter(w=>only.includes(w[0])):shuf(W).slice(0,20);
+function wtBegin(k,only,daily,mk){const W=daily?vcWords(k):wordsOfWeek(k),all=LD(k).words;let pool=mk?Array.from({length:mk},(_,i)=>shuf(W)[0]):daily?W.filter(w=>!S.vdd[k].includes(w[0])):only?W.filter(w=>only.includes(w[0])):shuf(W).slice(0,20);
   const qs=pool.map((w,i)=>{const t=only?i%3:Math.random()*3|0;const seenM=new Set([cleanM(w[2])]),others=[];for(const x of shuf(all)){if(others.length>=3)break;const m=cleanM(x[2]);if(x[0]===w[0]||seenM.has(m)||!m)continue;seenM.add(m);others.push(x)}
     if(t===1)return {w,t,q:cleanM(w[2]),opts:shuf([w,...others]).map(x=>x[0]),a:w[0]};
     return {w,t,q:t===0?w[0]:'',opts:shuf([w,...others]).map(x=>cleanM(x[2])),a:cleanM(w[2])}});
-  WT={k,qs,i:0,ok:0,wrong:[],daily:!!daily};wtDraw()}
+  WT={k,qs,i:0,ok:0,wrong:[],daily:!!daily,mk:!!mk};wtDraw()}
 function wtDraw(){const T=WT,q=T.qs[T.i];if(!q)return wtEnd();
   const head=q.t===1?`<div class="wtq">${esc(q.q)}</div><p>영어 단어를 골라요</p>`:q.t===0?`<div class="wtq">${esc(q.q)} <button class="pill" data-wtsay>🔊</button></div><p>뜻을 골라요</p>`:`<div class="wtq"><button class="pri" data-wtsay style="font-size:26px">🔊 듣기</button></div><p>듣고 뜻을 골라요</p>`;
-  dbox.innerHTML=`<h3>📝 ${esc(NAMES[T.k])} ${T.daily?'오늘 어휘 평가':'단어 시험'} · ${T.i+1}/${T.qs.length}</h3>${head}<div class="wto">${q.opts.map(o=>`<button data-wto="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="err" id="wtres"></div><div class="dbtn"><button id="dClose">그만하기</button></div>`;
+  dbox.innerHTML=`<h3>📝 ${esc(NAMES[T.k])} ${T.mk?'밀린 숙제':T.daily?'오늘 어휘 평가':'단어 시험'} · ${T.i+1}/${T.qs.length}</h3>${head}<div class="wto">${q.opts.map(o=>`<button data-wto="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="err" id="wtres"></div><div class="dbtn"><button id="dClose">그만하기</button></div>`;
   if(q.t!==1)speak(q.w[0])}
-function wtEnd(){const T=WT,n=T.qs.length;if(T.daily){dbox.innerHTML=`<h3>📝 ${esc(NAMES[T.k])} 오늘 어휘 평가 끝!</h3><div class="wtq">🎉</div><p>오늘 단어 ${S.vdd[T.k].length}개 모두 맞혔어요!${T.wrong.length?`<br>틀렸다가 다시 맞힌 단어: <b>${T.wrong.map(esc).join(', ')}</b>`:''}</p><div class="dbtn"><button id="dClose">닫기</button></div>`;drawVc();return}if(!S.wt||S.wt.wk!==wkKey)S.wt={wk:wkKey};
+function wtEnd(){const T=WT,n=T.qs.length;if(T.mk){dbox.innerHTML=`<h3>📚 ${esc(NAMES[T.k])} 밀린 숙제 끝!</h3><div class="wtq">⭐</div><p>밀린 별을 되찾았어요! 지금 별 ${starsOf(T.k)}개</p><div class="dbtn"><button id="dClose">닫기</button></div>`;drawSc();return}if(T.daily){dbox.innerHTML=`<h3>📝 ${esc(NAMES[T.k])} 오늘 어휘 평가 끝!</h3><div class="wtq">🎉</div><p>오늘 단어 ${S.vdd[T.k].length}개 모두 맞혔어요!${T.wrong.length?`<br>틀렸다가 다시 맞힌 단어: <b>${T.wrong.map(esc).join(', ')}</b>`:''}</p><div class="dbtn"><button id="dClose">닫기</button></div>`;drawVc();return}if(!S.wt||S.wt.wk!==wkKey)S.wt={wk:wkKey};
   if(!T.retry)S.wt[T.k]={s:T.ok,n,wrong:T.wrong,t:Date.now()};save();
   const pct=n?Math.round(T.ok*100/n):0;
   dbox.innerHTML=`<h3>📝 ${esc(NAMES[T.k])} 시험 끝!</h3><div class="wtq">${T.ok} / ${n}</div><p>${pct>=90?'🏆 최고예요!':pct>=70?'👍 잘했어요!':'💪 틀린 단어를 다시 해 봐요'}</p>
@@ -808,7 +813,7 @@ dbox.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)ret
   else if(t.dataset.wtsay!==undefined&&WT)speak(WT.qs[WT.i].w[0]);
   else if(t.dataset.wtre!==undefined&&WT){const w=WT.wrong.slice();wtBegin(WT.k,w);WT.retry=1}
   else if(t.dataset.wto!==undefined&&WT){const q=WT.qs[WT.i];if(WT.lock)return;WT.lock=1;const ok=t.dataset.wto===q.a;
-    t.classList.add(ok?'good':'bad');if(ok){WT.ok++;if(WT.daily&&!S.vdd[WT.k].includes(q.w[0])){S.vdd[WT.k].push(q.w[0]);addStar(WT.k,1);mark('vc');drawVc()}}else{if(!WT.wrong.includes(q.w[0]))WT.wrong.push(q.w[0]);if(WT.daily)WT.qs.push(Object.assign({},q,{opts:shuf(q.opts)}));$$('#dbox [data-wto]').forEach(b=>{if(b.dataset.wto===q.a)b.classList.add('good')})}
+    t.classList.add(ok?'good':'bad');if(ok){WT.ok++;if(WT.mk&&!q.got){q.got=1;addStar(WT.k,Math.min(2,mkLeft(WT.k)))}if(WT.daily&&!S.vdd[WT.k].includes(q.w[0])){S.vdd[WT.k].push(q.w[0]);addStar(WT.k,1);mark('vc');drawVc()}}else{if(!WT.wrong.includes(q.w[0]))WT.wrong.push(q.w[0]);if(WT.daily||WT.mk)WT.qs.push(Object.assign({},q,{opts:shuf(q.opts),got:0}));$$('#dbox [data-wto]').forEach(b=>{if(b.dataset.wto===q.a)b.classList.add('good')})}
     $('#wtres').textContent=ok?'⭕ 정답!':`❌ 정답: ${q.w[0]} = ${cleanM(q.w[2])}`;speak(q.w[0]);
     setTimeout(()=>{WT.lock=0;WT.i++;wtDraw()},ok?900:2000)}});
 
