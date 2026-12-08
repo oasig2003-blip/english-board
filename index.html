@@ -457,7 +457,7 @@ let pk=KIDIDS[0],pool=[],ans=[],stage='build',rq=[],revealed=new Set();
 const ROLEQ={S:'주어 (누가·무엇이)',V:'동사 (~이다·~하다)',O:'목적어 (~을/를)',C:'보충말 (무엇·어떤)',H:'도우미 (질문 신호)',M:'꾸밈말 (언제·어디서·얼마나)'};
 let pOver=null;
 const PZN=5;
-const dailyMis=k=>weekMis(k).slice(0,PZN);
+const dailyMis=k=>{const L=LD(k),W=weekMis(k);if(!(L.seed&&L.qz))return W.slice(0,PZN);const sq=L.seed,q=L.qz[sq[((dayIdx%sq.length)+sq.length)%sq.length]];if(!q)return W.slice(0,PZN);const it=[q[0].replace('____',q[1]),q[3],q[4],q[1]];return [...W.filter(c=>c[0]!==it[0]).slice(0,PZN-1),it]};
 if(!S.pdd||S.pdd.d!==dayKey)S.pdd={d:dayKey};ensureK(S.pdd,()=>[]);
 const pzDoneToday=k=>S.pdd[k].length>=dailyMis(k).length;
 const cur=()=>{if(pOver)return pOver;const L=dailyMis(pk);let i=S.pm[pk]%L.length;for(let n=0;n<L.length;n++){const c=L[(i+n)%L.length];if(!S.pdd[pk].includes(c[0]))return c}return L[i]};
@@ -565,7 +565,7 @@ const ofK=(id,k)=>String(id).startsWith(k+'|');
 const dailyQ=k=>{const L=QSET(k);if(lvOf(k)==='phonics'){const W=LD(k).words,z=wpd(k),n=Math.ceil(W.length/z),di=dayIdx-(LD(k).off||0),c=((di%n)+n)%n,today=new Set(W.slice(c*z,c*z+z).map(w=>w[0])),seen=new Set(W.slice(0,c*z+z).map(w=>w[0]));
   const t=[],o=[],r=[];L.forEach((q,i)=>(today.has(q[1])?t:seen.has(q[1])?o:r).push(i));const rot=a=>a.length?a.map((_,j)=>a[(j+di*2)%a.length]):a;
   return [...t,...rot(o),...rot(r)].slice(0,QN).map(i=>qid(k,i))}
-  const b=(((dayIdx*QN)%L.length)+L.length)%L.length;return Array.from({length:QN},(_,j)=>qid(k,(b+j)%L.length))};
+  const sd=LD(k).seed||[],ord=[...sd.filter(i=>L[i]),...L.map((_,i)=>i).filter(i=>!sd.includes(i))],b=(((dayIdx*QN)%ord.length)+ord.length)%ord.length;return Array.from({length:QN},(_,j)=>qid(k,ord[(b+j)%ord.length]))};
 if(!S.qdd||S.qdd.d!==dayKey||!S.qdd.v2)S.qdd={d:dayKey,v2:1};ensureK(S.qdd,()=>[]);
 const qDoneToday=()=>dailyQ(qk).every(i=>S.qdd[qk].includes(i));
 const myWn=()=>S.wn.qz.filter(id=>ofK(id,qk)&&getQ(id));
@@ -688,7 +688,7 @@ function lg(k){LG()[k]=(LG()[k]||0)+1;save()}
 /* ===== 오답 노트 ===== */
 if(!S.wn)S.wn={qz:[],pz:[],dt:[]};
 S.wn.qz=S.wn.qz.map(id=>typeof id==='number'?'sein|'+id:(/^y\d+$/.test(id)?'seyeon|'+id.slice(1):id));
-S.seeded=S.seeded||{};for(const k of KIDIDS){const lv=lvOf(k),L=LEVELS[lv];const key=lv+'@'+k;if(/세인/.test(NAMES[k]||'')&&L.seed&&!S.seeded[key]&&!(k==='sein'&&S.seeded[lv])){S.seeded[key]=1;L.seed.forEach(i=>{const id=k+'|'+i;if(!S.wn.qz.includes(id))S.wn.qz.push(id)})}}save();
+if(!S.unseed){S.unseed=1;for(const k of KIDIDS){const L=LEVELS[lvOf(k)];if(L&&L.seed)S.wn.qz=S.wn.qz.filter(id=>!(ofK(id,k)&&L.seed.includes(+String(id).split('|')[1])))}save()}
 function addWn(t,item){const L=S.wn[t],key=JSON.stringify(item);if(!L.some(x=>JSON.stringify(x)===key)){L.push(item);if(L.length>40)L.shift()}save();drawWn();try{drawSc()}catch(e){}}
 function rmWn(t,pred){S.wn[t]=S.wn[t].filter(x=>!pred(x));save();drawWn();drawSc()}
 function drawWn(){
