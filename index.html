@@ -596,7 +596,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('.qkid');if(!b)
 $('#qsay').addEventListener('click',()=>{const i=qCur,z=getQ(i);if(z)speak(z[0].replace('____',z[1]))});
 
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#f59e0b" stroke="#b45309" stroke-width="1"/></svg>';
-function drawSc(){$('#sc').innerHTML=KIDIDS.map(k=>{const n=starsOf(k);return `<div class="srow"><div class="nm">${esc(NAMES[k])} <span style="font:900 18px Nunito;color:var(--mute)">${n}/10</span></div><div class="stars">${Array.from({length:10},(_,i)=>{const f=Math.max(0,Math.min(1,n-i));return `<div class="st"><div class="fl" style="width:${f*100}%"></div>${STAR.replace('fill="#f59e0b"','fill="none"').replace('stroke-width="1"','stroke-width="1.6"')}</div>`}).join('')}</div><div class="small">이번 주 ${S.wp[k]} / ${Math.round(PPS()*10)}점 · 매일 퍼즐·퀴즈·어휘·손글씨를 다 하면 7일 뒤 별 10개${wnLeft(k)?` · <b style="color:#dc2626">오답 ${wnLeft(k)}개 남음 — 다 풀어야 10번째 별!</b>`:''}</div>${mkHTML(k)}<div class="rw${n>=10?' on':''}">별 10개! 보상 카드 1장 고르기 🎁 <button class="pill" data-rs="${k}" style="min-height:36px;margin-left:6px">다시 시작</button></div></div>`}).join('')}
+function drawSc(){$('#sc').innerHTML=KIDIDS.map(k=>{const n=starsOf(k);return `<div class="srow"><div class="nm">${esc(NAMES[k])} <span style="font:900 18px Nunito;color:var(--mute)">${n}/10</span></div><div class="stars">${Array.from({length:10},(_,i)=>{const f=Math.max(0,Math.min(1,n-i));return `<div class="st"><div class="fl" style="width:${f*100}%"></div>${STAR.replace('fill="#f59e0b"','fill="none"').replace('stroke-width="1"','stroke-width="1.6"')}</div>`}).join('')}</div><div class="small">이번 주 ${S.wp[k]} / ${Math.round(PPS()*10)}점 · 매일 퍼즐·퀴즈·어휘·손글씨를 다 하면 7일 뒤 별 10개${wnLeft(k)?` · <b style="color:#dc2626">오답 ${wnLeft(k)}개 남음 — 다 풀어야 10번째 별!</b>`:''}</div>${mkHTML(k)}<button class="pill" data-share="${k}" style="margin:6px 0;background:#fee500;color:#191919">📤 엄마·아빠에게 오늘 결과 보내기</button><div class="rw${n>=10?' on':''}">별 10개! 보상 카드 1장 고르기 🎁 <button class="pill" data-rs="${k}" style="min-height:36px;margin-left:6px">다시 시작</button></div></div>`}).join('')}
 const wkKey=wkS.toDateString();
 if(!S.wp||S.wp.wk!==wkKey)S.wp={wk:wkKey};ensureK(S.wp,()=>0);
 const PPS=()=>Math.max(1,7*((typeof CFG!=='undefined'?CFG.pz+CFG.qz+CFG.hw+CFG.vc:16))/10);
@@ -604,6 +604,19 @@ const wnLeft=k=>S.wn?S.wn.qz.filter(id=>ofK(id,k)&&getQ(id)).length+S.wn.pz.filt
 const DPP=()=>(CFG.pz+CFG.qz+CFG.vc+CFG.hw);
 const todayDone=k=>{try{return S.pdd[k].length>=dailyMis(k).length&&dailyQ(k).every(i=>S.qdd[k].includes(i))&&S.vdd[k].length>=vcWords(k).length&&(S.hdd[k]||0)>=CFG.hw}catch(e){return false}};
 const mkLeft=k=>{const el=wkDay;return Math.max(0,Math.round((el+1)*DPP()-S.wp[k]))};
+function shareText(k){const W=['일','월','화','수','목','금','토'],dm=dailyMis(k).length,dq=dailyQ(k),vw=vcWords(k);
+  const pz=Math.min(S.pdd[k].length,dm),qz=dq.filter(i=>S.qdd[k].includes(i)).length,vc=Math.min(S.vdd[k].length,vw.length),hw=Math.min(S.hdd[k]||0,CFG.hw),done=todayDone(k);
+  const n=wnLeft(k),mk=mkLeft(k);
+  return `[English Board] ${NAMES[k]} ${now.getMonth()+1}/${now.getDate()}(${W[now.getDay()]}) ${done?'✅ 오늘 학습 완료!':'⏳ 오늘 학습 진행 중'}
+문장 퍼즐 ${pz}/${dm} · 퀴즈 ${qz}/${dq.length} · 어휘 ${vc}/${vw.length} · 손글씨 ${hw}/${CFG.hw}
+이번 주 별 ⭐ ${starsOf(k)}/10 (${Math.round(S.wp[k])}/${Math.round(PPS()*10)}점, ${wkLabel})
+오늘 단어: ${weekWords(k).map(w=>w[0]).join(', ')}${n?`\n오답노트 ${n}개 남음`:''}${done&&mk?`\n밀린 숙제 ${Math.ceil(mk/2)}문제 남음`:''}
+${location.href.split('#')[0].split('?')[0]}`}
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-share]');if(!b)return;const t=shareText(b.dataset.share);
+  try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+  let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+  if(!ok){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch(e){}ta.remove()}
+  const o=b.textContent;b.textContent=ok?'✅ 복사됐어요! 카톡에 붙여넣기 하세요':'복사가 안 돼요 — 주간 리포트의 글로 복사를 써 주세요';setTimeout(()=>b.textContent=o,3500)});
 function mkHTML(k){const n=mkLeft(k);if(!n||starsOf(k)>=10&&!wnLeft(k))return '';if(!todayDone(k)&&wkDay*DPP()<=S.wp[k])return '';return todayDone(k)?`<button class="pri" data-mk="${k}" style="margin:6px 0">📚 밀린 숙제 ${Math.ceil(n/2)}문제 하고 별 되찾기</button>`:`<div class="small" style="color:#b45309">📚 밀린 숙제 ${Math.ceil(n/2)}문제 — 오늘 학습을 다 끝내면 할 수 있어요</div>`}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-mk]');if(!b)return;const k=b.dataset.mk,n=mkLeft(k);if(!n||!wordsOfWeek(k).length)return;dlg.hidden=false;wtBegin(k,null,false,Math.ceil(n/2))});
 const starsOf=k=>{const n=Math.min(10,Math.round(S.wp[k]/PPS()*10)/10);return wnLeft(k)?Math.min(9,n):n};
