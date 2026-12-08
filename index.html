@@ -261,8 +261,13 @@ const NAMES={sein:'세인',seyeon:'세연'};
 /* 세인 레벨 팩: 새 범위를 받으면 여기에 { name, words, mis, qz } 를 하나씩 추가 */
 const LEVELS={'gi1-ch3':{name:'Grammar Inside 1 · Ch.3 대명사·비인칭 it'}};
 const LV=(S.cfg&&LEVELS[S.cfg.lv])?S.cfg.lv:'gi1-ch3';
-let au=null;
-function playWeb(t){try{if(au)au.pause();au=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&ttsspeed=0.8&q='+encodeURIComponent('... '+t));au.preload='auto';au.play().catch(()=>{})}catch(e){}}
+let au=null;const AC=new Map();
+const ttsURL=t=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&ttsspeed=0.8&q='+encodeURIComponent(t);
+function getAudio(t){let a=AC.get(t);if(!a){a=new Audio();a.preload='auto';a.src=ttsURL(t);a.ready=false;a.addEventListener('canplaythrough',()=>{a.ready=true},{once:true});try{a.load()}catch(e){}AC.set(t,a);if(AC.size>80){const k=AC.keys().next().value;AC.delete(k)}}return a}
+function prefetch(list){list.forEach((t,i)=>setTimeout(()=>getAudio(t),i*250))}
+function playWeb(t){try{if(au&&au!==getAudio(t)){au.pause()}const a=getAudio(t);au=a;
+  const go=()=>{try{a.currentTime=0}catch(e){}setTimeout(()=>{a.play().catch(()=>{})},180)};
+  if(a.ready||a.readyState>=4)go();else{let done=false;const once=()=>{if(done)return;done=true;go()};a.addEventListener('canplaythrough',once,{once:true});setTimeout(once,4000)}}catch(e){}}
 function speak(t){
   if(window.Android&&Android.speak){try{Android.speak(t)}catch(e){}return}
   let ss=null,en=null;try{ss=window.speechSynthesis;en=ss&&ss.getVoices().find(v=>/^en/i.test(v.lang))}catch(e){}
@@ -680,7 +685,8 @@ $('#hsave').addEventListener('click',()=>{if(dMode)return;if(saveHW($('#gw').tex
 
 const dayTimer=setInterval(()=>{if(new Date().toDateString()!==dayKey)location.reload()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&new Date().toDateString()!==dayKey)location.reload()});
-drawMs();drawWx();drawWords();newPz();drawGr();drawQ();drawWn();drawSc();setGuide();
+drawMs();drawWx();drawWords();newPz();
+setTimeout(()=>{try{if(!(window.speechSynthesis&&speechSynthesis.getVoices().some(v=>/^en/i.test(v.lang))))prefetch(['sein','seyeon'].flatMap(k=>weekWords(k).flatMap(x=>[x[0],x[3][0][0]])))}catch(e){}},1500);drawGr();drawQ();drawWn();drawSc();setGuide();
 }
 </script>
 </body>
