@@ -132,7 +132,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 .pill.sm{min-height:34px;padding:4px 10px;font-size:13px}
 .wnt{margin-top:14px;color:#b91c1c}.wnh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin:6px 0 2px}
 #wn ul{margin:2px 0 6px;padding-left:18px;font-size:14px}#wn li{margin:2px 0}
-.recbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff7ed;border-radius:14px;padding:10px 12px;margin-top:10px}.recbar .rt{font-size:20px;flex-basis:100%}.recbar small{color:#6b6270}.recbar .on{background:#dc2626;color:#fff}.recbar button[disabled]{opacity:.4}
+.recbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff7ed;border-radius:14px;padding:10px 12px;margin-top:10px}.recbar .rt{font-size:20px;flex-basis:100%}.recbar small{color:#6b6270}.recbar .on{background:#dc2626;color:#fff}.recbar .on2{background:#16a34a;color:#fff}.recbar .sayb{min-width:200px}.recbar button[disabled]{opacity:.4}
 .dbar{margin-top:8px;display:flex;flex-direction:column;gap:6px}.dbtns{display:flex;gap:8px;flex-wrap:wrap}.dans{font-size:18px}.dans b{font-size:26px;color:#0f766e}
 #dmode.on{background:#0f766e;color:#fff}
 .rpt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.rpt th,.rpt td{border:1px solid #e5e1e8;padding:5px 4px;text-align:center}.rpt th{background:#f5f3f6;font-size:12px}
@@ -420,7 +420,7 @@ const ROLEQ={S:'주어 (누가·무엇이)',V:'동사 (~이다·~하다)',O:'목
 let pOver=null;
 const cur=()=>{if(pOver)return pOver;const L=weekMis(pk);return L[S.pm[pk]%L.length]};
 const toks=()=>cur()[2].split('|').map((t,i)=>{const r=t.slice(0,1),w=t.slice(2);return{r,w,i}});
-function newPz(){const t=toks();do{pool=t.slice().sort(()=>Math.random()-.5)}while(t.length>1&&pool.every((x,i)=>x.i===i));ans=[];stage='build';rq=[];revealed=new Set();$('#pres').textContent='';drawPz();if(typeof recBar==='function'){recURL=null;recBar()}}
+function newPz(){const t=toks();do{pool=t.slice().sort(()=>Math.random()-.5)}while(t.length>1&&pool.every((x,i)=>x.i===i));ans=[];stage='build';rq=[];revealed=new Set();$('#pres').textContent='';drawPz();if(typeof recBar==='function'){recURL=null;sayN=0;recBar()}}
 const tk=(x,where)=>{const tw=x.w.toLowerCase().includes(cur()[3].toLowerCase())||(cur()[3]==='give'&&/gave/i.test(x.w));
   if(where==='a'&&(stage==='done'||revealed.has(x.i))){const[n,bg,c]=ROLE[x.r];return `<button class="tk${tw?' tw':''}" style="background:${bg};border-color:${c};color:${c}" data-a="${x.i}"><b>${tw?'★ ':''}${esc(x.w)}</b><i>${n}</i></button>`}
   return `<button class="tk nt${tw?' tw':''}" data-${where}="${x.i}"><b>${tw?'★ ':''}${esc(x.w)}</b><i>?</i></button>`};
@@ -602,17 +602,18 @@ $('#kn').addEventListener('click',ev=>{
   if(ev.target.closest('[data-wnd]')&&S.wn.dt.length){dMode=true;dWord=S.wn.dt[0];dShown=false;clearPad();drawDict();speak(dWord[0])}
 });
 /* ===== 따라 읽기 녹음 ===== */
-let mrec=null,recURL=null,recOpen=false;
+let mrec=null,recURL=null,recOpen=false,sayN=0;
 function recBar(){
   const bar=$('#recbar');bar.hidden=!recOpen;if(!recOpen)return;
   const ok=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
   bar.innerHTML=ok?`<span class="rt en">${esc(cur()[0])}</span><button class="say" data-r="play">🔊 원어민</button><button class="say ${mrec?'on':''}" data-r="rec">${mrec?'⏹ 멈추기':'🎙 녹음'}</button><button class="say" data-r="mine"${recURL?'':' disabled'}>▶ 내 목소리</button><small>원어민 소리 → 녹음 → 내 목소리 순서로 비교해요</small>`
-   :'<small>이 기기에서는 녹음이 안 돼요 (마이크가 없거나 브라우저가 지원하지 않아요). 패드에서 해 보세요.</small>';
+   :`<span class="rt en">${esc(cur()[0])}</span><button class="say" data-r="play">🔊 원어민 듣기</button><button class="say sayb${sayN>=3?' on2':''}" data-r="said">${sayN>=3?'🎉 3번 다 했어요!':`🗣 따라 말했어요 (${sayN}/3)`}</button><small>원어민 소리를 듣고 소리 내어 3번 따라 말해요. 말할 때마다 버튼을 눌러요.</small>`;
 }
 $('#prec').addEventListener('click',()=>{recOpen=!recOpen;recBar()});
 $('#recbar').addEventListener('click',ev=>{
   const b=ev.target.closest('[data-r]');if(!b)return;const r=b.dataset.r;
   if(r==='play')speak(cur()[0]);
+  if(r==='said'&&sayN<3){sayN++;if(sayN===3){lg('say');speak('Great job!')}recBar()}
   if(r==='mine'&&recURL){try{new Audio(recURL).play()}catch(e){}}
   if(r==='rec'){
     if(mrec){mrec.stop();return}
@@ -659,6 +660,7 @@ function report(){
 문법 카드: 정답 ${T.grOk} · 오답 ${T.grNg} (${pct(T.grOk,T.grNg)})
 받아쓰기: 정답 ${T.dtOk} · 오답 ${T.dtNg} (${pct(T.dtOk,T.dtNg)})
 손글씨: ${Object.values(S.hw).reduce((a,b)=>a+b.length,0)}개
+따라 말하기(3번): ${days.reduce((a,d)=>a+((S.log[d.toDateString()]||{}).say||0),0)}문장
 별: 세인 ${S.stars.sein} · 세연 ${S.stars.seyeon}
 외운 단어: 세인 ${S.known.sein.length}개 · 세연 ${S.known.seyeon.length}개
 오답 노트: 퀴즈 ${S.wn.qz.length} · 퍼즐 ${S.wn.pz.length} · 받아쓰기 ${S.wn.dt.length}`;
