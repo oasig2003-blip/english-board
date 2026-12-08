@@ -23,7 +23,8 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 .en{font-family:'Nunito',sans-serif;font-weight:900}
 .k{font-family:'Jua',sans-serif;font-weight:400}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (max-width:700px){#ttl{font-size:22px;line-height:1.25}
+@media (max-width:700px){header.top #ttl{font-size:22px;line-height:1.25;flex:1 1 100%;white-space:normal;word-break:keep-all}
+header.top{display:grid;grid-template-columns:1fr 1fr;gap:8px}header.top #ttl,header.top .d{grid-column:1/-1}header.top .tb{width:100%;padding:8px 6px;min-height:44px;font-size:15px}
 .zh h2{flex:1 1 auto;min-width:max-content;white-space:nowrap}
 .zh small{order:5;flex-basis:100%}
 .zh .ktabs{flex-wrap:wrap}
