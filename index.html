@@ -84,7 +84,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 .rep{font-size:14px;color:var(--mute)}
 .steps{display:flex;gap:6px;margin:4px 0 8px;flex-wrap:wrap}.steps span{border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;background:light-dark(#f1eef2,#37303c);color:var(--mute)}
 .steps span.now{background:var(--teal);color:#fff}.steps span.ok{background:var(--tealbg);color:var(--teal)}
-#wxq{font-size:19px;margin:4px 0}.chip.sm{min-height:46px;min-width:52px;padding:4px 8px}
+#wxq{font-size:19px;margin:4px 0}.chip.dt{min-width:92px}.chip.dt i{line-height:1.25}.chip.sm{min-height:46px;min-width:52px;padding:4px 8px}
 .wxwrong{animation:sh .4s}
 </style>
 <section class="z t" id="wx">
@@ -254,6 +254,12 @@ const MK=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월'
 const seasonNow=['winter','winter','spring','spring','spring','summer','summer','summer','fall','fall','fall','winter'][now.getMonth()];
 const dayKey=now.toDateString();
 if(!S.wx||S.wx.d!==dayKey||S.wx.step===undefined)S.wx={d:dayKey,step:0,mon:null,date:null,day:null,season:null,w:null};
+const MP=['재뉴어리','페브루어리','마치','에이프릴','메이','준','줄라이','어거스트','셉템버','악토버','노벰버','디셈버'];
+const DP=['선데이','먼데이','튜즈데이','웬즈데이','써즈데이','프라이데이','새터데이'];
+const OW=['first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth','thirteenth','fourteenth','fifteenth','sixteenth','seventeenth','eighteenth','nineteenth','twentieth','twenty-first','twenty-second','twenty-third','twenty-fourth','twenty-fifth','twenty-sixth','twenty-seventh','twenty-eighth','twenty-ninth','thirtieth','thirty-first'];
+const OP=['퍼스트','세컨드','써드','포스','피프스','식스스','세븐스','에잇스','나인스','텐스','일레븐스','트웰프스','써틴스','포틴스','피프틴스','식스틴스','세븐틴스','에이틴스','나인틴스','트웬티어스','트웬티 퍼스트','트웬티 세컨드','트웬티 써드','트웬티 포스','트웬티 피프스','트웬티 식스스','트웬티 세븐스','트웬티 에잇스','트웬티 나인스','써티어스','써티 퍼스트'];
+const SP={spring:'스프링',summer:'써머',fall:'폴',winter:'윈터'};
+const WP={sunny:'써니',cloudy:'클라우디',rainy:'레이니',snowy:'스노위',windy:'윈디',foggy:'포기',hot:'핫',cold:'콜드',warm:'웜',freezing:'프리징'};
 const STEPS=['날짜','요일','계절','날씨'];
 function wxLines(){const x=S.wx,l=[];if(x.date)l.push(`It is ${MON[x.mon]} ${ord(x.date)}.`);if(x.day!==null)l.push(`It is ${DAYS[x.day]}.`);if(x.season)l.push(`It is ${x.season}.`);if(x.w)l.push(`It is ${x.w}.`);return l}
 function drawWx(){
@@ -263,11 +269,11 @@ function drawWx(){
   const l=wxLines();
   $('#wxs').innerHTML=l.length?l.map(t=>`<p>${esc(t).replace(/It is/,'<b>It is</b>')}</p>`).join(''):'<p style="font-size:18px;color:var(--mute)" class="k">아래에서 하나씩 골라 문장을 만들어요</p>';
   let q='',c='';
-  if(x.step===0&&x.mon===null){q='① 오늘은 몇 월이에요?';c=MON.map((m,i)=>`<button class="chip" data-mon="${i}"><b>${m}</b><i>${MK[i]}</i></button>`).join('')}
-  else if(x.step===0){q=`① ${MON[x.mon]} 며칠이에요?`;c=Array.from({length:31},(_,i)=>`<button class="chip sm" data-date="${i+1}"><b>${ord(i+1)}</b></button>`).join('')}
-  else if(x.step===1){q='② 오늘은 무슨 요일이에요? (What day is it today?)';c=[1,2,3,4,5,6,0].map(i=>`<button class="chip" data-day="${i}"><b>${DAYS[i]}</b><i>${DK[i]}요일</i></button>`).join('')}
-  else if(x.step===2){q='③ 지금은 무슨 계절이에요?';c=SS.map(([e,k])=>`<button class="chip" data-s="${e}"><b>${e}</b><i>${k}</i></button>`).join('')}
-  else if(x.step===3){q='④ 오늘 날씨는 어때요? (How is the weather?)';c=WX.map(([e,i,k])=>`<button class="chip" data-w="${e}"><b>${i} ${e}</b><i>${k}</i></button>`).join('')}
+  if(x.step===0&&x.mon===null){q='① 오늘은 몇 월이에요?';c=MON.map((m,i)=>`<button class="chip" data-mon="${i}"><b>${m}</b><i>${MK[i]} · ${MP[i]}</i></button>`).join('')}
+  else if(x.step===0){q=`① 오늘은 ${now.getDate()}일이에요. ${now.getDate()}일을 영어로 찾아 눌러요!`;c=Array.from({length:31},(_,i)=>`<button class="chip sm dt" data-date="${i+1}"><b>${ord(i+1)}</b><i>${OW[i]}<br>${OP[i]}</i></button>`).join('')}
+  else if(x.step===1){q='② 오늘은 무슨 요일이에요? (What day is it today?)';c=[1,2,3,4,5,6,0].map(i=>`<button class="chip" data-day="${i}"><b>${DAYS[i]}</b><i>${DK[i]}요일 · ${DP[i]}</i></button>`).join('')}
+  else if(x.step===2){q='③ 지금은 무슨 계절이에요?';c=SS.map(([e,k])=>`<button class="chip" data-s="${e}"><b>${e}</b><i>${k} · ${SP[e]}</i></button>`).join('')}
+  else if(x.step===3){q='④ 오늘 날씨는 어때요? (How is the weather?)';c=WX.map(([e,i,k])=>`<button class="chip" data-w="${e}"><b>${i} ${e}</b><i>${k} · ${WP[e]}</i></button>`).join('')}
   else{q='오늘 날씨 리포트 완성! 🎉 "읽어 주기"를 눌러 따라 말해 봐요';c='<button class="chip" data-redo="1"><b>다시 하기</b><i>처음부터</i></button>'}
   $('#wxq').textContent=q;$('#wxc').innerHTML=c;
 }
