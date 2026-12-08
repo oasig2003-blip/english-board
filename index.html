@@ -101,8 +101,8 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 <style>
 #wd{grid-area:wd}
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
-.wc{background:var(--viobg);border-radius:14px;min-height:118px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;transition:transform .25s}
-.wc .f{font:900 24px/1.1 'Nunito';color:var(--vio)}.wc .p{font-size:13px;color:var(--mute)}
+.wc{background:var(--viobg);border-radius:14px;min-height:150px;padding:34px 8px 36px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;transition:transform .25s}
+.wc .f{font:900 26px/1.2 'Nunito';color:var(--vio);word-break:keep-all;overflow-wrap:normal;max-width:100%;text-align:center}.wc.back .f{font:700 22px/1.3 'Noto Sans KR',sans-serif}.wc .p{font-size:13px;color:var(--mute)}
 .wc.back{background:var(--vio);color:#fff}.wc.back .f{color:#fff;font:400 24px 'Jua'}
 .wc .ok{position:absolute;right:6px;bottom:6px;background:var(--card);color:var(--vio);border-radius:10px;padding:4px 8px;font-size:12px;font-weight:700;min-height:32px}
 .wc .sp{position:absolute;left:6px;top:6px;background:var(--card);border-radius:10px;padding:4px 8px;font-size:12px;min-height:32px}
@@ -111,7 +111,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 .wweek{font-size:13px;color:var(--mute);margin:-4px 0 8px}
 </style>
 <section class="z v" id="wd">
-  <div class="zh"><h2>Words of the Week</h2><small>카드를 누르면 뒤집혀요</small>
+  <div class="zh"><h2>Today's Words</h2><small>카드를 누르면 뒤집혀요</small>
     <button class="pill kid on" data-kid="sein">세인</button><button class="pill kid" data-kid="seyeon">세연</button></div>
   <div class="wweek" id="wweek"></div><div class="wgrid" id="wgrid"></div>
 </section>
@@ -123,8 +123,12 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 .row{min-height:86px;border:3px dashed #d9cfe0;border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
 .row.pool{border-style:solid;border-color:transparent;background:#faf7fb}
 .tk{border-radius:12px;border-bottom:6px solid;min-height:62px;padding:6px 16px 2px;display:flex;flex-direction:column;align-items:center;line-height:1.05;box-shadow:0 2px 4px rgba(0,0,0,.12);transition:transform .15s}
-.tk b{font:900 clamp(22px,2.4vw,30px) 'Nunito'}.tk i{font-style:normal;font-size:11px;font-weight:700;margin-top:3px}
+.tk b{font:900 clamp(22px,2.4vw,30px) 'Nunito'}.tk i{font-style:normal;font-size:13px;font-weight:700;margin-top:3px}
 .tk:active{transform:scale(.94)}
+.hwg{max-height:260px;overflow:auto;text-align:left;margin:6px 0}.hwd{font-weight:700;font-size:14px;margin:6px 0 4px}.hwl{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
+.hwl figure{margin:0;border:1px solid #e5e1e8;border-radius:8px;overflow:hidden;background:#fff}.hwl img{width:100%;display:block}.hwl figcaption{font-size:11px;padding:2px 4px;color:#6b6270}
+#hres{font-size:16px;min-height:22px}
+
 .pill.sm{min-height:34px;padding:4px 10px;font-size:13px}
 .wnt{margin-top:14px;color:#b91c1c}.wnh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin:6px 0 2px}
 #wn ul{margin:2px 0 6px;padding-left:18px;font-size:14px}#wn li{margin:2px 0}
@@ -136,9 +140,9 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 .dbox{width:min(560px,100%)}
 
 .tk.nt{background:#f5f3f6;border-color:#cbd5e1;color:#1f1a24}.tk.nt i{color:#94a3b8}
-.ck{display:inline-flex;flex-direction:column;align-items:center;border-bottom:3px solid;border-radius:6px;padding:1px 6px 0;margin:2px 0;line-height:1.1}.ck b{font:900 17px 'Nunito'}.ck i{font-style:normal;font-size:10px;font-weight:700}
+.ck{display:inline-flex;flex-direction:column;align-items:center;border-bottom:3px solid;border-radius:6px;padding:1px 6px 0;margin:2px 0;line-height:1.1}.ck b{font:900 22px 'Nunito'}.ck i{font-style:normal;font-size:12px;font-weight:700;margin-top:2px}
 .cks{color:#94a3b8;font-weight:800;margin:0 3px}.cks-row{line-height:1.9}
-.tr2{font-size:13px;margin:1px 0}.tg1,.tg2,.tg3{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 5px;margin-right:4px}.tg1{background:#e2e8f0}.tg2{background:#fde68a;color:#78350f}.tg3{background:#dcfce7;color:#166534}
+.tr2{font-size:15px;margin:2px 0;word-break:keep-all}.tg1,.tg2,.tg3{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 5px;margin-right:4px}.tg1{background:#e2e8f0}.tg2{background:#fde68a;color:#78350f}.tg3{background:#dcfce7;color:#166534}
 .gq small,.qko{display:block;font-size:14px;color:#6b6270;font-family:'Noto Sans KR'}
 .qo button small,.gopt button small{display:block;font:700 13px 'Noto Sans KR';color:#6b6270}.qo .good small{color:#dcfce7}
 .qan{background:#f8fafc;border-radius:12px;padding:8px 10px;margin-bottom:8px}
@@ -146,7 +150,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 .tk.tw{box-shadow:0 0 0 3px #f59e0b,0 2px 4px rgba(0,0,0,.12)}
 .twl{font:900 16px 'Nunito';background:#fff4d6;color:#b45309;border-radius:999px;padding:2px 10px;vertical-align:middle}.pn{font:700 13px 'Noto Sans KR';color:var(--mute)}
 .ph{color:var(--mute);font-size:15px;padding:0 8px}
-.leg{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:700}.leg span{border-radius:8px;padding:3px 8px}
+.leg{display:flex;gap:8px;flex-wrap:wrap;font-size:15px;font-weight:700}.leg span{border-radius:10px;padding:6px 12px}
 .res{font:400 22px 'Jua';min-height:30px}
 .shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .give{display:inline-flex;gap:8px;margin-left:8px;flex-wrap:wrap}
@@ -219,7 +223,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 .stars{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:6px 0}
 .st{aspect-ratio:1;border-radius:8px;background:#eee8ec;display:flex;align-items:center;justify-content:center}
 .st svg{width:70%;height:70%}
-@media(min-width:1101px){.wgrid{grid-template-columns:repeat(5,minmax(0,1fr))}.wc .f{font-size:clamp(16px,1.3vw,22px)}.stars{grid-template-columns:repeat(10,1fr)}.sc{gap:8px}}.st.on{background:#fff4d6}
+@media(min-width:1101px){.wgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.wc .f{font-size:clamp(18px,1.35vw,26px)}.wc .f.sm{font-size:clamp(15px,1.05vw,20px)}.wc.back .f{font-size:clamp(17px,1.25vw,22px)}.stars{grid-template-columns:repeat(10,1fr)}.sc{gap:8px}}.st.on{background:#fff4d6}
 .sb{display:flex;gap:6px}.sb button{flex:1;min-height:44px;border-radius:10px;background:#f1eef2;font-weight:700;font-size:20px}
 .rw{background:var(--amb);color:#3b2300;border-radius:10px;padding:6px 10px;font-weight:700;margin-top:6px;display:none}
 .rw.on{display:block}
@@ -231,10 +235,11 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
   <div class="res" id="qres"></div>
 </section>
 <section class="z t">
-  <div class="zh"><h2>손글씨 연습</h2><small>손가락으로 따라 써요</small><button class="pill" id="dmode">받아쓰기</button><button class="pill" id="pclr">지우기</button></div>
+  <div class="zh"><h2>손글씨 연습</h2><small>손가락으로 따라 써요</small><button class="say" id="hsave">✔ 다 썼어요</button><button class="pill" id="dmode">받아쓰기</button><button class="pill" id="pclr">지우기</button></div>
   <div class="pad" id="pad"><div class="gw" id="gw"></div><canvas id="cv"></canvas></div>
   <div class="pens" id="pens"></div>
   <div class="dbar" id="dbar"></div>
+  <div class="res" id="hres"></div>
 </section>
 <section class="z t">
   <div class="zh"><h2>Score Board</h2><small>별 10개 = 보상!</small></div>
@@ -351,6 +356,8 @@ seyeon:[
 {id:'y-6',t:'그녀는·그는 ~해',l:'She is ~ / He is ~',ex:[['She is tall.','그녀는 키가 커.','S:She|V:is|C:tall','그녀는 / ~이다 / 키가 큰'],['He is my friend.','그는 내 친구야.','S:He|V:is|C:my friend','그는 / ~이다 / 나의 친구']],q:['____ is my sister.','She','He','그 애는 내 언니야.']},
 {id:'y-7',t:'허락 구하기',l:'Can I ~?',ex:[['Can I play?','놀아도 돼요?','H:Can|S:I|V:play','~해도 돼요? / 내가 / 놀다'],['Can I have milk?','우유 마셔도 돼요?','H:Can|S:I|V:have|O:milk','~해도 돼요? / 내가 / 먹다 / 우유를']],q:['____ I go?','Can','Am','가도 돼요?']},
 {id:'y-8',t:'보이는 것 말하기',l:'I see ~',ex:[['I see a bird.','새가 보여.','S:I|V:see|O:a bird','나는 / 본다 / 새를'],['I see my dog.','내 강아지가 보여.','S:I|V:see|O:my dog','나는 / 본다 / 내 강아지를']],q:['I ____ a fish.','see','am','물고기가 보여.']}]};
+const QA={"c3-1": ["S:This|V:is|C:my pencil", "이것은 / ~이다 / 나의 연필"], "c3-2": ["S:These|V:are|C:my books", "이것들은 / ~이다 / 나의 책들"], "c3-3": ["S:It|V:is|C:windy|M:today", "(날씨가) / ~이다 / 바람 부는 / 오늘"], "c3-4": ["C:What time|V:is|S:it|M:now", "몇 시 / ~이니 / (시간이) / 지금"], "c3-5": ["C:What day|V:is|S:it|M:today", "무슨 요일 / ~이니 / (요일이) / 오늘"], "c3-6": ["S:I|V:like|O:his voice", "나는 / 좋아한다 / 그의 목소리를"], "c3-7": ["S:The green bag|V:is|C:yours", "그 초록 가방은 / ~이다 / 너의 것"], "c3-8": ["S:I|V:see|O:them|M:every day", "나는 / 본다 / 그들을 / 매일"], "c3-9": ["S:We|V:are|C:friends", "우리는 / ~이다 / 친구들"], "c3-10": ["S:This|V:is|C:Jack's bike", "이것은 / ~이다 / Jack의 자전거"], "c3-11": ["S:It|V:is|C:1 km|M:to her house", "(거리가) / ~이다 / 1킬로미터 / 그녀의 집까지"], "c3-12": ["S:These apples|V:are not|C:fresh", "이 사과들은 / ~이 아니다 / 신선한"], "y-1": ["S:I|V:like|O:cats", "나는 / 좋아한다 / 고양이를"], "y-2": ["S:I|V:am|C:happy", "나는 / ~이다 / 행복한"], "y-3": ["S:I|V:have|O:a dog", "나는 / 가지고 있다 / 강아지를"], "y-4": ["S:This|V:is|C:my bag", "이것은 / ~이다 / 나의 가방"], "y-5": ["S:It|V:is|C:snowy", "(날씨가) / ~이다 / 눈 오는"], "y-6": ["S:She|V:is|C:my sister", "그녀는 / ~이다 / 나의 언니"], "y-7": ["H:Can|S:I|V:go", "~해도 돼요? / 내가 / 가다"], "y-8": ["S:I|V:see|O:a fish", "나는 / 본다 / 물고기를"]};
+const qaHTML=p=>{const a=QA[p.id];return a?`<div class="qan"><div class="cks-row">${chunkHTML(a[0])}</div><div class="tr2"><span class="tg1">직역</span>${esc(a[1])}</div><div class="tr2"><span class="tg2">해석</span>${esc(p.q[3])}</div></div>`:''};
 const PR={This:'디스',this:'디스',These:'디즈',these:'디즈',That:'댓',that:'댓',Those:'도즈',It:'잇',it:'잇',I:'아이',We:'위',we:'위',They:'데이',they:'데이',Them:'뎀',them:'뎀',us:'어스',He:'히',he:'히',She:'쉬',Her:'허',her:'허',hers:'허즈',his:'히즈',him:'힘',my:'마이',mine:'마인',your:'유어',yours:'유어즈',our:'아워',ours:'아워즈',their:'데어',theirs:'데어즈',Its:'잇츠',"It's":'잇츠',"Jack's":'잭스',Jacks:'잭스',day:'데이',date:'데이트',are:'아',is:'이즈',am:'앰',Am:'앰',like:'라이크',have:'해브',Can:'캔',see:'씨'};
 const chunkHTML=mk=>mk.split('|').map(t=>{const r=t.slice(0,1),w=t.slice(2),R=ROLE[r];return `<span class="ck" style="background:${R[1]};border-color:${R[2]};color:${R[2]}"><b>${esc(w)}</b><i>${R[0]}</i></span>`}).join('<span class="cks">/</span>');
 const QZ=[
@@ -381,13 +388,14 @@ const dayNum=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5;
 const weekIdx=Math.floor((dayNum-Date.UTC(2026,11,7)/864e5)/7);
 const wkS=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)),wkE=new Date(wkS.getFullYear(),wkS.getMonth(),wkS.getDate()+6);
 const wkLabel=`${wkS.getMonth()+1}/${wkS.getDate()}~${wkE.getMonth()+1}/${wkE.getDate()}`;
-const WPW={sein:10,seyeon:5};
-function weekWords(k){const L=WB[k],z=WPW[k],n=Math.max(1,Math.ceil(L.length/z)),i=((weekIdx%n)+n)%n;return L.slice(i*z,i*z+z)}
+const WPW={sein:8,seyeon:5};
+const dayIdx=dayNum-Date.UTC(2026,11,8)/864e5;
+function weekWords(k){const L=WB[k],z=WPW[k],n=Math.max(1,Math.ceil(L.length/z)),i=((dayIdx%n)+n)%n;return L.slice(i*z,i*z+z)}
 
 let wk='sein';const flip=new Set();
 function drawWords(){
-  $('#wweek').textContent=`이번 주 ${wkLabel} · 문장 퍼즐에 나와요`;
-  $('#wgrid').innerHTML=weekWords(wk).map(([w,p,m])=>{const b=flip.has(w),kn=S.known[wk].includes(w);return `<div class="wc${b?' back':''}${kn?' kn':''}" data-f="${esc(w)}" role="button" tabindex="0"><span class="f">${esc(b?m:w)}</span>${b?'':`<span class="p">[${esc(p)}]</span>`}<button class="sp" data-sp="${esc(w)}" aria-label="발음 듣기">🔊</button>${kn?'<span class="okd">✓ 외움</span>':`<button class="ok" data-ok="${esc(w)}">외웠어요</button>`}</div>`}).join('');
+  $('#wweek').textContent=`오늘 ${now.getMonth()+1}/${now.getDate()} · ${WPW[wk]}개 · 문장 퍼즐에 나와요 (매일 바뀌어요)`;
+  $('#wgrid').innerHTML=weekWords(wk).map(([w,p,m])=>{const b=flip.has(w),kn=S.known[wk].includes(w);return `<div class="wc${b?' back':''}${kn?' kn':''}" data-f="${esc(w)}" role="button" tabindex="0"><span class="f${!b&&w.length>7?' sm':''}">${esc(b?m:w)}</span>${b?'':`<span class="p">[${esc(p)}]</span>`}<button class="sp" data-sp="${esc(w)}" aria-label="발음 듣기">🔊</button>${kn?'<span class="okd">✓ 외움</span>':`<button class="ok" data-ok="${esc(w)}">외웠어요</button>`}</div>`}).join('');
   $$('.kid').forEach(b=>b.classList.toggle('on',b.dataset.kid===wk));
   for(const k of ['sein','seyeon'])$('#kn-'+k).innerHTML=S.known[k].length?S.known[k].map(w=>`<button class="kc" data-un="${esc(w)}" data-k="${k}">${esc(w)}</button>`).join(''):'<span class="empty" style="padding:4px">아직 없어요</span>';
 }
@@ -400,10 +408,10 @@ $('#wd').addEventListener('click',ev=>{
 $('#kn').addEventListener('click',ev=>{const b=ev.target.closest('[data-un]');if(!b)return;const k=b.dataset.k;S.known[k]=S.known[k].filter(x=>x!==b.dataset.un);save();drawWords()});
 
 const ROLE={S:['주어','#dbeafe','var(--S)'],V:['동사','#fee2e2','var(--V)'],O:['목적어','#dcfce7','var(--O)'],C:['보충말','#f3e8ff','var(--C)'],M:['꾸밈말','#f1f5f9','var(--M)'],H:['도우미','#ffedd5','#ea580c']};
-$('#leg').innerHTML=Object.entries(ROLE).map(([k,[n,bg,c]])=>`<span style="background:${bg};color:${c}">${n}</span>`).join('')+'<span style="background:#fff4d6;color:#b45309">★ 이번 주 단어</span>';
+$('#leg').innerHTML=Object.entries(ROLE).map(([k,[n,bg,c]])=>`<span style="background:${bg};color:${c}">${n}</span>`).join('')+'<span style="background:#fff4d6;color:#b45309">★ 오늘의 단어</span>';
 function weekMis(k){return weekWords(k).flatMap(([w,,,ss])=>ss.map(s=>[s[0],s[1],s[2],w]))}
 let pk='sein',pool=[],ans=[],stage='build',rq=[],revealed=new Set();
-const ROLEQ={S:'주어 (누가·무엇이)',V:'동사 (~이다·~하다)',O:'목적어 (~을/를)',C:'보충말 (무엇·어떤)',H:'도우미 (질문 신호)'};
+const ROLEQ={S:'주어 (누가·무엇이)',V:'동사 (~이다·~하다)',O:'목적어 (~을/를)',C:'보충말 (무엇·어떤)',H:'도우미 (질문 신호)',M:'꾸밈말 (언제·어디서·얼마나)'};
 let pOver=null;
 const cur=()=>{if(pOver)return pOver;const L=weekMis(pk);return L[S.pm[pk]%L.length]};
 const toks=()=>cur()[2].split('|').map((t,i)=>{const r=t.slice(0,1),w=t.slice(2);return{r,w,i}});
@@ -425,7 +433,7 @@ function askRole(){
 }
 function check(){
   if(pool.length)return;
-  if(ans.every((x,i)=>x.i===i)){stage='role';rq=['S','V','O','C'].filter(r=>ans.some(x=>x.r===r));drawPz();askRole()}
+  if(ans.every((x,i)=>x.i===i)){stage='role';rq=['S','V','O','C','M'].filter(r=>ans.some(x=>x.r===r)).sort(()=>Math.random()-.5);drawPz();askRole()}
   else{shakeAns();lg('pzNg');addWn('pz',{k:pk,t:cur()});$('#pres').textContent='순서가 달라요. 카드를 눌러 다시 빼 보세요! (오답 노트에 저장했어요)'}
 }
 $('#pz').addEventListener('click',ev=>{
@@ -447,7 +455,7 @@ const INT=[1,2,4,7,14,30];
 let gk='sein',gLock=false;
 if(!S.sr)S.sr={};
 const srKey=k=>k==='sein'?'sein:'+LV:k;
-function srState(k){const key=srKey(k),st=S.sr[key]||(S.sr[key]={cards:{},next:0,day:null});if(st.day!==dayKey){st.day=dayKey;const P=PAT[k];if(st.next<P.length){st.cards[P[st.next].id]={box:0,due:dayNum,t:0};st.next++}save()}return st}
+function srState(k){const key=srKey(k),st=S.sr[key]||(S.sr[key]={cards:{},next:0,day:null});if(st.day!==dayKey){st.day=dayKey;const P=PAT[k];for(let n=0;n<2&&st.next<P.length;n++){st.cards[P[st.next].id]={box:0,due:dayNum,t:0};st.next++}save()}return st}
 function srDue(k){const st=srState(k);return PAT[k].filter(p=>st.cards[p.id]&&st.cards[p.id].due<=dayNum).sort((a,b)=>(st.cards[a.id].t||0)-(st.cards[b.id].t||0))}
 function drawGr(){
   const st=srState(gk),due=srDue(gk),learned=Object.keys(st.cards).length;
@@ -472,8 +480,8 @@ $('#gr').addEventListener('click',ev=>{
   const o=ev.target.closest('[data-go]');if(!o||gLock)return;
   const st=srState(gk),p=srDue(gk)[0],c=st.cards[p.id];c.t=Date.now();
   if(o.dataset.go===p.q[1]){gLock=true;lg('grOk');o.classList.add('good');speak(p.q[0].split(' (')[0].replace('____',p.q[1]));c.due=dayNum+INT[Math.min(c.box,INT.length-1)];c.box=Math.min(c.box+1,6);save();
-    $('#gres').innerHTML=`맞았어요! ${c.box>1?`${INT[Math.min(c.box-1,INT.length-1)]}일 뒤에 다시 만나요`:'내일 한 번 더 복습해요'} <button class="say" data-gn="1">다음 ›</button>`}
-  else{gLock=true;lg('grNg');o.classList.add('bad');c.box=0;c.due=dayNum;save();$('#gres').innerHTML=`정답은 <b class="en">${esc(p.q[1])}</b> — 조금 뒤에 다시 나와요 <button class="say" data-gn="1">다음 ›</button>`}
+    $('#gres').innerHTML=qaHTML(p)+`맞았어요! ${c.box>1?`${INT[Math.min(c.box-1,INT.length-1)]}일 뒤에 다시 만나요`:'내일 한 번 더 복습해요'} <button class="say" data-gn="1">다음 ›</button>`}
+  else{gLock=true;lg('grNg');o.classList.add('bad');c.box=0;c.due=dayNum;save();$('#gres').innerHTML=qaHTML(p)+`정답은 <b class="en">${esc(p.q[1])}</b> — 조금 뒤에 다시 나와요 <button class="say" data-gn="1">다음 ›</button>`}
 });
 let qDone=false,qMode=false;
 const qIdx=()=>qMode&&S.wn.qz.length?S.wn.qz[0]:S.qi%QZ.length;
@@ -509,23 +517,24 @@ const fit=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;const tm
 const padRO=new ResizeObserver(fit);padRO.observe($('#pad'));
 const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 cv.addEventListener('pointerdown',e=>{drawing=true;cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);ctx.beginPath();ctx.moveTo(x,y);ctx.strokeStyle=pen;ctx.lineWidth=6});
-cv.addEventListener('pointermove',e=>{if(!drawing)return;const[x,y]=pt(e);ctx.lineTo(x,y);ctx.stroke()});
+let inkLen=0;
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const[x,y]=pt(e);ctx.lineTo(x,y);ctx.stroke();inkLen++});
 const end=()=>drawing=false;cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
-$('#pclr').addEventListener('click',()=>{const r=cv.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);setGuide()});
+$('#pclr').addEventListener('click',()=>{const r=cv.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);inkLen=0;setGuide()});
 function setGuide(){if(typeof dMode!=='undefined'&&dMode){$('#gw').textContent='';return}const pool=weekWords('sein').concat(weekWords('seyeon'));$('#gw').textContent=pool[(now.getDate()+S.qi)%pool.length][0]}
 
 $('#fs').addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}});
 
 
-const CFG=Object.assign({ppin:'0000',tvpin:'',mins:60,pz:2,qz:3,lv:'gi1-ch3'},S.cfg||{});S.cfg=CFG;
+const CFG=Object.assign({ppin:'0000',tvpin:'',mins:60,pz:2,qz:3,hw:1,lv:'gi1-ch3'},S.cfg||{});S.cfg=CFG;
 if(!S.ms||S.ms.d!==dayKey)S.ms={d:dayKey,wx:false,pt:false,pz:0,qz:0,done:false};
 const isApp=!!window.Android;if(isApp)$('#fs').hidden=true;
 const dlg=$('#dlg'),dbox=$('#dbox');
 const closeD=()=>{dlg.hidden=true;dbox.innerHTML=''};
-function mark(k){if(k==='wx'||k==='pt')S.ms[k]=true;else S.ms[k]++;save();drawMs()}
+function mark(k){if(k==='hw'){S.ms.hw=(S.ms.hw||0)+1;save();drawMs();return}if(k==='wx'||k==='pt')S.ms[k]=true;else S.ms[k]++;save();drawMs()}
 function drawMs(){
-  const m=S.ms,tot=2+CFG.pz+CFG.qz,got=(m.wx?1:0)+(m.pt?1:0)+Math.min(m.pz,CFG.pz)+Math.min(m.qz,CFG.qz);
-  $('#msbar').innerHTML=`<b class="k">오늘의 미션</b>${storageOK?'':'<span style="color:#dc2626">⚠ 이 브라우저에서는 기록이 저장되지 않아요</span>'}<span>날씨 ${m.wx?'✅':'⬜'}</span><span>문법 ${m.pt?'✅':'⬜'}</span><span>문장 퍼즐 ${Math.min(m.pz,CFG.pz)}/${CFG.pz}</span><span>퀴즈 ${Math.min(m.qz,CFG.qz)}/${CFG.qz}</span><span style="color:var(--mute);font-weight:400">세인 레벨: ${esc(LEVELS[LV].name)}</span><div class="mb"><i style="width:${got/tot*100}%"></i></div>`+(m.done?`<button class="say" id="reopen">${isApp?'앱 쓰러 가기':'TV 비밀번호 보기'}</button>`:'');
+  const m=S.ms,tot=2+CFG.pz+CFG.qz+CFG.hw,got=(m.wx?1:0)+(m.pt?1:0)+Math.min(m.pz,CFG.pz)+Math.min(m.qz,CFG.qz)+Math.min(m.hw||0,CFG.hw);
+  $('#msbar').innerHTML=`<b class="k">오늘의 미션</b>${storageOK?'':'<span style="color:#dc2626">⚠ 이 브라우저에서는 기록이 저장되지 않아요</span>'}<span>날씨 ${m.wx?'✅':'⬜'}</span><span>문법 ${m.pt?'✅':'⬜'}</span><span>문장 퍼즐 ${Math.min(m.pz,CFG.pz)}/${CFG.pz}</span><span>퀴즈 ${Math.min(m.qz,CFG.qz)}/${CFG.qz}</span>${CFG.hw?`<span>손글씨 ${Math.min(m.hw||0,CFG.hw)}/${CFG.hw}</span>`:''}<span style="color:var(--mute);font-weight:400">세인 레벨: ${esc(LEVELS[LV].name)}</span><div class="mb"><i style="width:${got/tot*100}%"></i></div>`+(m.done?`<button class="say" id="reopen">${isApp?'앱 쓰러 가기':'TV 비밀번호 보기'}</button>`:'');
   if(!m.done&&got>=tot){m.done=true;LG().done=true;save();drawMs();showDone()}
 }
 function showDone(){
@@ -548,6 +557,7 @@ function showCfg(){
   <label>미션 후 사용 시간 (분, 패드 앱)<input id="c-mn" type="number" min="5" max="600" value="${CFG.mins}"></label>
   <label>문장 퍼즐 개수<input id="c-pz" type="number" min="0" max="10" value="${CFG.pz}"></label>
   <label>퀴즈 개수<input id="c-qz" type="number" min="0" max="20" value="${CFG.qz}"></label>
+  <label>손글씨 개수 (0이면 미션에서 뺌)<input id="c-hw" type="number" min="0" max="10" value="${CFG.hw}"></label>
   <div class="err" id="ce"></div>
   <div class="dbtn"><button class="pri" id="cSave">저장</button><button id="cReset">오늘 미션 초기화</button>${isApp?'<button id="cOpen">지금 바로 잠금 해제</button><button id="cHome">기본 홈 앱 설정</button><button id="cOver">다른 앱 위 표시 허용</button>':''}<button id="dClose">닫기</button></div>`;
 }
@@ -557,7 +567,7 @@ dbox.addEventListener('click',ev=>{
   if(id==='goApps'){closeD();try{Android.unlock(CFG.mins)}catch(e){}}
   if(id==='ppOk'){if($('#pp').value===CFG.ppin)showCfg();else $('#pe').textContent='비밀번호가 달라요'}
   if(id==='cSave'){const pp=$('#c-pp').value.trim(),tv=$('#c-tv').value.trim();if(!/^\d{4,8}$/.test(pp)){$('#ce').textContent='부모님 비밀번호는 숫자 4~8자리';return}if(tv&&!/^\d{4}$/.test(tv)){$('#ce').textContent='TV 비밀번호는 숫자 4자리';return}
-    Object.assign(CFG,{ppin:pp,tvpin:tv,mins:Math.max(5,+$('#c-mn').value||60),pz:Math.max(0,+$('#c-pz').value|0),qz:Math.max(0,+$('#c-qz').value|0)});S.ms.done=false;if(!save()){$('#ce').textContent='⚠ 이 브라우저가 저장을 막고 있어요. 새로고침하면 설정이 처음으로 돌아가요.';return}const nl=$('#c-lv').value;if(nl!==LV){CFG.lv=nl;S.qi=0;S.pm.sein=0;save();location.reload();return}save();drawMs();closeD()}
+    Object.assign(CFG,{ppin:pp,tvpin:tv,mins:Math.max(5,+$('#c-mn').value||60),pz:Math.max(0,+$('#c-pz').value|0),qz:Math.max(0,+$('#c-qz').value|0),hw:Math.max(0,+$('#c-hw').value|0)});S.ms.done=false;if(!save()){$('#ce').textContent='⚠ 이 브라우저가 저장을 막고 있어요. 새로고침하면 설정이 처음으로 돌아가요.';return}const nl=$('#c-lv').value;if(nl!==LV){CFG.lv=nl;S.qi=0;S.pm.sein=0;save();location.reload();return}save();drawMs();closeD()}
   if(id==='cReset'){S.ms={d:dayKey,wx:false,pt:false,pz:0,qz:0,done:false};save();drawMs();closeD()}
   if(id==='cOpen'){closeD();try{Android.unlock(CFG.mins)}catch(e){}}
   if(id==='cHome'){try{Android.openHomeSettings()}catch(e){}}
@@ -610,7 +620,7 @@ $('#recbar').addEventListener('click',ev=>{
 });
 /* ===== 받아쓰기 ===== */
 let dMode=false,dWord=null,dShown=false;
-function clearPad(){const r=cv.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height)}
+function clearPad(){const r=cv.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);inkLen=0}
 function pickDict(){const pool=weekWords('sein').concat(weekWords('seyeon'));dWord=pool[Math.floor(Math.random()*pool.length)];dShown=false}
 function drawDict(){
   $('#dmode').classList.toggle('on',dMode);
@@ -625,15 +635,17 @@ $('#dbar').addEventListener('click',ev=>{
   const b=ev.target.closest('[data-d]');if(!b)return;const d=b.dataset.d;
   if(d==='play')speak(dWord[0]);
   if(d==='show'){dShown=true;drawDict()}
-  if(d==='ok'){lg('dtOk');rmWn('dt',x=>x[0]===dWord[0]);nextDict()}
-  if(d==='ng'){lg('dtNg');addWn('dt',dWord.slice(0,3));nextDict()}
+  if(d==='ok'){if(inkLen>=15)saveHW('받아쓰기: '+dWord[0]);lg('dtOk');rmWn('dt',x=>x[0]===dWord[0]);nextDict()}
+  if(d==='ng'){if(inkLen>=15)saveHW('받아쓰기: '+dWord[0]);lg('dtNg');addWn('dt',dWord.slice(0,3));nextDict()}
 });
 /* ===== 주간 리포트 ===== */
+function hwGallery(){const ks=Object.keys(S.hw).sort((a,b)=>new Date(b)-new Date(a));if(!ks.length)return '<p class="small">아직 저장된 손글씨가 없어요.</p>';
+  return '<div class="hwg">'+ks.map(k=>{const d=new Date(k);return `<div class="hwd">${d.getMonth()+1}/${d.getDate()} (${DK[d.getDay()]}) · ${S.hw[k].length}개</div><div class="hwl">${S.hw[k].map(h=>`<figure><img src="${h.img&&h.img.startsWith('data:image/')?h.img:''}" alt=""><figcaption>${esc(h.w)} · ${new Date(h.t).getHours()}:${String(new Date(h.t).getMinutes()).padStart(2,'0')}</figcaption></figure>`).join('')}</div>`}).join('')+'</div>'}
 function report(){
   const days=[];for(let i=6;i>=0;i--)days.push(new Date(now.getFullYear(),now.getMonth(),now.getDate()-i));
   const T={pzOk:0,pzNg:0,qzOk:0,qzNg:0,dtOk:0,dtNg:0,grOk:0,grNg:0};let doneDays=0;
   const rows=days.map(d=>{const L=S.log[d.toDateString()]||{};for(const k in T)T[k]+=L[k]||0;if(L.done)doneDays++;
-    return `<tr><td>${d.getMonth()+1}/${d.getDate()} (${DK[d.getDay()]})</td><td>${L.done?'✅':(Object.keys(L).length?'△':'—')}</td><td>${L.pzOk||0} / ${L.pzNg||0}</td><td>${L.qzOk||0} / ${L.qzNg||0}</td><td>${L.grOk||0} / ${L.grNg||0}</td><td>${L.dtOk||0} / ${L.dtNg||0}</td></tr>`}).join('');
+    return `<tr><td>${d.getMonth()+1}/${d.getDate()} (${DK[d.getDay()]})</td><td>${L.done?'✅':(Object.keys(L).length?'△':'—')}</td><td>${L.pzOk||0} / ${L.pzNg||0}</td><td>${L.qzOk||0} / ${L.qzNg||0}</td><td>${L.grOk||0} / ${L.grNg||0}</td><td>${L.dtOk||0} / ${L.dtNg||0}</td><td>${(S.hw[d.toDateString()]||[]).length}</td></tr>`}).join('');
   const pct=(a,b)=>a+b?Math.round(a*100/(a+b))+'%':'-';
   const txt=`[영어 보드 주간 리포트 ${days[0].getMonth()+1}/${days[0].getDate()}~${now.getMonth()+1}/${now.getDate()}]
 미션 완료: 7일 중 ${doneDays}일
@@ -641,16 +653,30 @@ function report(){
 퀴즈: 정답 ${T.qzOk} · 오답 ${T.qzNg} (${pct(T.qzOk,T.qzNg)})
 문법 카드: 정답 ${T.grOk} · 오답 ${T.grNg} (${pct(T.grOk,T.grNg)})
 받아쓰기: 정답 ${T.dtOk} · 오답 ${T.dtNg} (${pct(T.dtOk,T.dtNg)})
+손글씨: ${Object.values(S.hw).reduce((a,b)=>a+b.length,0)}개
 별: 세인 ${S.stars.sein} · 세연 ${S.stars.seyeon}
 외운 단어: 세인 ${S.known.sein.length}개 · 세연 ${S.known.seyeon.length}개
 오답 노트: 퀴즈 ${S.wn.qz.length} · 퍼즐 ${S.wn.pz.length} · 받아쓰기 ${S.wn.dt.length}`;
   dlg.hidden=false;
-  dbox.innerHTML=`<h3>주간 리포트</h3><table class="rpt"><tr><th>날짜</th><th>미션</th><th>퍼즐<br>O / X</th><th>퀴즈<br>O / X</th><th>문법<br>O / X</th><th>받아쓰기<br>O / X</th></tr>${rows}</table>
+  dbox.innerHTML=`<h3>주간 리포트</h3><table class="rpt"><tr><th>날짜</th><th>미션</th><th>퍼즐<br>O / X</th><th>퀴즈<br>O / X</th><th>문법<br>O / X</th><th>받아쓰기<br>O / X</th><th>손글씨</th></tr>${rows}</table>${hwGallery()}
   <textarea id="rtxt" readonly>${esc(txt)}</textarea><div class="err" id="rerr"></div>
   <div class="dbtn"><button class="pri" id="rcopy">글로 복사 (카톡 전송용)</button><button id="dClose">닫기</button></div>`;
 }
 $('#report').addEventListener('click',report);
 dbox.addEventListener('click',ev=>{if(ev.target.id==='rcopy'){const t=$('#rtxt');try{navigator.clipboard.writeText(t.value).then(()=>{$('#rerr').textContent='복사했어요! 카톡에 붙여 넣으세요.'},()=>{t.select();$('#rerr').textContent='위 글을 길게 눌러 복사해 주세요.'})}catch(e){t.select();$('#rerr').textContent='위 글을 길게 눌러 복사해 주세요.'}}});
+
+
+/* ===== 손글씨 기록 (부모님 확인용) ===== */
+if(!S.hw)S.hw={};
+function saveHW(label){
+  if(inkLen<15){$('#hres').textContent='먼저 손가락으로 써 보세요!';return false}
+  try{const r=cv.getBoundingClientRect(),W=360,H=Math.round(W*r.height/r.width),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(cv,0,0,W,H);
+    const L=S.hw[dayKey]||(S.hw[dayKey]=[]);L.push({t:Date.now(),w:label||'',img:c.toDataURL('image/jpeg',.6)});if(L.length>12)L.shift();
+    const keep=new Set(Array.from({length:7},(_,i)=>new Date(now.getFullYear(),now.getMonth(),now.getDate()-i).toDateString()));for(const k in S.hw)if(!keep.has(k))delete S.hw[k];
+  }catch(e){}
+  lg('hw');mark('hw');$('#hres').textContent=`저장했어요! 오늘 손글씨 ${(S.hw[dayKey]||[]).length}개 ✍️`;return true;
+}
+$('#hsave').addEventListener('click',()=>{if(dMode)return;if(saveHW($('#gw').textContent)){clearPad();const pool=weekWords('sein').concat(weekWords('seyeon'));$('#gw').textContent=pool[Math.floor(Math.random()*pool.length)][0]}});
 
 const dayTimer=setInterval(()=>{if(new Date().toDateString()!==dayKey)location.reload()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&new Date().toDateString()!==dayKey)location.reload()});
