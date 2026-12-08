@@ -232,13 +232,13 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 .rw.on{display:block}
 </style>
 <section class="z t">
-  <div class="zh"><h2>Today's Quiz</h2><button class="say" id="qsay">🔊 문장 듣기</button><small id="qn"></small><button class="pill" id="qnext">다음 문제 ›</button></div>
+  <div class="zh"><h2>Today's Quiz</h2><button class="pill qkid on" data-kid="sein">세인</button><button class="pill qkid" data-kid="seyeon">세연</button><button class="say" id="qsay">🔊 문장 듣기</button><small id="qn"></small><button class="pill" id="qnext">다음 문제 ›</button></div>
   <div class="qq" id="qq"></div>
   <div class="qo" id="qo"></div>
   <div class="res" id="qres"></div>
 </section>
 <section class="z t">
-  <div class="zh"><h2>손글씨 연습</h2><small>손가락으로 따라 써요</small><button class="say" id="hsay">🔊</button><button class="pill" id="hnext">다음 단어</button><button class="say" id="hsave">✔ 다 썼어요</button><button class="pill" id="dmode">받아쓰기</button><button class="pill" id="pclr">지우기</button></div>
+  <div class="zh"><h2>손글씨 연습</h2><button class="pill hkid on" data-kid="sein">세인</button><button class="pill hkid" data-kid="seyeon">세연</button><small>손가락으로 따라 써요</small><button class="say" id="hsay">🔊</button><button class="pill" id="hnext">다음 단어</button><button class="say" id="hsave">✔ 다 썼어요</button><button class="pill" id="dmode">받아쓰기</button><button class="pill" id="pclr">지우기</button></div>
   <div class="pad" id="pad"><div class="gw" id="gw"></div><canvas id="cv"></canvas></div>
   <div class="pens" id="pens"></div>
   <div class="dbar" id="dbar"></div>
@@ -503,32 +503,62 @@ $('#gr').addEventListener('click',ev=>{
     $('#gres').innerHTML=qaHTML(p)+`맞았어요! ${c.box>1?`${INT[Math.min(c.box-1,INT.length-1)]}일 뒤에 다시 만나요`:'내일 한 번 더 복습해요'} <button class="say" data-gn="1">다음 ›</button>`}
   else{gLock=true;lg('grNg');o.classList.add('bad');c.box=0;c.due=dayNum;save();$('#gres').innerHTML=qaHTML(p)+`정답은 <b class="en">${esc(p.q[1])}</b> — 조금 뒤에 다시 나와요 <button class="say" data-gn="1">다음 ›</button>`}
 });
-let qDone=false,qMode=false;
+const QZY=[
+['I ____ happy.','am','is','나는 행복해.','S:I|V:am|C:happy','나는 / ~이다 / 행복한','happy 해피 행복한'],
+['She ____ tall.','is','am','그녀는 키가 커.','S:She|V:is|C:tall','그녀는 / ~이다 / 키가 큰','tall 톨 키가 큰'],
+['We ____ friends.','are','is','우리는 친구야.','S:We|V:are|C:friends','우리는 / ~이다 / 친구들','friend 프렌드 친구'],
+['I like ____.','apples','apple','나는 사과가 좋아.','S:I|V:like|O:apples','나는 / 좋아한다 / 사과를','apple 애플 사과'],
+['I have ____ cat.','a','an','나는 고양이가 한 마리 있어.','S:I|V:have|O:a cat','나는 / 가지고 있다 / 고양이 한 마리를','cat 캣 고양이'],
+['I want ____ egg.','an','a','나는 달걀 하나를 원해.','S:I|V:want|O:an egg','나는 / 원한다 / 달걀 하나를','egg 에그 달걀'],
+['____ is my book.','This','These','이건 내 책이야.','S:This|V:is|C:my book','이것은 / ~이다 / 나의 책','book 북 책'],
+['It is ____ today.','sunny','sun','오늘은 맑아.','S:It|V:is|C:sunny|M:today','(날씨가) / ~이다 / 맑은 / 오늘','sunny 써니 맑은'],
+['The apple is ____.','red','rad','그 사과는 빨개.','S:The apple|V:is|C:red','그 사과는 / ~이다 / 빨간','red 레드 빨간색'],
+['I see a ____.','bird','birds','새 한 마리가 보여.','S:I|V:see|O:a bird','나는 / 본다 / 새 한 마리를','bird 버드 새'],
+['My dog is ____.','big','bigs','우리 강아지는 커.','S:My dog|V:is|C:big','우리 강아지는 / ~이다 / 큰','big 빅 큰'],
+['I drink ____.','milk','milks','나는 우유를 마셔.','S:I|V:drink|O:milk','나는 / 마신다 / 우유를','milk 밀크 우유'],
+['____ I play?','Can','Am','놀아도 돼요?','H:Can|S:I|V:play','~해도 돼요? / 내가 / 놀다','can 캔 ~해도 돼요?'],
+['He ____ my friend.','is','are','그는 내 친구야.','S:He|V:is|C:my friend','그는 / ~이다 / 나의 친구','friend 프렌드 친구'],
+['I have two ____.','dogs','dog','나는 강아지가 두 마리 있어.','S:I|V:have|O:two dogs','나는 / 가지고 있다 / 강아지 두 마리를','dog 도그 → dogs 도그즈'],
+['It is ____.','rainy','rain','비가 와.','S:It|V:is|C:rainy','(날씨가) / ~이다 / 비 오는','rainy 레이니 비 오는'],
+['I ____ a fish.','see','am','물고기가 보여.','S:I|V:see|O:a fish','나는 / 본다 / 물고기 한 마리를','fish 피시 물고기 · see 씨 보다'],
+['You ____ my friend.','are','is','너는 내 친구야.','S:You|V:are|C:my friend','너는 / ~이다 / 나의 친구','you 유 너'],
+['I like ____.','snow','snows','나는 눈이 좋아.','S:I|V:like|O:snow','나는 / 좋아한다 / 눈을','snow 스노우 눈'],
+['This is my ____.','mom','moms','이분은 우리 엄마야.','S:This|V:is|C:my mom','이분은 / ~이다 / 우리 엄마','mom 맘 엄마']];
+Object.assign(PR,{happy:'해피',apples:'애플즈',apple:'애플',sunny:'써니',sun:'썬',red:'레드',rad:'래드',bird:'버드',birds:'버즈',big:'빅',bigs:'빅스',milk:'밀크',milks:'밀크스',dogs:'도그즈',dog:'도그',rainy:'레이니',rain:'레인',snow:'스노우',snows:'스노우즈',mom:'맘',moms:'맘즈'});
+let qDone=false,qMode=false,qk='sein',qCur=null;
 const QN=5;
-const dailyQ=()=>{const b=(((dayIdx*QN)%QZ.length)+QZ.length)%QZ.length;return Array.from({length:QN},(_,j)=>(b+j)%QZ.length)};
-if(!S.qdd||S.qdd.d!==dayKey)S.qdd={d:dayKey,done:[]};
-const qDoneToday=()=>dailyQ().every(i=>S.qdd.done.includes(i));
-const qIdx=()=>{if(qMode&&S.wn.qz.length)return S.wn.qz[0];const L=dailyQ().filter(i=>!S.qdd.done.includes(i));return L.length?L[S.qi%L.length]:dailyQ()[0]};
+const QSET=k=>k==='sein'?QZ:QZY;
+const qid=(k,i)=>k==='sein'?i:'y'+i;
+const getQ=id=>typeof id==='number'?QZ[id]:QZY[+String(id).slice(1)];
+const ofK=(id,k)=>k==='sein'?typeof id==='number':(typeof id==='string'&&id[0]==='y');
+const dailyQ=k=>{const L=QSET(k),b=(((dayIdx*QN)%L.length)+L.length)%L.length;return Array.from({length:QN},(_,j)=>qid(k,(b+j)%L.length))};
+if(!S.qdd||S.qdd.d!==dayKey||!S.qdd.sein)S.qdd={d:dayKey,sein:[],seyeon:[]};
+const qDoneToday=()=>dailyQ(qk).every(i=>S.qdd[qk].includes(i));
+const myWn=()=>S.wn.qz.filter(id=>ofK(id,qk)&&getQ(id));
+const qIdx=()=>{const W=myWn();if(qMode&&W.length)return W[0];const L=dailyQ(qk).filter(i=>!S.qdd[qk].includes(i));return L.length?L[S.qi%L.length]:dailyQ(qk)[0]};
+const qNum=i=>typeof i==='number'?i:+String(i).slice(1);
 function drawQ(){
-  if(qMode&&!S.wn.qz.length)qMode=false;
-  if(!qMode&&qDoneToday()){$('#qn').textContent=`오늘 ${QN}/${QN} 완료`;$('#qq').innerHTML='<span class="k">🎉 오늘 학습 끝! 퀴즈 5문제 완료</span><small class="qko">내일 새 문제가 나와요. 틀린 문제는 오답 노트에서 다시 풀 수 있어요.</small>';$('#qo').innerHTML='';$('#qres').innerHTML='';return}
-  const i=qIdx(),[q,a,b,ko]=QZ[i];qDone=false;
-  $('#qn').textContent=qMode?`오답 다시 풀기 · 남은 ${S.wn.qz.length}개`:`오늘 ${dailyQ().filter(x=>S.qdd.done.includes(x)).length}/${QN} 완료`;
+  $$('.qkid').forEach(b=>b.classList.toggle('on',b.dataset.kid===qk));
+  if(qMode&&!myWn().length)qMode=false;
+  if(!qMode&&qDoneToday()){$('#qn').textContent=`${NAMES[qk]} 오늘 ${QN}/${QN} 완료`;$('#qq').innerHTML=`<span class="k">🎉 ${NAMES[qk]} 오늘 학습 끝! 퀴즈 5문제 완료</span><small class="qko">내일 새 문제가 나와요. 틀린 문제는 오답 노트에서 다시 풀 수 있어요.</small>`;$('#qo').innerHTML='';$('#qres').innerHTML='';return}
+  const i=qIdx(),[q,a,b,ko]=getQ(i);qCur=i;qDone=false;
+  $('#qn').textContent=qMode?`${NAMES[qk]} 오답 다시 풀기 · 남은 ${myWn().length}개`:`${NAMES[qk]} 오늘 ${dailyQ(qk).filter(x=>S.qdd[qk].includes(x)).length}/${QN} 완료`;
   $('#qq').innerHTML=`${esc(q)}<small class="qko">${esc(ko)}</small>`;
-  const opts=((i+S.qi)%2?[b,a]:[a,b]);
+  const opts=((qNum(i)+S.qi)%2?[b,a]:[a,b]);
   $('#qo').innerHTML=opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}<small>${esc(PR[o]||'')}</small></button>`).join('');
   $('#qres').innerHTML='';
 }
 $('#qo').addEventListener('click',ev=>{
-  const b=ev.target.closest('[data-o]');if(!b||qDone)return;const i=qIdx(),[q,a,,ko,mk,lit,voc]=QZ[i];
-  if(b.dataset.o===a){qDone=true;if(!qMode&&!S.qdd.done.includes(i))S.qdd.done.push(i);mark('qz');lg('qzOk');b.classList.add('good');speak(q.replace('____',a));
-    $('#qres').innerHTML=`<div class="qan"><div class="cks-row">${chunkHTML(mk)}</div><div class="tr2"><span class="tg1">직역</span>${esc(lit)}</div><div class="tr2"><span class="tg2">해석</span>${esc(ko)}</div><div class="tr2"><span class="tg3">단어</span>${esc(voc)}</div></div>${!qMode&&qDoneToday()?'<b class="fin2">🎉 5문제 모두 완료! 오늘 퀴즈 학습 끝!</b><br>':''}맞았어요! <span class="give">${['sein','seyeon'].map(k=>`<button data-qg="${k}">${NAMES[k]}에게 ⭐</button>`).join('')}</span>`}
+  const b=ev.target.closest('[data-o]');if(!b||qDone)return;const i=qCur,[q,a,,ko,mk,lit,voc]=getQ(i);
+  if(b.dataset.o===a){qDone=true;if(!qMode&&!S.qdd[qk].includes(i))S.qdd[qk].push(i);mark('qz');lg('qzOk');b.classList.add('good');speak(q.replace('____',a));
+    $('#qres').innerHTML=`<div class="qan"><div class="cks-row">${chunkHTML(mk)}</div><div class="tr2"><span class="tg1">직역</span>${esc(lit)}</div><div class="tr2"><span class="tg2">해석</span>${esc(ko)}</div><div class="tr2"><span class="tg3">단어</span>${esc(voc)}</div></div>${!qMode&&qDoneToday()?'<b class="fin2">🎉 5문제 모두 완료! 오늘 퀴즈 학습 끝!</b><br>':''}맞았어요! <span class="give"><button data-qg="${qk}">${NAMES[qk]}에게 ⭐</button></span>`}
   else{if(!b.classList.contains('bad')){lg('qzNg');addWn('qz',i)}b.classList.add('bad');$('#qres').textContent='다시 생각해 봐요! (오답 노트에 저장했어요)'}
 });
-$('#qres').addEventListener('click',ev=>{const g=ev.target.closest('[data-qg]');if(!g)return;addStar(g.dataset.qg,1);
-  if(qMode)rmWn('qz',x=>x===qIdx());else{rmWn('qz',x=>x===qIdx());S.qi++}save();drawQ()});
-$('#qnext').addEventListener('click',()=>{if(qMode&&S.wn.qz.length>1){S.wn.qz.push(S.wn.qz.shift())}else if(!qMode)S.qi++;save();drawQ()});
-$('#qsay').addEventListener('click',()=>{const i=qIdx(),z=QZ[i];if(z)speak(z[0].replace('____',z[1]))});
+$('#qres').addEventListener('click',ev=>{const g=ev.target.closest('[data-qg]');if(!g)return;addStar(g.dataset.qg,1);const id=qCur;
+  if(qMode)rmWn('qz',x=>x===id);else S.qi++;save();drawQ()});
+$('#qnext').addEventListener('click',()=>{const W=myWn();if(qMode&&W.length>1){const p=S.wn.qz.indexOf(W[0]);S.wn.qz.splice(p,1);S.wn.qz.push(W[0])}else if(!qMode)S.qi++;save();drawQ()});
+document.addEventListener('click',ev=>{const b=ev.target.closest('.qkid');if(!b)return;qk=b.dataset.kid;qMode=false;S.qi=0;drawQ()});
+$('#qsay').addEventListener('click',()=>{const i=qCur,z=getQ(i);if(z)speak(z[0].replace('____',z[1]))});
 
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#f59e0b" stroke="#b45309" stroke-width="1"/></svg>';
 function drawSc(){$('#sc').innerHTML=['sein','seyeon'].map(k=>{const n=starsOf(k);return `<div class="srow"><div class="nm">${NAMES[k]} <span style="font:900 18px Nunito;color:var(--mute)">${n}/10</span></div><div class="stars">${Array.from({length:10},(_,i)=>{const f=Math.max(0,Math.min(1,n-i));return `<div class="st"><div class="fl" style="width:${f*100}%"></div>${STAR.replace('fill="#f59e0b"','fill="none"').replace('stroke-width="1"','stroke-width="1.6"')}</div>`}).join('')}</div><div class="small">이번 주 ${S.wp[k]} / ${Math.round(PPS()*10)}점 · 1주일 미션을 다 하면 별 10개</div><div class="sb"><button data-m="${k}" aria-label="별 빼기">−</button><button data-pl="${k}" aria-label="별 더하기">+</button></div><div class="rw${n>=10?' on':''}">별 10개! 보상 카드 1장 고르기 🎁 <button class="pill" data-rs="${k}" style="min-height:36px;margin-left:6px">다시 시작</button></div></div>`}).join('')}
@@ -551,8 +581,9 @@ let inkLen=0;
 cv.addEventListener('pointermove',e=>{if(!drawing)return;const[x,y]=pt(e);ctx.lineTo(x,y);ctx.stroke();inkLen++});
 const end=()=>drawing=false;cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
 $('#pclr').addEventListener('click',()=>{const r=cv.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);inkLen=0;setGuide()});
-let gWord=null;
-function setGuide(){if(typeof dMode!=='undefined'&&dMode){$('#gw').textContent='';return}const L=weekWords('sein').concat(weekWords('seyeon'));gWord=L[(S.hwi||0)%L.length];$('#gw').innerHTML=`<div class="gwe">${esc(gWord[0])}</div><div class="gwk">[${esc(gWord[1])}] ${esc(gWord[2])}</div>`;return;const pool=weekWords('sein').concat(weekWords('seyeon'));$('#gw').textContent=pool[(now.getDate()+S.qi)%pool.length][0]}
+let gWord=null,hk='sein';
+if(!S.hwk)S.hwk={sein:0,seyeon:0};
+function setGuide(){$$('.hkid').forEach(b=>b.classList.toggle('on',b.dataset.kid===hk));if(typeof dMode!=='undefined'&&dMode){$('#gw').textContent='';return}const L=weekWords(hk);gWord=L[(S.hwk[hk]||0)%L.length];$('#gw').innerHTML=`<div class="gwe">${esc(gWord[0])}</div><div class="gwk">[${esc(gWord[1])}] ${esc(gWord[2])}</div>`;return;const pool=weekWords('sein').concat(weekWords('seyeon'));$('#gw').textContent=pool[(now.getDate()+S.qi)%pool.length][0]}
 
 $('#fs').addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}});
 
@@ -616,15 +647,15 @@ if(LEVELS[LV].seed){S.seeded=S.seeded||{};if(!S.seeded[LV]){S.seeded[LV]=1;S.wn.
 function addWn(t,item){const L=S.wn[t],key=JSON.stringify(item);if(!L.some(x=>JSON.stringify(x)===key)){L.push(item);if(L.length>40)L.shift()}save();drawWn()}
 function rmWn(t,pred){S.wn[t]=S.wn[t].filter(x=>!pred(x));save();drawWn()}
 function drawWn(){
-  const q=S.wn.qz.filter(i=>QZ[i]),p=S.wn.pz,d=S.wn.dt,el=$('#wn');if(!el)return;
+  const q=S.wn.qz.filter(i=>getQ(i)),p=S.wn.pz,d=S.wn.dt,el=$('#wn');if(!el)return;
   el.innerHTML=(q.length+p.length+d.length)?
-   (q.length?`<div class="wnh">퀴즈 ${q.length}개 <button class="pill sm" data-wnq="1">오답 먼저 풀기</button></div><ul>${q.map(i=>`<li>${esc(QZ[i][0].replace('____','( ? )'))}</li>`).join('')}</ul>`:'')+
+   (q.length?`<div class="wnh">퀴즈 ${q.length}개 <button class="pill sm" data-wnq="1">오답 먼저 풀기</button></div><ul>${q.map(i=>`<li>${typeof i==='number'?'세인':'세연'} · ${esc(getQ(i)[0].replace('____','( ? )'))}</li>`).join('')}</ul>`:'')+
    (p.length?`<div class="wnh">문장 퍼즐 ${p.length}개 <button class="pill sm" data-wnp="1">다시 만들기</button></div><ul>${p.map(x=>`<li>${NAMES[x.k]} · ${esc(x.t[1])}</li>`).join('')}</ul>`:'')+
    (d.length?`<div class="wnh">받아쓰기 ${d.length}개 <button class="pill sm" data-wnd="1">다시 쓰기</button></div><div class="kl">${d.map(w=>`<span class="kc">${esc(w[0])}</span>`).join('')}</div>`:'')
    :'<span class="empty" style="padding:4px">틀린 문제가 없어요 👍</span>';
 }
 $('#kn').addEventListener('click',ev=>{
-  if(ev.target.closest('[data-wnq]')){qMode=true;drawQ();$('#qq').scrollIntoView({behavior:'smooth',block:'center'})}
+  if(ev.target.closest('[data-wnq]')){const f=S.wn.qz.find(i=>getQ(i));if(f!==undefined)qk=typeof f==='number'?'sein':'seyeon';qMode=true;drawQ();$('#qq').scrollIntoView({behavior:'smooth',block:'center'})}
   if(ev.target.closest('[data-wnp]')&&S.wn.pz.length){const it=S.wn.pz[0];pk=it.k;pOver=it.t;newPz();$('#pz').scrollIntoView({behavior:'smooth',block:'start'})}
   if(ev.target.closest('[data-wnd]')&&S.wn.dt.length){dMode=true;dWord=S.wn.dt[0];dShown=false;clearPad();drawDict();speak(dWord[0])}
 });
@@ -654,7 +685,7 @@ $('#recbar').addEventListener('click',ev=>{
 /* ===== 받아쓰기 ===== */
 let dMode=false,dWord=null,dShown=false;
 function clearPad(){const r=cv.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);inkLen=0}
-function pickDict(){const pool=weekWords('sein').concat(weekWords('seyeon'));dWord=pool[Math.floor(Math.random()*pool.length)];dShown=false}
+function pickDict(){const pool=weekWords(hk);dWord=pool[Math.floor(Math.random()*pool.length)];dShown=false}
 function drawDict(){
   $('#dmode').classList.toggle('on',dMode);
   if(!dMode){$('#dbar').innerHTML='';setGuide();return}
@@ -668,8 +699,8 @@ $('#dbar').addEventListener('click',ev=>{
   const b=ev.target.closest('[data-d]');if(!b)return;const d=b.dataset.d;
   if(d==='play')speak(dWord[0]);
   if(d==='show'){dShown=true;drawDict()}
-  if(d==='ok'){if(inkLen>=15)saveHW('받아쓰기: '+dWord[0]);lg('dtOk');rmWn('dt',x=>x[0]===dWord[0]);nextDict()}
-  if(d==='ng'){if(inkLen>=15)saveHW('받아쓰기: '+dWord[0]);lg('dtNg');addWn('dt',dWord.slice(0,3));nextDict()}
+  if(d==='ok'){if(inkLen>=15)saveHW(`${NAMES[hk]} 받아쓰기: `+dWord[0]);lg('dtOk');rmWn('dt',x=>x[0]===dWord[0]);nextDict()}
+  if(d==='ng'){if(inkLen>=15)saveHW(`${NAMES[hk]} 받아쓰기: `+dWord[0]);lg('dtNg');addWn('dt',dWord.slice(0,3));nextDict()}
 });
 /* ===== 주간 리포트 ===== */
 function hwGallery(){const ks=Object.keys(S.hw).sort((a,b)=>new Date(b)-new Date(a));if(!ks.length)return '<p class="small">아직 저장된 손글씨가 없어요.</p>';
@@ -710,13 +741,14 @@ function saveHW(label){
   }catch(e){}
   lg('hw');mark('hw');$('#hres').textContent=`저장했어요! 오늘 손글씨 ${(S.hw[dayKey]||[]).length}개 ✍️`;return true;
 }
-$('#hsave').addEventListener('click',()=>{if(dMode)return;if(saveHW(gWord?gWord[0]:'')){clearPad();S.hwi=(S.hwi||0)+1;save();setGuide()}});
+$('#hsave').addEventListener('click',()=>{if(dMode)return;if(saveHW(gWord?`${NAMES[hk]}: ${gWord[0]}`:'')){clearPad();S.hwk[hk]=(S.hwk[hk]||0)+1;save();setGuide()}});
+document.addEventListener('click',ev=>{const b=ev.target.closest('.hkid');if(!b)return;hk=b.dataset.kid;clearPad();if(dMode){pickDict();drawDict();speak(dWord[0])}else setGuide()});
 $('#hsay').addEventListener('click',()=>{if(dMode&&dWord)speak(dWord[0]);else if(gWord)speak(gWord[0])});
-$('#hnext').addEventListener('click',()=>{if(dMode)return;clearPad();S.hwi=(S.hwi||0)+1;save();setGuide()});
+$('#hnext').addEventListener('click',()=>{if(dMode)return;clearPad();S.hwk[hk]=(S.hwk[hk]||0)+1;save();setGuide()});
 
 const dayTimer=setInterval(()=>{if(new Date().toDateString()!==dayKey)location.reload()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&new Date().toDateString()!==dayKey)location.reload()});
-window.__kb={toks:()=>toks(),qa:()=>QZ[qIdx()][1]};
+window.__kb={toks:()=>toks(),qa:()=>getQ(qIdx())[1]};
 drawMs();drawWx();drawWords();newPz();
 setTimeout(()=>{try{if(!(window.speechSynthesis&&speechSynthesis.getVoices().some(v=>/^en/i.test(v.lang))))prefetch(['sein','seyeon'].flatMap(k=>weekWords(k).flatMap(x=>[x[0],x[3][0][0]])))}catch(e){}},1500);drawGr();drawQ();drawWn();drawSc();setGuide();
 }
