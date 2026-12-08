@@ -261,6 +261,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const KEY='kidsEnglishBoard_v1';
 let S={stars:{sein:0,seyeon:0},known:{sein:[],seyeon:[]},wx:null,season:null,gal:[],qi:0,pm:{sein:0,seyeon:0}};
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(S,v)}catch(e){}
+if(!S.rst1&&Date.now()>=new Date(2026,11,9).getTime()){const keep={kids:S.kids,cfg:S.cfg};S={stars:{sein:0,seyeon:0},known:{sein:[],seyeon:[]},wx:null,season:null,gal:[],qi:0,pm:{sein:0,seyeon:0},rst1:1};if(keep.kids)S.kids=keep.kids;if(keep.cfg)S.cfg=keep.cfg;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const save=()=>{try{const v=JSON.stringify(S);localStorage.setItem(KEY,v);return localStorage.getItem(KEY)===v}catch(e){return false}};
 let storageOK=false;try{localStorage.setItem('kb_test','1');storageOK=localStorage.getItem('kb_test')==='1';localStorage.removeItem('kb_test')}catch(e){storageOK=false}
 if(!S.kids)S.kids=[{id:'sein',name:'세인',age:10,lv:'auto'},{id:'seyeon',name:'세연',age:8,lv:'auto'}];
