@@ -23,6 +23,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 .en{font-family:'Nunito',sans-serif;font-weight:900}
 .k{font-family:'Jua',sans-serif;font-weight:400}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:600px){#ttl{font-size:22px;line-height:1.25}}
 </style>
 </head>
 <body>
@@ -47,7 +48,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 @media(max-width:820px){.pinkz{grid-template-columns:minmax(0,1fr);grid-template-areas:"wx" "wd" "gr" "pz" "kn"}.whitez{grid-template-columns:minmax(0,1fr)}.board{border-width:8px}}
 </style>
 <header class="top">
-  <h1>세인 · 세연 English Board</h1>
+  <h1 id="ttl">English Board</h1>
   <span class="d" id="today"></span>
   <button class="tb" id="report">주간 리포트</button>
   <button class="tb" id="parent">부모님</button>
@@ -264,6 +265,7 @@ const save=()=>{try{const v=JSON.stringify(S);localStorage.setItem(KEY,v);return
 let storageOK=false;try{localStorage.setItem('kb_test','1');storageOK=localStorage.getItem('kb_test')==='1';localStorage.removeItem('kb_test')}catch(e){storageOK=false}
 if(!S.kids)S.kids=[{id:'sein',name:'세인',age:10,lv:'auto'},{id:'seyeon',name:'세연',age:8,lv:'auto'}];
 const KIDS=S.kids,KIDIDS=KIDS.map(k=>k.id);
+try{document.getElementById('ttl').textContent=KIDS.map(k=>k.name).join(' · ')+' English Board'}catch(e){}
 const NAMES=Object.fromEntries(KIDS.map(k=>[k.id,k.name]));
 const ensureK=(o,init)=>{for(const id of KIDIDS)if(o[id]===undefined)o[id]=init();return o};
 ensureK(S.known,()=>[]);ensureK(S.pm,()=>0);
@@ -279,11 +281,13 @@ function getAudio(t){let a=AC.get(t);if(!a){a=new Audio();a.preload='auto';a.src
 function prefetch(list){list.forEach((t,i)=>setTimeout(()=>getAudio(t),i*250))}
 function playWeb(t){try{if(au&&au!==getAudio(t)){au.pause()}const a=getAudio(t);au=a;
   const go=()=>{try{a.currentTime=0}catch(e){}setTimeout(()=>{a.play().catch(()=>{})},180)};
+  if(MOB){try{a.currentTime=0}catch(e){}a.play().catch(()=>{});return}
   if(a.ready||a.readyState>=4)go();else{let done=false;const once=()=>{if(done)return;done=true;go()};a.addEventListener('canplaythrough',once,{once:true});setTimeout(once,4000)}}catch(e){}}
+const MOB=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)&&!/Web0S|webOS/i.test(navigator.userAgent);
 function speak(t){
   if(window.Android&&Android.speak){try{Android.speak(t)}catch(e){}return}
   let ss=null,en=null;try{ss=window.speechSynthesis;en=ss&&ss.getVoices().find(v=>/^en/i.test(v.lang))}catch(e){}
-  if(ss&&en){try{ss.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=en;u.lang=en.lang;u.rate=.85;ss.speak(u);return}catch(e){}}
+  if(ss&&(en||MOB)){try{ss.cancel();const u=new SpeechSynthesisUtterance(t);if(en)u.voice=en;u.lang=en?en.lang:'en-US';u.rate=.85;ss.speak(u);return}catch(e){}}
   playWeb(t);
 }
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
