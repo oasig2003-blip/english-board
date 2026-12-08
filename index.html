@@ -575,11 +575,12 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('.qkid');if(!b)
 $('#qsay').addEventListener('click',()=>{const i=qCur,z=getQ(i);if(z)speak(z[0].replace('____',z[1]))});
 
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#f59e0b" stroke="#b45309" stroke-width="1"/></svg>';
-function drawSc(){$('#sc').innerHTML=KIDIDS.map(k=>{const n=starsOf(k);return `<div class="srow"><div class="nm">${NAMES[k]} <span style="font:900 18px Nunito;color:var(--mute)">${n}/10</span></div><div class="stars">${Array.from({length:10},(_,i)=>{const f=Math.max(0,Math.min(1,n-i));return `<div class="st"><div class="fl" style="width:${f*100}%"></div>${STAR.replace('fill="#f59e0b"','fill="none"').replace('stroke-width="1"','stroke-width="1.6"')}</div>`}).join('')}</div><div class="small">이번 주 ${S.wp[k]} / ${Math.round(PPS()*10)}점 · 매일 퍼즐·퀴즈·손글씨를 다 하면 7일 뒤 별 10개</div><div class="rw${n>=10?' on':''}">별 10개! 보상 카드 1장 고르기 🎁 <button class="pill" data-rs="${k}" style="min-height:36px;margin-left:6px">다시 시작</button></div></div>`}).join('')}
+function drawSc(){$('#sc').innerHTML=KIDIDS.map(k=>{const n=starsOf(k);return `<div class="srow"><div class="nm">${NAMES[k]} <span style="font:900 18px Nunito;color:var(--mute)">${n}/10</span></div><div class="stars">${Array.from({length:10},(_,i)=>{const f=Math.max(0,Math.min(1,n-i));return `<div class="st"><div class="fl" style="width:${f*100}%"></div>${STAR.replace('fill="#f59e0b"','fill="none"').replace('stroke-width="1"','stroke-width="1.6"')}</div>`}).join('')}</div><div class="small">이번 주 ${S.wp[k]} / ${Math.round(PPS()*10)}점 · 매일 퍼즐·퀴즈·손글씨를 다 하면 7일 뒤 별 10개${wnLeft(k)?` · <b style="color:#dc2626">오답 ${wnLeft(k)}개 남음 — 다 풀어야 10번째 별!</b>`:''}</div><div class="rw${n>=10?' on':''}">별 10개! 보상 카드 1장 고르기 🎁 <button class="pill" data-rs="${k}" style="min-height:36px;margin-left:6px">다시 시작</button></div></div>`}).join('')}
 const wkKey=wkS.toDateString();
 if(!S.wp||S.wp.wk!==wkKey)S.wp={wk:wkKey};ensureK(S.wp,()=>0);
 const PPS=()=>Math.max(1,7*((typeof CFG!=='undefined'?CFG.pz+CFG.qz+CFG.hw:11))/10);
-const starsOf=k=>Math.min(10,Math.round(S.wp[k]/PPS()*10)/10);
+const wnLeft=k=>S.wn?S.wn.qz.filter(id=>ofK(id,k)&&getQ(id)).length+S.wn.pz.filter(x=>x.k===k).length+(S.wn.dt||[]).filter(x=>x&&x.k===k).length:0;
+const starsOf=k=>{const n=Math.min(10,Math.round(S.wp[k]/PPS()*10)/10);return wnLeft(k)?Math.min(9,n):n};
 function addStar(k,d){S.wp[k]=Math.max(0,S.wp[k]+d);save();drawSc()}
 $('#sc').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;if(t.dataset.rs){S.wp[t.dataset.rs]=0;save();drawSc()}});
 
@@ -663,8 +664,8 @@ function lg(k){LG()[k]=(LG()[k]||0)+1;save()}
 if(!S.wn)S.wn={qz:[],pz:[],dt:[]};
 S.wn.qz=S.wn.qz.map(id=>typeof id==='number'?'sein|'+id:(/^y\d+$/.test(id)?'seyeon|'+id.slice(1):id));
 S.seeded=S.seeded||{};for(const k of KIDIDS){const lv=lvOf(k),L=LEVELS[lv];const key=lv+'@'+k;if(k===KIDIDS[0]&&L.seed&&!S.seeded[key]&&!(k==='sein'&&S.seeded[lv])){S.seeded[key]=1;L.seed.forEach(i=>{const id=k+'|'+i;if(!S.wn.qz.includes(id))S.wn.qz.push(id)})}}save();
-function addWn(t,item){const L=S.wn[t],key=JSON.stringify(item);if(!L.some(x=>JSON.stringify(x)===key)){L.push(item);if(L.length>40)L.shift()}save();drawWn()}
-function rmWn(t,pred){S.wn[t]=S.wn[t].filter(x=>!pred(x));save();drawWn()}
+function addWn(t,item){const L=S.wn[t],key=JSON.stringify(item);if(!L.some(x=>JSON.stringify(x)===key)){L.push(item);if(L.length>40)L.shift()}save();drawWn();try{drawSc()}catch(e){}}
+function rmWn(t,pred){S.wn[t]=S.wn[t].filter(x=>!pred(x));save();drawWn();drawSc()}
 function drawWn(){
   const q=S.wn.qz.filter(i=>getQ(i)),p=S.wn.pz,d=S.wn.dt,el=$('#wn');if(!el)return;
   el.innerHTML=(q.length+p.length+d.length)?
